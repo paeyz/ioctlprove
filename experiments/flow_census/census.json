@@ -1,0 +1,654 @@
+{
+  "total": {
+    "files": 85,
+    "functions": 948,
+    "field_store_ptr": 1742,
+    "assign_from_call": 2264,
+    "guard_toplevel": 534,
+    "multi_assigned_from_field": 378,
+    "guard_nested": 112,
+    "multi_assigned_addressof": 14,
+    "return_param_field": 7
+  },
+  "per_file": {
+    "Windows-driver-samples/bluetooth/serialhcibus/driver.c": {
+      "files": 1,
+      "functions": 4,
+      "field_store_ptr": 16,
+      "assign_from_call": 6,
+      "guard_toplevel": 5
+    },
+    "Windows-driver-samples/bluetooth/serialhcibus/pdo.c": {
+      "files": 1,
+      "functions": 11,
+      "guard_toplevel": 11,
+      "assign_from_call": 34,
+      "field_store_ptr": 61
+    },
+    "Windows-driver-samples/filesys/cdfs/cdinit.c": {
+      "files": 1,
+      "functions": 3,
+      "assign_from_call": 4,
+      "field_store_ptr": 30,
+      "guard_toplevel": 4
+    },
+    "Windows-driver-samples/filesys/cdfs/cddata.c": {
+      "files": 1,
+      "functions": 10,
+      "assign_from_call": 33,
+      "field_store_ptr": 9,
+      "multi_assigned_from_field": 6,
+      "guard_toplevel": 6,
+      "guard_nested": 4
+    },
+    "Windows-driver-samples/filesys/cdfs/deviosup.c": {
+      "files": 1,
+      "functions": 27,
+      "guard_toplevel": 7,
+      "guard_nested": 2,
+      "assign_from_call": 45,
+      "multi_assigned_from_field": 22,
+      "multi_assigned_addressof": 4,
+      "field_store_ptr": 45
+    },
+    "Windows-driver-samples/filesys/cdfs/fspdisp.c": {
+      "files": 1,
+      "functions": 2,
+      "multi_assigned_from_field": 3,
+      "assign_from_call": 7,
+      "field_store_ptr": 2
+    },
+    "Windows-driver-samples/filesys/fastfat/devctrl.c": {
+      "files": 1,
+      "functions": 4,
+      "assign_from_call": 11,
+      "multi_assigned_addressof": 1,
+      "multi_assigned_from_field": 1,
+      "guard_toplevel": 2,
+      "guard_nested": 1
+    },
+    "Windows-driver-samples/filesys/fastfat/fatinit.c": {
+      "files": 1,
+      "functions": 4,
+      "assign_from_call": 13,
+      "field_store_ptr": 41,
+      "guard_toplevel": 7,
+      "guard_nested": 4
+    },
+    "Windows-driver-samples/filesys/fastfat/fspdisp.c": {
+      "files": 1,
+      "functions": 3,
+      "multi_assigned_from_field": 3,
+      "assign_from_call": 9
+    },
+    "Windows-driver-samples/filesys/miniFilter/cdo/CdoOperations.c": {
+      "files": 1,
+      "functions": 27,
+      "assign_from_call": 4,
+      "field_store_ptr": 23,
+      "guard_toplevel": 1
+    },
+    "Windows-driver-samples/filesys/miniFilter/MetadataManager/MetadataManagerInit.c": {
+      "files": 1,
+      "functions": 10,
+      "assign_from_call": 14,
+      "guard_toplevel": 1,
+      "field_store_ptr": 3
+    },
+    "Windows-driver-samples/filesys/miniFilter/minispy/filter/RegistrationData.c": {
+      "files": 1
+    },
+    "Windows-driver-samples/filesys/miniFilter/minispy/user/mspyLog.c": {
+      "files": 1,
+      "functions": 6,
+      "assign_from_call": 5,
+      "field_store_ptr": 2,
+      "guard_toplevel": 2,
+      "multi_assigned_from_field": 1
+    },
+    "Windows-driver-samples/filesys/miniFilter/passThrough/passThrough.c": {
+      "files": 1,
+      "functions": 11,
+      "assign_from_call": 3
+    },
+    "Windows-driver-samples/general/DCHU/osrfx2_DCHU_base/osrfx2_DCHU_filter/filter.c": {
+      "files": 1,
+      "functions": 6,
+      "assign_from_call": 10,
+      "field_store_ptr": 1,
+      "guard_toplevel": 3
+    },
+    "Windows-driver-samples/general/DCHU/osrfx2_DCHU_base/osrfx2_DCHU_base/device.c": {
+      "files": 1,
+      "functions": 9,
+      "field_store_ptr": 21,
+      "assign_from_call": 30,
+      "guard_toplevel": 8,
+      "multi_assigned_from_field": 1,
+      "guard_nested": 2
+    },
+    "Windows-driver-samples/general/DCHU/osrfx2_DCHU_base/osrfx2_DCHU_base/ioctl.c": {
+      "files": 1,
+      "functions": 12,
+      "assign_from_call": 36,
+      "guard_toplevel": 4
+    },
+    "Windows-driver-samples/general/event/wdm/event.c": {
+      "files": 1,
+      "functions": 9,
+      "assign_from_call": 18,
+      "field_store_ptr": 26,
+      "guard_toplevel": 7,
+      "multi_assigned_from_field": 3,
+      "guard_nested": 1
+    },
+    "Windows-driver-samples/general/ioctl/wdm/sys/sioctl.c": {
+      "files": 1,
+      "functions": 9,
+      "assign_from_call": 16,
+      "field_store_ptr": 5,
+      "guard_toplevel": 1,
+      "multi_assigned_from_field": 6
+    },
+    "Windows-driver-samples/general/ioctl/kmdf/sys/nonpnp.c": {
+      "files": 1,
+      "functions": 12,
+      "field_store_ptr": 8,
+      "assign_from_call": 38,
+      "guard_toplevel": 6,
+      "multi_assigned_from_field": 5
+    },
+    "Windows-driver-samples/general/obcallback/driver/tdriver.c": {
+      "files": 1,
+      "functions": 9,
+      "assign_from_call": 19,
+      "field_store_ptr": 10,
+      "multi_assigned_from_field": 2
+    },
+    "Windows-driver-samples/general/pcidrv/kmdf/HW/nic_init.c": {
+      "files": 1,
+      "functions": 7,
+      "assign_from_call": 27,
+      "guard_toplevel": 21,
+      "field_store_ptr": 17,
+      "guard_nested": 6
+    },
+    "Windows-driver-samples/general/PLX9x5x/sys/Control.c": {
+      "files": 1,
+      "functions": 1,
+      "assign_from_call": 3
+    },
+    "Windows-driver-samples/general/PLX9x5x/sys/Init.c": {
+      "files": 1,
+      "functions": 9,
+      "assign_from_call": 19,
+      "guard_toplevel": 19,
+      "field_store_ptr": 13,
+      "multi_assigned_from_field": 4,
+      "guard_nested": 1
+    },
+    "Windows-driver-samples/general/registry/regfltr/sys/driver.c": {
+      "files": 1,
+      "functions": 7,
+      "assign_from_call": 9,
+      "field_store_ptr": 9,
+      "guard_toplevel": 2
+    },
+    "Windows-driver-samples/general/SimpleMediaSource/SimpleMediaSourceDriver/Queue.c": {
+      "files": 1,
+      "functions": 3,
+      "field_store_ptr": 2,
+      "assign_from_call": 1,
+      "guard_toplevel": 1
+    },
+    "Windows-driver-samples/general/SystemDma/wdm/sys/sdma.c": {
+      "files": 1,
+      "functions": 14,
+      "assign_from_call": 28,
+      "field_store_ptr": 16,
+      "guard_toplevel": 3,
+      "multi_assigned_from_field": 2
+    },
+    "Windows-driver-samples/general/toaster/toastDrv/kmdf/bus/dynamic/busenum.c": {
+      "files": 1,
+      "functions": 7,
+      "assign_from_call": 23,
+      "field_store_ptr": 11,
+      "guard_toplevel": 5,
+      "guard_nested": 1
+    },
+    "Windows-driver-samples/general/toaster/toastDrv/kmdf/bus/static/busenum.c": {
+      "files": 1,
+      "functions": 7,
+      "assign_from_call": 29,
+      "field_store_ptr": 4,
+      "guard_toplevel": 6,
+      "guard_nested": 1
+    },
+    "Windows-driver-samples/general/toaster/toastDrv/kmdf/filter/generic/filter.c": {
+      "files": 1,
+      "functions": 6,
+      "assign_from_call": 10,
+      "field_store_ptr": 1,
+      "guard_toplevel": 3
+    },
+    "Windows-driver-samples/general/toaster/toastDrv/kmdf/filter/sideband/filter.c": {
+      "files": 1,
+      "functions": 6,
+      "assign_from_call": 17,
+      "guard_toplevel": 4,
+      "field_store_ptr": 3
+    },
+    "Windows-driver-samples/general/toaster/toastDrv/kmdf/func/simple/toaster.c": {
+      "files": 1,
+      "functions": 5,
+      "assign_from_call": 7,
+      "field_store_ptr": 3,
+      "guard_toplevel": 3
+    },
+    "Windows-driver-samples/general/toaster/toastDrv/kmdf/func/featured/toaster.c": {
+      "files": 1,
+      "functions": 12,
+      "field_store_ptr": 18,
+      "assign_from_call": 24,
+      "guard_toplevel": 5
+    },
+    "Windows-driver-samples/general/toaster/umdf2/filter/generic/filter.c": {
+      "files": 1,
+      "functions": 6,
+      "assign_from_call": 10,
+      "field_store_ptr": 1,
+      "guard_toplevel": 3
+    },
+    "Windows-driver-samples/general/toaster/umdf2/func/featured/toaster.c": {
+      "files": 1,
+      "functions": 11,
+      "assign_from_call": 10,
+      "field_store_ptr": 16,
+      "guard_toplevel": 4
+    },
+    "Windows-driver-samples/general/toaster/umdf2/func/simple/toaster.c": {
+      "files": 1,
+      "functions": 5,
+      "assign_from_call": 7,
+      "field_store_ptr": 3,
+      "guard_toplevel": 3
+    },
+    "Windows-driver-samples/general/tracing/evntdrv/Eventdrv/evntdrv.c": {
+      "files": 1,
+      "functions": 4,
+      "field_store_ptr": 8,
+      "assign_from_call": 3,
+      "multi_assigned_from_field": 1,
+      "guard_toplevel": 2
+    },
+    "Windows-driver-samples/general/tracing/tracedriver/tracedrv/tracedrv.c": {
+      "files": 1,
+      "functions": 4,
+      "field_store_ptr": 7,
+      "assign_from_call": 3,
+      "guard_toplevel": 2
+    },
+    "Windows-driver-samples/hid/vhidmini2/driver/vhidmini.c": {
+      "files": 1,
+      "functions": 18,
+      "assign_from_call": 57,
+      "guard_toplevel": 29,
+      "field_store_ptr": 16,
+      "guard_nested": 1
+    },
+    "Windows-driver-samples/input/kbfiltr/sys/rawpdo.c": {
+      "files": 1,
+      "functions": 2,
+      "assign_from_call": 18,
+      "field_store_ptr": 8
+    },
+    "Windows-driver-samples/input/kbfiltr/sys/kbfiltr.c": {
+      "files": 1,
+      "functions": 8,
+      "assign_from_call": 25,
+      "field_store_ptr": 4,
+      "guard_toplevel": 7,
+      "guard_nested": 4,
+      "multi_assigned_from_field": 1
+    },
+    "Windows-driver-samples/network/modem/fakemodem/ioctl.c": {
+      "files": 1,
+      "functions": 2,
+      "assign_from_call": 21,
+      "field_store_ptr": 14,
+      "guard_nested": 2
+    },
+    "Windows-driver-samples/network/modem/fakemodem/driver.c": {
+      "files": 1,
+      "functions": 4,
+      "assign_from_call": 15,
+      "field_store_ptr": 9,
+      "guard_toplevel": 6
+    },
+    "Windows-driver-samples/network/ndis/filter/device.c": {
+      "files": 1,
+      "functions": 5,
+      "field_store_ptr": 13,
+      "assign_from_call": 8,
+      "multi_assigned_from_field": 12,
+      "guard_toplevel": 1,
+      "guard_nested": 2
+    },
+    "Windows-driver-samples/network/ndis/mux/driver/60/mux.c": {
+      "files": 1,
+      "functions": 6,
+      "field_store_ptr": 49,
+      "assign_from_call": 4
+    },
+    "Windows-driver-samples/network/ndis/ndisprot/6x/sys/ntdisp.c": {
+      "files": 1,
+      "functions": 11,
+      "assign_from_call": 17,
+      "field_store_ptr": 46
+    },
+    "Windows-driver-samples/network/ndis/ndisprot_kmdf/60/ntdisp.c": {
+      "files": 1,
+      "functions": 12,
+      "assign_from_call": 29,
+      "field_store_ptr": 28,
+      "guard_toplevel": 4
+    },
+    "Windows-driver-samples/network/trans/msnmntr/sys/ctl.c": {
+      "files": 1,
+      "functions": 2,
+      "field_store_ptr": 1,
+      "assign_from_call": 4
+    },
+    "Windows-driver-samples/pofx/UMDF2/Driver/SingleComp/driver.c": {
+      "files": 1,
+      "functions": 9,
+      "field_store_ptr": 7,
+      "assign_from_call": 13
+    },
+    "Windows-driver-samples/pofx/WDF/Driver/MultiComp/driver/WdfMultiComp.c": {
+      "files": 1,
+      "functions": 13,
+      "field_store_ptr": 23,
+      "assign_from_call": 26,
+      "multi_assigned_from_field": 1
+    },
+    "Windows-driver-samples/pofx/WDF/Driver/SingleComp/driver.c": {
+      "files": 1,
+      "functions": 18,
+      "field_store_ptr": 22,
+      "assign_from_call": 28
+    },
+    "Windows-driver-samples/powerlimit/plpolicy/wdf.c": {
+      "files": 1,
+      "functions": 6,
+      "field_store_ptr": 4,
+      "assign_from_call": 24
+    },
+    "Windows-driver-samples/powerlimit/plclient/wdf.c": {
+      "files": 1,
+      "functions": 5,
+      "field_store_ptr": 10,
+      "assign_from_call": 12
+    },
+    "Windows-driver-samples/prm/PrmFunc/prmfuncsample.c": {
+      "files": 1,
+      "functions": 4,
+      "assign_from_call": 17,
+      "guard_toplevel": 4,
+      "field_store_ptr": 4
+    },
+    "Windows-driver-samples/serial/serenum/serenum.c": {
+      "files": 1,
+      "functions": 10,
+      "field_store_ptr": 30,
+      "assign_from_call": 22,
+      "multi_assigned_from_field": 6,
+      "guard_toplevel": 8,
+      "guard_nested": 2
+    },
+    "Windows-driver-samples/serial/serial/ioctl.c": {
+      "files": 1,
+      "functions": 15,
+      "assign_from_call": 43,
+      "field_store_ptr": 75,
+      "guard_toplevel": 3,
+      "guard_nested": 1,
+      "multi_assigned_addressof": 1
+    },
+    "Windows-driver-samples/serial/serial/pnp.c": {
+      "files": 1,
+      "functions": 20,
+      "assign_from_call": 65,
+      "guard_toplevel": 25,
+      "field_store_ptr": 90,
+      "guard_nested": 5
+    },
+    "Windows-driver-samples/serial/serial/utils.c": {
+      "files": 1,
+      "functions": 23,
+      "assign_from_call": 32,
+      "field_store_ptr": 30,
+      "guard_toplevel": 16,
+      "multi_assigned_from_field": 4
+    },
+    "Windows-driver-samples/serial/VirtualSerial2/queue.c": {
+      "files": 1,
+      "functions": 9,
+      "field_store_ptr": 26,
+      "assign_from_call": 43,
+      "guard_toplevel": 13,
+      "guard_nested": 5
+    },
+    "Windows-driver-samples/serial/serial/write.c": {
+      "files": 1,
+      "functions": 1,
+      "assign_from_call": 4,
+      "guard_toplevel": 2
+    },
+    "Windows-driver-samples/simbatt/func/miniclass.c": {
+      "files": 1,
+      "functions": 20,
+      "assign_from_call": 37,
+      "field_store_ptr": 10,
+      "multi_assigned_from_field": 15,
+      "multi_assigned_addressof": 1
+    },
+    "Windows-driver-samples/simbatt/func/wdf.c": {
+      "files": 1,
+      "functions": 10,
+      "field_store_ptr": 28,
+      "assign_from_call": 31
+    },
+    "Windows-driver-samples/smartcrd/pscr/pscrnt.c": {
+      "files": 1,
+      "functions": 18,
+      "assign_from_call": 41,
+      "field_store_ptr": 36,
+      "guard_toplevel": 15
+    },
+    "Windows-driver-samples/storage/class/classpnp/src/autorun.c": {
+      "files": 1,
+      "functions": 35,
+      "assign_from_call": 66,
+      "field_store_ptr": 91,
+      "guard_toplevel": 38,
+      "multi_assigned_from_field": 23,
+      "multi_assigned_addressof": 2,
+      "guard_nested": 15
+    },
+    "Windows-driver-samples/storage/class/classpnp/src/dispatch.c": {
+      "files": 1,
+      "functions": 3,
+      "field_store_ptr": 13,
+      "assign_from_call": 1
+    },
+    "Windows-driver-samples/storage/class/classpnp/src/obsolete.c": {
+      "files": 1,
+      "functions": 12,
+      "assign_from_call": 11,
+      "field_store_ptr": 12,
+      "guard_toplevel": 4,
+      "guard_nested": 2,
+      "multi_assigned_from_field": 3
+    },
+    "Windows-driver-samples/storage/class/classpnp/src/class.c": {
+      "files": 1,
+      "functions": 95,
+      "field_store_ptr": 280,
+      "assign_from_call": 295,
+      "guard_toplevel": 52,
+      "guard_nested": 25,
+      "multi_assigned_from_field": 86,
+      "multi_assigned_addressof": 2,
+      "return_param_field": 2
+    },
+    "Windows-driver-samples/storage/class/disk/src/geometry.c": {
+      "files": 1,
+      "functions": 13,
+      "assign_from_call": 30,
+      "guard_toplevel": 21,
+      "multi_assigned_from_field": 10,
+      "field_store_ptr": 19,
+      "guard_nested": 4,
+      "multi_assigned_addressof": 3,
+      "return_param_field": 2
+    },
+    "Windows-driver-samples/storage/msdsm/src/dsmmain.c": {
+      "files": 1,
+      "functions": 64,
+      "multi_assigned_from_field": 111,
+      "assign_from_call": 197,
+      "field_store_ptr": 131,
+      "return_param_field": 2,
+      "guard_toplevel": 3,
+      "guard_nested": 7
+    },
+    "Windows-driver-samples/thermal/simsensor/simsensor.c": {
+      "files": 1,
+      "functions": 18,
+      "field_store_ptr": 18,
+      "assign_from_call": 42,
+      "guard_toplevel": 3
+    },
+    "Windows-driver-samples/tools/dv/samples/DV-FailDriver-WDM/defect_toastmon.c": {
+      "files": 1,
+      "functions": 13,
+      "field_store_ptr": 25,
+      "assign_from_call": 27,
+      "guard_toplevel": 8,
+      "multi_assigned_from_field": 5
+    },
+    "Windows-driver-samples/tools/kasan/samples/KasanDemo-WDM/sys/kasantrigger.c": {
+      "files": 1,
+      "functions": 7,
+      "assign_from_call": 4,
+      "guard_toplevel": 2,
+      "field_store_ptr": 6,
+      "multi_assigned_from_field": 6
+    },
+    "Windows-driver-samples/tools/sdv/samples/SDV-FailDriver-KMDF/driver/fail_driver1.c": {
+      "files": 1,
+      "functions": 6,
+      "assign_from_call": 7,
+      "field_store_ptr": 3,
+      "guard_toplevel": 3
+    },
+    "Windows-driver-samples/usb/kmdf_fx2/driver/Device.c": {
+      "files": 1,
+      "functions": 10,
+      "field_store_ptr": 20,
+      "assign_from_call": 35,
+      "guard_toplevel": 9,
+      "multi_assigned_from_field": 1,
+      "guard_nested": 2
+    },
+    "Windows-driver-samples/usb/kmdf_fx2/driver/ioctl.c": {
+      "files": 1,
+      "functions": 12,
+      "assign_from_call": 36,
+      "guard_toplevel": 4
+    },
+    "Windows-driver-samples/usb/ufxclientsample/defaultqueue.c": {
+      "files": 1,
+      "functions": 3,
+      "field_store_ptr": 3,
+      "assign_from_call": 7
+    },
+    "Windows-driver-samples/usb/umdf2_fx2/driver/ioctl.c": {
+      "files": 1,
+      "functions": 12,
+      "assign_from_call": 36,
+      "guard_toplevel": 4
+    },
+    "Windows-driver-samples/usb/umdf2_fx2/driver/Device.c": {
+      "files": 1,
+      "functions": 9,
+      "field_store_ptr": 21,
+      "assign_from_call": 31,
+      "guard_toplevel": 8,
+      "multi_assigned_from_field": 1,
+      "guard_nested": 2
+    },
+    "Windows-driver-samples/usb/usbsamp/sys/queue.c": {
+      "files": 1,
+      "functions": 9,
+      "assign_from_call": 21,
+      "field_store_ptr": 1,
+      "multi_assigned_from_field": 1,
+      "guard_toplevel": 4,
+      "guard_nested": 2
+    },
+    "Windows-driver-samples/usb/usbsamp/sys/device.c": {
+      "files": 1,
+      "functions": 17,
+      "field_store_ptr": 24,
+      "assign_from_call": 56,
+      "guard_toplevel": 33,
+      "guard_nested": 5,
+      "multi_assigned_from_field": 5
+    },
+    "Windows-driver-samples/usb/wdf_osrfx2_lab/kmdf/step3/step3.c": {
+      "files": 1,
+      "functions": 4,
+      "assign_from_call": 11,
+      "field_store_ptr": 2,
+      "guard_toplevel": 5,
+      "guard_nested": 1
+    },
+    "Windows-driver-samples/usb/wdf_osrfx2_lab/kmdf/step4/step4.c": {
+      "files": 1,
+      "functions": 8,
+      "assign_from_call": 21,
+      "field_store_ptr": 4,
+      "guard_toplevel": 7,
+      "guard_nested": 1,
+      "multi_assigned_from_field": 2
+    },
+    "Windows-driver-samples/usb/wdf_osrfx2_lab/kmdf/step5/step5.c": {
+      "files": 1,
+      "functions": 9,
+      "field_store_ptr": 5,
+      "assign_from_call": 21,
+      "guard_toplevel": 7,
+      "guard_nested": 1,
+      "multi_assigned_from_field": 2
+    },
+    "kvm-guest-drivers-windows/viosock/sys/Device.c": {
+      "files": 1,
+      "functions": 25,
+      "assign_from_call": 67,
+      "field_store_ptr": 26,
+      "guard_toplevel": 25,
+      "multi_assigned_from_field": 11,
+      "return_param_field": 1
+    },
+    "kvm-guest-drivers-windows/viosock/wsk/wsk-utils.c": {
+      "files": 1,
+      "functions": 11,
+      "assign_from_call": 21,
+      "field_store_ptr": 20,
+      "multi_assigned_from_field": 12
+    }
+  }
+}

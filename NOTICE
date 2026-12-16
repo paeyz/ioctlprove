@@ -1,0 +1,30 @@
+ioctlprove — IOCTL 경계 정적 분석 프레임워크
+Copyright 2026 Yeonju Bae
+
+This product includes software developed as part of an undergraduate
+research (UROP) project on static analysis of the IOCTL trust boundary
+between Windows user-mode programs and kernel drivers.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+---
+
+분석 대상 드라이버 소스는 원칙적으로 이 저장소에 포함되지 않는다.
+예외는 Ground Truth 재현에 필요한 viosock 스냅샷뿐이다 —
+`eval/ground_truth/snapshots/{pre,post}/` 와
+`experiments/joern_hybrid/{pre,post}_sanitized/` 의 파일은
+virtio-win/kvm-guest-drivers-windows 에서 가져왔고 BSD 3-Clause 를 따르며,
+각 파일의 저작권 표시를 원문 그대로 보존했다.
+그 밖의 대상 소스는 포함하지 않는다. `targets/targets.lock.json`
+이 각 대상을 커밋 해시로 고정하며, 각 프로젝트는 자신의 라이선스를 따른다
+(`targets/fetch.py` 로 받는다).

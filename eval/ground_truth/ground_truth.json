@@ -1,0 +1,101 @@
+{
+  "target": "viosock IOCTL_SELECT fd_count integer-overflow -> OOB kernel write",
+  "scope": "IOCTL_SELECT and the three per-set fd_count fields (FDSET_READ/WRITE/EXCPT) only",
+  "repo": "https://github.com/virtio-win/kvm-guest-drivers-windows",
+  "repo_head_at_clone": "d92b9c07",
+  "fix_commit": {
+    "hash": "c6bef93d7909584bbda4e5c87603ea175825f342",
+    "subject": "viosock: Validate fd_count in VIOSockSelect against overflow and empty sets",
+    "author": "Ilya Rudakov <irudakov@virtuozzo.com>",
+    "date": "2026-05-18",
+    "files_changed": ["viosock/sys/Device.c"]
+  },
+  "prefix_commit_positive": "47cae21928ad40205d4eca279c75bd1b7e392122",
+  "postfix_commit_negative": "c6bef93d7909584bbda4e5c87603ea175825f342",
+  "note_rule4": "All PRE-FIX rows read at 47cae219; all POST-FIX rows read at c6bef93d. Working tree HEAD (d92b9c07) was NOT used for any cited location: it contains later refactors (VIOSockSelectGetFds* macros, FdCount[] relocation).",
+  "ground_truth_locations": {
+    "header_shared": {
+      "file": "viosock/sys/public.h",
+      "commit": "47cae21928ad40205d4eca279c75bd1b7e392122",
+      "unchanged_at_postfix": true,
+      "IOCTL_SELECT": "line 41: DEFINE_DEVICE_IOCTL(2) = CTL_CODE(FILE_DEVICE_SOCKET=0x0801, 0xC00|2, METHOD_BUFFERED, FILE_ANY_ACCESS)",
+      "FD_SETSIZE": "line 143: 64",
+      "VIRTIO_VSOCK_FD_SET": "lines 154-158: { UINT fd_count; ULONGLONG fd_array[FD_SETSIZE]; }",
+      "VIRTIO_VSOCK_SELECT": "lines 160-164: { VIRTIO_VSOCK_FD_SET Fdss[FDSET_MAX=3]; LONGLONG Timeout; }"
+    },
+    "device_name": {
+      "file": "viosock/inc/vio_sockets.h",
+      "commit": "47cae21928ad40205d4eca279c75bd1b7e392122",
+      "VIOSOCK_NAME": "line 50: L\"\\\\??\\\\Viosock\"",
+      "symlink": "viosock/sys/public.h: VIOSOCK_SYMLINK_NAME L\"\\\\DosDevices\\\\Viosock\""
+    },
+    "kernel_prefix": {
+      "file": "viosock/sys/Device.c",
+      "commit": "47cae21928ad40205d4eca279c75bd1b7e392122",
+      "dispatch": "VIOSockEvtIoDeviceControl case IOCTL_SELECT -> VIOSockSelect (approx line 589)",
+      "retrieve_input": "VIOSockSelect line 970: WdfRequestRetrieveInputBuffer(sizeof(VIRTIO_VSOCK_SELECT)) [METHOD_BUFFERED kernel copy]",
+      "K_check": "lines 990-994: if (FD_SETSIZE < R+W+E) return STATUS_INVALID_PARAMETER;  (32-bit sum, no per-set bound)",
+      "copy_calls": "lines 1011-1018: VIOSockSelectCopyFds(READ,0), (WRITE,FdCount[READ]), (EXCPT,FdCount[READ]+FdCount[WRITE])",
+      "copy_loop_S": "VIOSockSelectCopyFds lines 911-952: pHandleSet=&pPkt->Fds[uStartIndex] (919); loop i<fd_count (924); read pSelect->Fdss[iFdSet].fd_array[i] (926); write pHandleSet[i] (934)",
+      "target_array": "VIOSOCK_SELECT_PKT.Fds[FD_SETSIZE] at line 74"
+    },
+    "kernel_postfix": {
+      "file": "viosock/sys/Device.c",
+      "commit": "c6bef93d7909584bbda4e5c87603ea175825f342",
+      "K_check": "per-set bound (fdRead|fdWrite|fdExcpt > FD_SETSIZE -> INVALID), then uTotalFdCount=R+W+E (each<=64, no wrap), reject ==0 or >FD_SETSIZE"
+    },
+    "user_library_U": {
+      "file": "viosock/lib/viosocklib.c",
+      "commit": "47cae21928ad40205d4eca279c75bd1b7e392122",
+      "unchanged_at_postfix": true,
+      "entry": "VIOSockSelect (WSP provider) line 865",
+      "null_check": "line 881: all three fd_set* NULL -> WSAEINVAL",
+      "per_set_bound": "CopyFromFdSet line 821; line 831: Src->fd_count > FD_SETSIZE -> SOCKET_ERROR",
+      "total_bound": "line 908: (iReadCount+iWriteCount+iExceptCount) > FD_SETSIZE -> WSAEFAULT",
+      "transport": "VIOSockCreateFile (native.c:159 -> NtCreateFile native.c:186) ; VIOSockDeviceControl (native.c:209 -> NtDeviceIoControlFile native.c:237)"
+    }
+  },
+  "conditions_bitvector": {
+    "types": "fd_count : unsigned 32-bit (UINT); FD_SETSIZE=64; fd_array[64]; Fds[64]; +32 = mod-2^32 addition",
+    "U": "(R<=64) & (W<=64) & (E<=64) & ((R+W+E)<=64 in int, no wrap since each<=64) & not-all-NULL",
+    "K_pre": "(R +32 W +32 E) <= 64   [mod-2^32 sum; NO per-set bound]",
+    "K_post": "(R<=64) & (W<=64) & (E<=64) & (1 <= R+W+E) & (R+W+E <= 64)",
+    "S": "over Z (no wrap): (R<=64) & (W<=64) & (E<=64) & (R+W+E <= 64)   [write index uStartIndex+i <= 63; read index i<=63]"
+  },
+  "core_check": {
+    "question": "Exists input with K & not-S, reachable without assuming U (direct IOCTL path)?",
+    "prefix_positive": {
+      "sat": true,
+      "witness": {"fdRead": "0xFFFFFFFE", "fdWrite": "0x40 (64)", "fdExcpt": "0x02"},
+      "why_K_pre_passes": "0xFFFFFFFE +32 0x40 +32 0x02 = 0x100000040 mod 2^32 = 0x40 = 64; 64<=64 passes",
+      "why_S_violated": "fdRead=0xFFFFFFFE >> 64; VIOSockSelectCopyFds READ loop writes pPkt->Fds[i] for i beyond 63 -> OOB kernel write",
+      "evidence_kind": "static counterexample (SAT), NOT a crash reproduction"
+    },
+    "postfix_negative": {
+      "sat": false,
+      "reason": "K_post => (each<=64 & true-sum<=64) => S ; so K_post & not-S is UNSAT"
+    }
+  },
+  "two_paths_rule3": {
+    "path_U_library": "app -> ws2_32 -> viosocklib VIOSockSelect (U guards) -> VIOSockCreateFile/NtCreateFile -> VIOSockDeviceControl/NtDeviceIoControlFile(IOCTL_SELECT). U always implies S; bug unreachable here.",
+    "path_D_direct": "attacker -> CreateFileW(L\"\\\\??\\\\Viosock\" / \\\\.\\Viosock) + DeviceIoControl(IOCTL_SELECT, raw VIRTIO_VSOCK_SELECT). No U guards. IOCTL_SELECT is a device IOCTL (FILE_ANY_ACCESS, METHOD_BUFFERED), dispatched before any socket-type check. K is the only gate.",
+    "methodology_note": "U must NOT be used as the safety premise for path D. U != K alone is not a warning; the warning is K_pre & not-S being SAT on path D."
+  },
+  "benign_difference_rule6": {
+    "case": "empty fd_set tuple (R=W=E=0)",
+    "U": "rejects only when all three POINTERS are NULL (line 881); non-NULL empty sets pass",
+    "K_pre": "passes (64<0 false); copy loops no-op; no array access -> S holds",
+    "K_post": "rejects (uTotalFdCount==0 -> STATUS_INVALID_PARAMETER)",
+    "classification": "U != K and K_pre != K_post here, but S is satisfied (no OOB). Correctly NOT flagged by K & not-S. Confirms a validation/semantic difference is not misclassified as a memory-safety finding (false-positive control)."
+  },
+  "treesitter_basis_rule2": {
+    "syntactic_from_treesitter": "call sites, struct/array declarations, the if-guard node, the for-loop node, switch/case dispatch",
+    "NOT_proven_by_treesitter_established_manually": {
+      "32bit_wrap_of_plus": "from type decl UINT=bv32 + C integer promotion (public.h:156), not from tree-sitter",
+      "Fds_array_size_and_overrun": "from array decl Fds[FD_SETSIZE] (Device.c:74) + value reasoning",
+      "interprocedural_propagation": "VIOSockSelect -> VIOSockSelectCopyFds passing fd_count/uStartIndex (read manually, Device.c:1011-1018/911-952)",
+      "path_domination": "guard at 990 dominates copy at 1011 (control-flow, read manually)"
+    },
+    "unknown_marked": "none outstanding within the IOCTL_SELECT/fd_count scope; anything beyond scope left out"
+  }
+}

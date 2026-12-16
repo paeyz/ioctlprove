@@ -1,0 +1,35 @@
+executing joern_hybrid/rootcause.sc with params=Map(srcDir -> /repo/joern_hybrid/post_sanitized)
+Using generator for language: NEWC: CCpgGenerator
+Creating project `vs_rootcause` for code at `/repo/joern_hybrid/post_sanitized`
+=======================================================================================================
+Invoking CPG generator in a separate process. Note that the new process will consume additional memory.
+If you are importing a large codebase (and/or running into memory issues), please try the following:
+1) exit joern
+2) invoke the frontend: /repo/tools/joern-cli/c2cpg.sh -J-Xmx3964m /repo/joern_hybrid/post_sanitized --output /repo/workspace/vs_rootcause/cpg.bin.zip
+3) start joern, import the cpg: `importCpg("path/to/cpg")`
+=======================================================================================================
+
+moving cpg.bin.zip to cpg.bin because it is already a database file
+Creating working copy of CPG to be safe
+Loading base CPG from: /repo/workspace/vs_rootcause/cpg.bin.tmp
+Code successfully imported. You can now query it using `cpg`.
+For an overview of all imported code, type `workspace`.
+Adding default overlays to base CPG
+The graph has been modified. You may want to use the `save` command to persist changes to disk.  All changes will also be saved collectively on exit
+The graph has been modified. You may want to use the `save` command to persist changes to disk.  All changes will also be saved collectively on exit
+=== 메서드: Select defs=2 Copy defs=1 ===
+[chain] fdRead 대입=List(fdRead = pSelect->Fdss[FDSET_READ].fd_count)
+[chain] rhs(field read)=List(pSelect->Fdss[FDSET_READ].fd_count)
+[R1] field-read(fd_count) -> fdRead uses flows=3
+[guard] > 비교=List(fdRead > FD_SETSIZE, fdWrite > FD_SETSIZE, fdExcpt > FD_SETSIZE, uTotalFdCount > FD_SETSIZE, (iReadCount + iWriteCount + iExceptCount) > FD_SETSIZE)
+[R2 inv1 src=field-read ] -> guard flows=4
+[R3 inv1 src=fdRead local] -> guard flows=9
+[R4 inv1 src=pSelect  ptr ] -> guard flows=0
+[R5] fdRead -> uTotalFdCount flows=9
+[loop] for< =List(i < pSelect->Fdss[iFdSet].fd_count) fd_count calls=4
+[R6 same-expr] field-read -> for-condition flows=2
+[false] READ.fd_count reads=List(fdRead = pSelect->Fdss[FDSET_READ].fd_count, pSelect->Fdss[FDSET_READ].fd_count)
+[R7 inv5 false? ] READ.fd_count -> fdExcpt flows(>0이면 false flow)=0
+[R8 대조 정상   ] READ.fd_count -> fdRead flows(>0 기대)=3
+[FINAL] fd_count -> (검증/루프)조건 흐름 재현? true
+closing/saving project `vs_rootcause`

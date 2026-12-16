@@ -1,0 +1,646 @@
+{
+  "classes": {
+    "L1 배열 필드/접근 없음": 14,
+    "L5 의무 생성됨 (buffer-length)": 17,
+    "L5 의무 생성됨 (buffer-length,index-bound)": 4,
+    "L2 가변 길이 배열(flexible array member)": 5,
+    "L5 의무 생성됨 (index-bound)": 2,
+    "L5 의무 생성됨 (buffer-length,read-array)": 1
+  },
+  "rows": [
+    {
+      "driver": "osrfx2_DCHU_base",
+      "ioctl": "IOCTL_OSRUSBFX2_SET_BAR_GRAPH_DISPLAY",
+      "struct": "_BAR_GRAPH_STATE",
+      "class": "L1 배열 필드/접근 없음",
+      "flex": [],
+      "arr_access": 0,
+      "sym_idx": [],
+      "loops": 0,
+      "len_guards": [],
+      "obl": 0
+    },
+    {
+      "driver": "osrfx2_DCHU_base",
+      "ioctl": "IOCTL_OSRUSBFX2_SET_7_SEGMENT_DISPLAY",
+      "struct": "#scalar:UCHAR",
+      "class": "L5 의무 생성됨 (buffer-length)",
+      "flex": [],
+      "arr_access": 0,
+      "sym_idx": [],
+      "loops": 0,
+      "len_guards": [],
+      "obl": 1
+    },
+    {
+      "driver": "wdm/sys",
+      "ioctl": "IOCTL_SDMA_WRITE",
+      "struct": "#scalar:CHAR",
+      "class": "L1 배열 필드/접근 없음",
+      "flex": [],
+      "arr_access": 0,
+      "sym_idx": [],
+      "loops": 0,
+      "len_guards": [],
+      "obl": 0
+    },
+    {
+      "driver": "wdm",
+      "ioctl": "IOCTL_REGISTER_EVENT",
+      "struct": "_REGISTER_EVENT",
+      "class": "L5 의무 생성됨 (buffer-length)",
+      "flex": [],
+      "arr_access": 0,
+      "sym_idx": [],
+      "loops": 0,
+      "len_guards": [
+        "(irpStack->Parameters.DeviceIoControl.InputBufferLength < SI"
+      ],
+      "obl": 1
+    },
+    {
+      "driver": "wdm",
+      "ioctl": "IRP_BASED",
+      "struct": "_REGISTER_EVENT",
+      "class": "L1 배열 필드/접근 없음",
+      "flex": [],
+      "arr_access": 0,
+      "sym_idx": [],
+      "loops": 0,
+      "len_guards": [],
+      "obl": 0
+    },
+    {
+      "driver": "wdm",
+      "ioctl": "EVENT_BASED",
+      "struct": "_REGISTER_EVENT",
+      "class": "L1 배열 필드/접근 없음",
+      "flex": [],
+      "arr_access": 0,
+      "sym_idx": [],
+      "loops": 0,
+      "len_guards": [],
+      "obl": 0
+    },
+    {
+      "driver": "kmdf/sys",
+      "ioctl": "IOCTL_NONPNP_METHOD_BUFFERED",
+      "struct": "#scalar:CHAR",
+      "class": "L5 의무 생성됨 (buffer-length)",
+      "flex": [],
+      "arr_access": 0,
+      "sym_idx": [],
+      "loops": 0,
+      "len_guards": [],
+      "obl": 1
+    },
+    {
+      "driver": "kmdf/sys",
+      "ioctl": "IOCTL_NONPNP_METHOD_IN_DIRECT",
+      "struct": "#scalar:CHAR",
+      "class": "L5 의무 생성됨 (buffer-length)",
+      "flex": [],
+      "arr_access": 0,
+      "sym_idx": [],
+      "loops": 0,
+      "len_guards": [],
+      "obl": 1
+    },
+    {
+      "driver": "kmdf/sys",
+      "ioctl": "IOCTL_NONPNP_METHOD_OUT_DIRECT",
+      "struct": "#scalar:CHAR",
+      "class": "L5 의무 생성됨 (buffer-length)",
+      "flex": [],
+      "arr_access": 0,
+      "sym_idx": [],
+      "loops": 0,
+      "len_guards": [],
+      "obl": 1
+    },
+    {
+      "driver": "wdm/sys",
+      "ioctl": "IOCTL_SIOCTL_METHOD_BUFFERED",
+      "struct": "#scalar:CHAR",
+      "class": "L5 의무 생성됨 (buffer-length,index-bound)",
+      "flex": [],
+      "arr_access": 2,
+      "sym_idx": [
+        "i"
+      ],
+      "loops": 1,
+      "len_guards": [],
+      "obl": 3
+    },
+    {
+      "driver": "wdm/sys",
+      "ioctl": "IOCTL_SIOCTL_METHOD_NEITHER",
+      "struct": "#scalar:CHAR",
+      "class": "L5 의무 생성됨 (buffer-length,index-bound)",
+      "flex": [],
+      "arr_access": 2,
+      "sym_idx": [
+        "i"
+      ],
+      "loops": 1,
+      "len_guards": [],
+      "obl": 3
+    },
+    {
+      "driver": "wdm/sys",
+      "ioctl": "IOCTL_SIOCTL_METHOD_IN_DIRECT",
+      "struct": "#scalar:CHAR",
+      "class": "L5 의무 생성됨 (buffer-length,index-bound)",
+      "flex": [],
+      "arr_access": 2,
+      "sym_idx": [
+        "i"
+      ],
+      "loops": 1,
+      "len_guards": [],
+      "obl": 3
+    },
+    {
+      "driver": "wdm/sys",
+      "ioctl": "IOCTL_SIOCTL_METHOD_OUT_DIRECT",
+      "struct": "#scalar:CHAR",
+      "class": "L5 의무 생성됨 (buffer-length,index-bound)",
+      "flex": [],
+      "arr_access": 2,
+      "sym_idx": [
+        "i"
+      ],
+      "loops": 1,
+      "len_guards": [],
+      "obl": 3
+    },
+    {
+      "driver": "dynamic",
+      "ioctl": "IOCTL_BUSENUM_PLUGIN_HARDWARE",
+      "struct": "_BUSENUM_PLUGIN_HARDWARE",
+      "class": "L5 의무 생성됨 (buffer-length)",
+      "flex": [
+        "HardwareIDs"
+      ],
+      "arr_access": 2,
+      "sym_idx": [
+        "length - 1",
+        "length - 2"
+      ],
+      "loops": 0,
+      "len_guards": [
+        "(sizeof (BUSENUM_PLUGIN_HARDWARE) == plugIn->Size)",
+        "((UNICODE_NULL != plugIn->HardwareIDs[length - 1]) || (UNICO"
+      ],
+      "obl": 4
+    },
+    {
+      "driver": "dynamic",
+      "ioctl": "IOCTL_BUSENUM_UNPLUG_HARDWARE",
+      "struct": "_BUSENUM_UNPLUG_HARDWARE",
+      "class": "L5 의무 생성됨 (buffer-length)",
+      "flex": [],
+      "arr_access": 0,
+      "sym_idx": [],
+      "loops": 0,
+      "len_guards": [
+        "(unPlug->Size == InputBufferLength)"
+      ],
+      "obl": 1
+    },
+    {
+      "driver": "dynamic",
+      "ioctl": "IOCTL_BUSENUM_EJECT_HARDWARE",
+      "struct": "_BUSENUM_EJECT_HARDWARE",
+      "class": "L5 의무 생성됨 (buffer-length)",
+      "flex": [],
+      "arr_access": 0,
+      "sym_idx": [],
+      "loops": 0,
+      "len_guards": [
+        "(eject->Size == InputBufferLength)"
+      ],
+      "obl": 1
+    },
+    {
+      "driver": "static",
+      "ioctl": "IOCTL_BUSENUM_PLUGIN_HARDWARE",
+      "struct": "_BUSENUM_PLUGIN_HARDWARE",
+      "class": "L5 의무 생성됨 (buffer-length)",
+      "flex": [
+        "HardwareIDs"
+      ],
+      "arr_access": 2,
+      "sym_idx": [
+        "length - 1",
+        "length - 2"
+      ],
+      "loops": 0,
+      "len_guards": [
+        "(sizeof (BUSENUM_PLUGIN_HARDWARE) == plugIn->Size)",
+        "((UNICODE_NULL != plugIn->HardwareIDs[length - 1]) || (UNICO"
+      ],
+      "obl": 4
+    },
+    {
+      "driver": "static",
+      "ioctl": "IOCTL_BUSENUM_UNPLUG_HARDWARE",
+      "struct": "_BUSENUM_UNPLUG_HARDWARE",
+      "class": "L5 의무 생성됨 (buffer-length)",
+      "flex": [],
+      "arr_access": 0,
+      "sym_idx": [],
+      "loops": 0,
+      "len_guards": [
+        "(unPlug->Size == InputBufferLength)"
+      ],
+      "obl": 1
+    },
+    {
+      "driver": "static",
+      "ioctl": "IOCTL_BUSENUM_EJECT_HARDWARE",
+      "struct": "_BUSENUM_EJECT_HARDWARE",
+      "class": "L5 의무 생성됨 (buffer-length)",
+      "flex": [],
+      "arr_access": 0,
+      "sym_idx": [],
+      "loops": 0,
+      "len_guards": [
+        "(eject->Size == InputBufferLength)"
+      ],
+      "obl": 1
+    },
+    {
+      "driver": "vhidmini2/driver",
+      "ioctl": "IOCTL_HID_GET_STRING",
+      "struct": "#scalar:ULONG",
+      "class": "L1 배열 필드/접근 없음",
+      "flex": [],
+      "arr_access": 0,
+      "sym_idx": [],
+      "loops": 0,
+      "len_guards": [],
+      "obl": 0
+    },
+    {
+      "driver": "vhidmini2/driver",
+      "ioctl": "IOCTL_HID_GET_INDEXED_STRING",
+      "struct": "#scalar:ULONG",
+      "class": "L1 배열 필드/접근 없음",
+      "flex": [],
+      "arr_access": 0,
+      "sym_idx": [],
+      "loops": 0,
+      "len_guards": [],
+      "obl": 0
+    },
+    {
+      "driver": "plpolicy",
+      "ioctl": "IOCTL_POWERLIMIT_POLICY_REGISTER",
+      "struct": "_POWERLIMIT_POLICY_ATTRIBUTES",
+      "class": "L2 가변 길이 배열(flexible array member)",
+      "flex": [
+        "Buffer"
+      ],
+      "arr_access": 0,
+      "sym_idx": [],
+      "loops": 0,
+      "len_guards": [
+        "(InputBufferLength > 0)",
+        "(OutputBufferLength > 0)",
+        "((InputBufferLength == 0) || (InputBuffer == NULL))",
+        "((OutputBufferLength != sizeof(ULONG)) || (OutputBuffer == N",
+        "(InputBufferLength < sizeof(ULONG))",
+        "(InputBufferLength < sizeof(POWERLIMIT_POLICY_ATTRIBUTES))",
+        "((OutputBufferLength < SizeNeeded) || (InputBufferLength < S",
+        "(InputBufferLength < sizeof(POWERLIMIT_POLICY_VALUES))",
+        "((OutputBufferLength < SizeNeeded) || (InputBufferLength < S",
+        "(InputBufferLength < sizeof(POWERLIMIT_POLICY_VALUES))",
+        "(InputBufferLength < SizeNeeded)"
+      ],
+      "obl": 0
+    },
+    {
+      "driver": "plpolicy",
+      "ioctl": "IOCTL_POWERLIMIT_POLICY_UNREGISTER",
+      "struct": "_POWERLIMIT_POLICY_ATTRIBUTES",
+      "class": "L2 가변 길이 배열(flexible array member)",
+      "flex": [
+        "Buffer"
+      ],
+      "arr_access": 0,
+      "sym_idx": [],
+      "loops": 0,
+      "len_guards": [
+        "(InputBufferLength > 0)",
+        "(OutputBufferLength > 0)",
+        "((InputBufferLength == 0) || (InputBuffer == NULL))",
+        "((OutputBufferLength != sizeof(ULONG)) || (OutputBuffer == N",
+        "(InputBufferLength < sizeof(ULONG))",
+        "(InputBufferLength < sizeof(POWERLIMIT_POLICY_ATTRIBUTES))",
+        "((OutputBufferLength < SizeNeeded) || (InputBufferLength < S",
+        "(InputBufferLength < sizeof(POWERLIMIT_POLICY_VALUES))",
+        "((OutputBufferLength < SizeNeeded) || (InputBufferLength < S",
+        "(InputBufferLength < sizeof(POWERLIMIT_POLICY_VALUES))",
+        "(InputBufferLength < SizeNeeded)"
+      ],
+      "obl": 0
+    },
+    {
+      "driver": "plpolicy",
+      "ioctl": "IOCTL_POWERLIMIT_POLICY_QUERY_ATTRIBUTES",
+      "struct": "_POWERLIMIT_POLICY_ATTRIBUTES",
+      "class": "L2 가변 길이 배열(flexible array member)",
+      "flex": [
+        "Buffer"
+      ],
+      "arr_access": 0,
+      "sym_idx": [],
+      "loops": 0,
+      "len_guards": [
+        "(InputBufferLength > 0)",
+        "(OutputBufferLength > 0)",
+        "((InputBufferLength == 0) || (InputBuffer == NULL))",
+        "((OutputBufferLength != sizeof(ULONG)) || (OutputBuffer == N",
+        "(InputBufferLength < sizeof(ULONG))",
+        "(InputBufferLength < sizeof(POWERLIMIT_POLICY_ATTRIBUTES))",
+        "((OutputBufferLength < SizeNeeded) || (InputBufferLength < S",
+        "(InputBufferLength < sizeof(POWERLIMIT_POLICY_VALUES))",
+        "((OutputBufferLength < SizeNeeded) || (InputBufferLength < S",
+        "(InputBufferLength < sizeof(POWERLIMIT_POLICY_VALUES))",
+        "(InputBufferLength < SizeNeeded)"
+      ],
+      "obl": 0
+    },
+    {
+      "driver": "plpolicy",
+      "ioctl": "IOCTL_POWERLIMIT_POLICY_QUERY_VALUES",
+      "struct": "_POWERLIMIT_POLICY_ATTRIBUTES",
+      "class": "L2 가변 길이 배열(flexible array member)",
+      "flex": [
+        "Buffer"
+      ],
+      "arr_access": 0,
+      "sym_idx": [],
+      "loops": 0,
+      "len_guards": [
+        "(InputBufferLength > 0)",
+        "(OutputBufferLength > 0)",
+        "((InputBufferLength == 0) || (InputBuffer == NULL))",
+        "((OutputBufferLength != sizeof(ULONG)) || (OutputBuffer == N",
+        "(InputBufferLength < sizeof(ULONG))",
+        "(InputBufferLength < sizeof(POWERLIMIT_POLICY_ATTRIBUTES))",
+        "((OutputBufferLength < SizeNeeded) || (InputBufferLength < S",
+        "(InputBufferLength < sizeof(POWERLIMIT_POLICY_VALUES))",
+        "((OutputBufferLength < SizeNeeded) || (InputBufferLength < S",
+        "(InputBufferLength < sizeof(POWERLIMIT_POLICY_VALUES))",
+        "(InputBufferLength < SizeNeeded)"
+      ],
+      "obl": 0
+    },
+    {
+      "driver": "plpolicy",
+      "ioctl": "IOCTL_POWERLIMIT_POLICY_SET_VALUES",
+      "struct": "_POWERLIMIT_POLICY_ATTRIBUTES",
+      "class": "L2 가변 길이 배열(flexible array member)",
+      "flex": [
+        "Buffer"
+      ],
+      "arr_access": 0,
+      "sym_idx": [],
+      "loops": 0,
+      "len_guards": [
+        "(InputBufferLength > 0)",
+        "(OutputBufferLength > 0)",
+        "((InputBufferLength == 0) || (InputBuffer == NULL))",
+        "((OutputBufferLength != sizeof(ULONG)) || (OutputBuffer == N",
+        "(InputBufferLength < sizeof(ULONG))",
+        "(InputBufferLength < sizeof(POWERLIMIT_POLICY_ATTRIBUTES))",
+        "((OutputBufferLength < SizeNeeded) || (InputBufferLength < S",
+        "(InputBufferLength < sizeof(POWERLIMIT_POLICY_VALUES))",
+        "((OutputBufferLength < SizeNeeded) || (InputBufferLength < S",
+        "(InputBufferLength < sizeof(POWERLIMIT_POLICY_VALUES))",
+        "(InputBufferLength < SizeNeeded)"
+      ],
+      "obl": 0
+    },
+    {
+      "driver": "serenum",
+      "ioctl": "IOCTL_SERENUM_GET_PORT_NAME",
+      "struct": "#scalar:NTSTATUS",
+      "class": "L1 배열 필드/접근 없음",
+      "flex": [],
+      "arr_access": 0,
+      "sym_idx": [],
+      "loops": 0,
+      "len_guards": [],
+      "obl": 0
+    },
+    {
+      "driver": "serial",
+      "ioctl": "IOCTL_SERIAL_SET_LINE_CONTROL",
+      "struct": "_SERIAL_LINE_CONTROL",
+      "class": "L5 의무 생성됨 (buffer-length)",
+      "flex": [],
+      "arr_access": 0,
+      "sym_idx": [],
+      "loops": 0,
+      "len_guards": [],
+      "obl": 1
+    },
+    {
+      "driver": "serial",
+      "ioctl": "IOCTL_SERIAL_SET_TIMEOUTS",
+      "struct": "_SERIAL_TIMEOUTS",
+      "class": "L5 의무 생성됨 (buffer-length)",
+      "flex": [],
+      "arr_access": 0,
+      "sym_idx": [],
+      "loops": 0,
+      "len_guards": [],
+      "obl": 2
+    },
+    {
+      "driver": "simbatt/func",
+      "ioctl": "IOCTL_SIMBATT_SET_TEMPERATURE",
+      "struct": "#scalar:ULONG",
+      "class": "L5 의무 생성됨 (buffer-length)",
+      "flex": [],
+      "arr_access": 0,
+      "sym_idx": [],
+      "loops": 0,
+      "len_guards": [
+        "(NT_SUCCESS(TempStatus) && (Length == sizeof(ULONG)))"
+      ],
+      "obl": 1
+    },
+    {
+      "driver": "simbatt/func",
+      "ioctl": "IOCTL_SIMBATT_SET_ESTIMATED_TIME",
+      "struct": "#scalar:ULONG",
+      "class": "L5 의무 생성됨 (buffer-length)",
+      "flex": [],
+      "arr_access": 0,
+      "sym_idx": [],
+      "loops": 0,
+      "len_guards": [
+        "(NT_SUCCESS(TempStatus) && (Length == sizeof(ULONG)))"
+      ],
+      "obl": 1
+    },
+    {
+      "driver": "KasanDemo-WDM/sys",
+      "ioctl": "IOCTL_KASANTRIGGER_INFO",
+      "struct": "#scalar:BOOLEAN",
+      "class": "L1 배열 필드/접근 없음",
+      "flex": [],
+      "arr_access": 0,
+      "sym_idx": [],
+      "loops": 0,
+      "len_guards": [
+        "(inBufLength != 0 || outBufLength != sizeof(BOOLEAN))"
+      ],
+      "obl": 0
+    },
+    {
+      "driver": "KasanDemo-WDM/sys",
+      "ioctl": "IOCTL_KASANTRIGGER_OOBR_STACK",
+      "struct": "#scalar:ULONG",
+      "class": "L5 의무 생성됨 (index-bound)",
+      "flex": [],
+      "arr_access": 0,
+      "sym_idx": [],
+      "loops": 0,
+      "len_guards": [
+        "(inBufLength != sizeof(ULONG) || outBufLength != sizeof(UCHA"
+      ],
+      "obl": 1
+    },
+    {
+      "driver": "KasanDemo-WDM/sys",
+      "ioctl": "IOCTL_KASANTRIGGER_OOBR_GLOBAL",
+      "struct": "#scalar:ULONG",
+      "class": "L5 의무 생성됨 (index-bound)",
+      "flex": [],
+      "arr_access": 0,
+      "sym_idx": [],
+      "loops": 0,
+      "len_guards": [
+        "(inBufLength != sizeof(ULONG) || outBufLength != sizeof(UCHA"
+      ],
+      "obl": 1
+    },
+    {
+      "driver": "KasanDemo-WDM/sys",
+      "ioctl": "IOCTL_KASANTRIGGER_OOBR_HEAP",
+      "struct": "#scalar:ULONG",
+      "class": "L1 배열 필드/접근 없음",
+      "flex": [],
+      "arr_access": 0,
+      "sym_idx": [],
+      "loops": 0,
+      "len_guards": [
+        "(inBufLength != sizeof(ULONG) || outBufLength != sizeof(UCHA"
+      ],
+      "obl": 0
+    },
+    {
+      "driver": "kmdf_fx2/driver",
+      "ioctl": "IOCTL_OSRUSBFX2_SET_BAR_GRAPH_DISPLAY",
+      "struct": "_BAR_GRAPH_STATE",
+      "class": "L1 배열 필드/접근 없음",
+      "flex": [],
+      "arr_access": 0,
+      "sym_idx": [],
+      "loops": 0,
+      "len_guards": [],
+      "obl": 0
+    },
+    {
+      "driver": "kmdf_fx2/driver",
+      "ioctl": "IOCTL_OSRUSBFX2_SET_7_SEGMENT_DISPLAY",
+      "struct": "#scalar:UCHAR",
+      "class": "L5 의무 생성됨 (buffer-length)",
+      "flex": [],
+      "arr_access": 0,
+      "sym_idx": [],
+      "loops": 0,
+      "len_guards": [],
+      "obl": 1
+    },
+    {
+      "driver": "umdf2_fx2/driver",
+      "ioctl": "IOCTL_OSRUSBFX2_SET_BAR_GRAPH_DISPLAY",
+      "struct": "_BAR_GRAPH_STATE",
+      "class": "L1 배열 필드/접근 없음",
+      "flex": [],
+      "arr_access": 0,
+      "sym_idx": [],
+      "loops": 0,
+      "len_guards": [],
+      "obl": 0
+    },
+    {
+      "driver": "umdf2_fx2/driver",
+      "ioctl": "IOCTL_OSRUSBFX2_SET_7_SEGMENT_DISPLAY",
+      "struct": "#scalar:UCHAR",
+      "class": "L5 의무 생성됨 (buffer-length)",
+      "flex": [],
+      "arr_access": 0,
+      "sym_idx": [],
+      "loops": 0,
+      "len_guards": [],
+      "obl": 1
+    },
+    {
+      "driver": "ivshmem",
+      "ioctl": "IOCTL_IVSHMEM_REQUEST_MMAP",
+      "struct": "#scalar:BOOLEAN",
+      "class": "L1 배열 필드/접근 없음",
+      "flex": [],
+      "arr_access": 0,
+      "sym_idx": [],
+      "loops": 0,
+      "len_guards": [],
+      "obl": 0
+    },
+    {
+      "driver": "ivshmem",
+      "ioctl": "IOCTL_IVSHMEM_REQUEST_KMAP",
+      "struct": "#scalar:BOOLEAN",
+      "class": "L1 배열 필드/접근 없음",
+      "flex": [],
+      "arr_access": 0,
+      "sym_idx": [],
+      "loops": 0,
+      "len_guards": [],
+      "obl": 0
+    },
+    {
+      "driver": "pci",
+      "ioctl": "IOCTL_VIRTFS_FUSE_REQUEST",
+      "struct": "fuse_in_header",
+      "class": "L1 배열 필드/접근 없음",
+      "flex": [],
+      "arr_access": 0,
+      "sym_idx": [],
+      "loops": 0,
+      "len_guards": [],
+      "obl": 0
+    },
+    {
+      "driver": "viosock/sys",
+      "ioctl": "IOCTL_SELECT",
+      "struct": "_VIRTIO_VSOCK_SELECT",
+      "class": "L5 의무 생성됨 (buffer-length,read-array)",
+      "flex": [],
+      "arr_access": 19,
+      "sym_idx": [
+        "i"
+      ],
+      "loops": 3,
+      "len_guards": [],
+      "obl": 19
+    }
+  ]
+}

@@ -1,0 +1,1440 @@
+{
+  "framework": "WDF",
+  "driver_file": "viosock_select_analysis/snapshots/pre/Device.c",
+  "boundary_summary": {
+    "source_files_scanned": 6,
+    "macros_collected": 112,
+    "driver_chain_verified": true,
+    "driver_cases_total": 3,
+    "driver_cases_resolved": 3,
+    "user_calls_total": 2,
+    "user_calls_resolved": 2,
+    "user_calls_interprocedural": 0,
+    "matched": 2,
+    "unsupported_patterns": []
+  },
+  "cases": [
+    {
+      "ioctl": "IOCTL_GET_CONFIG",
+      "processing_function": "VIOSockDeviceGetConfig",
+      "input_buffer": {
+        "var": "",
+        "decl_type": null
+      },
+      "error": "버퍼 구조체 타입 해석 실패",
+      "supported": false,
+      "mapped_from_user": true
+    },
+    {
+      "ioctl": "IOCTL_SELECT",
+      "handler": "VIOSockEvtIoDeviceControl",
+      "processing_function": "VIOSockSelect",
+      "entry": {
+        "via": "case_call",
+        "call_line": 589
+      },
+      "input_buffer": {
+        "var": "pSelect",
+        "decl_type": "PVIRTIO_VSOCK_SELECT",
+        "struct": "_VIRTIO_VSOCK_SELECT",
+        "retrieve": [
+          {
+            "api": "WdfRequestRetrieveInputBuffer",
+            "direction": "input",
+            "buffer_var": "pSelect",
+            "min_length_expr": "sizeof(*pSelect)",
+            "line": 970
+          },
+          {
+            "api": "WdfRequestRetrieveOutputBuffer",
+            "direction": "output",
+            "buffer_var": "pSelect",
+            "min_length_expr": "sizeof(*pSelect)",
+            "line": 980
+          }
+        ]
+      },
+      "fields": [
+        {
+          "field": "Fdss[0].fd_count",
+          "type": {
+            "type": "UINT",
+            "bits": 32,
+            "signed": false
+          },
+          "reads": [
+            {
+              "function": "VIOSockSelect",
+              "line": 991,
+              "source": "pSelect->Fdss[FDSET_READ].fd_count"
+            },
+            {
+              "function": "VIOSockSelectCopyFds",
+              "line": 924,
+              "source": "pSelect->Fdss[iFdSet].fd_count"
+            },
+            {
+              "function": "VIOSockSelectCopyFds",
+              "line": 951,
+              "source": "pSelect->Fdss[iFdSet].fd_count"
+            },
+            {
+              "function": "VIOSockSelectCheckPkt",
+              "line": 753,
+              "source": "pPkt->pSelect->Fdss[FDSET_READ].fd_count"
+            }
+          ],
+          "writes": []
+        },
+        {
+          "field": "Fdss[1].fd_count",
+          "type": {
+            "type": "UINT",
+            "bits": 32,
+            "signed": false
+          },
+          "reads": [
+            {
+              "function": "VIOSockSelect",
+              "line": 991,
+              "source": "pSelect->Fdss[FDSET_WRITE].fd_count"
+            },
+            {
+              "function": "VIOSockSelectCopyFds",
+              "line": 924,
+              "source": "pSelect->Fdss[iFdSet].fd_count"
+            },
+            {
+              "function": "VIOSockSelectCopyFds",
+              "line": 951,
+              "source": "pSelect->Fdss[iFdSet].fd_count"
+            },
+            {
+              "function": "VIOSockSelectCheckPkt",
+              "line": 753,
+              "source": "pPkt->pSelect->Fdss[FDSET_WRITE].fd_count"
+            }
+          ],
+          "writes": []
+        },
+        {
+          "field": "Fdss[2].fd_count",
+          "type": {
+            "type": "UINT",
+            "bits": 32,
+            "signed": false
+          },
+          "reads": [
+            {
+              "function": "VIOSockSelect",
+              "line": 991,
+              "source": "pSelect->Fdss[FDSET_EXCPT].fd_count"
+            },
+            {
+              "function": "VIOSockSelectCopyFds",
+              "line": 924,
+              "source": "pSelect->Fdss[iFdSet].fd_count"
+            },
+            {
+              "function": "VIOSockSelectCopyFds",
+              "line": 951,
+              "source": "pSelect->Fdss[iFdSet].fd_count"
+            },
+            {
+              "function": "VIOSockSelectCheckPkt",
+              "line": 754,
+              "source": "pPkt->pSelect->Fdss[FDSET_EXCPT].fd_count"
+            }
+          ],
+          "writes": []
+        },
+        {
+          "field": "Timeout",
+          "type": {
+            "type": "LONGLONG",
+            "bits": 64,
+            "signed": true
+          },
+          "reads": [
+            {
+              "function": "VIOSockSelect",
+              "line": 1032,
+              "source": "pSelect->Timeout"
+            },
+            {
+              "function": "VIOSockSelect",
+              "line": 1043,
+              "source": "pSelect->Timeout"
+            }
+          ],
+          "writes": []
+        },
+        {
+          "field": "Fdss[0].fd_array[i]",
+          "type": {
+            "type": "ULONGLONG",
+            "bits": 64,
+            "signed": false
+          },
+          "reads": [
+            {
+              "function": "VIOSockSelectCopyFds",
+              "line": 926,
+              "source": "pSelect->Fdss[iFdSet].fd_array[i]"
+            }
+          ],
+          "writes": []
+        },
+        {
+          "field": "Fdss[1].fd_array[i]",
+          "type": {
+            "type": "ULONGLONG",
+            "bits": 64,
+            "signed": false
+          },
+          "reads": [
+            {
+              "function": "VIOSockSelectCopyFds",
+              "line": 926,
+              "source": "pSelect->Fdss[iFdSet].fd_array[i]"
+            }
+          ],
+          "writes": []
+        },
+        {
+          "field": "Fdss[2].fd_array[i]",
+          "type": {
+            "type": "ULONGLONG",
+            "bits": 64,
+            "signed": false
+          },
+          "reads": [
+            {
+              "function": "VIOSockSelectCopyFds",
+              "line": 926,
+              "source": "pSelect->Fdss[iFdSet].fd_array[i]"
+            }
+          ],
+          "writes": []
+        },
+        {
+          "field": "Fdss[0]",
+          "type": {
+            "type": "VIRTIO_VSOCK_FD_SET",
+            "bits": null,
+            "signed": null
+          },
+          "reads": [
+            {
+              "function": "VIOSockSelectCheckPkt",
+              "line": 713,
+              "source": "pPkt->pSelect->Fdss[FDSET_READ]"
+            }
+          ],
+          "writes": []
+        },
+        {
+          "field": "Fdss[1]",
+          "type": {
+            "type": "VIRTIO_VSOCK_FD_SET",
+            "bits": null,
+            "signed": null
+          },
+          "reads": [
+            {
+              "function": "VIOSockSelectCheckPkt",
+              "line": 726,
+              "source": "pPkt->pSelect->Fdss[FDSET_WRITE]"
+            }
+          ],
+          "writes": []
+        },
+        {
+          "field": "Fdss[2]",
+          "type": {
+            "type": "VIRTIO_VSOCK_FD_SET",
+            "bits": null,
+            "signed": null
+          },
+          "reads": [
+            {
+              "function": "VIOSockSelectCheckPkt",
+              "line": 740,
+              "source": "pPkt->pSelect->Fdss[FDSET_EXCPT]"
+            }
+          ],
+          "writes": []
+        }
+      ],
+      "accesses": [
+        {
+          "field": "Fdss[0].fd_count",
+          "access": "read",
+          "type": {
+            "type": "UINT",
+            "bits": 32,
+            "signed": false
+          },
+          "function": "VIOSockSelect",
+          "file": "viosock_select_analysis/snapshots/pre/Device.c",
+          "line": 991,
+          "source": "pSelect->Fdss[FDSET_READ].fd_count"
+        },
+        {
+          "field": "Fdss[1].fd_count",
+          "access": "read",
+          "type": {
+            "type": "UINT",
+            "bits": 32,
+            "signed": false
+          },
+          "function": "VIOSockSelect",
+          "file": "viosock_select_analysis/snapshots/pre/Device.c",
+          "line": 991,
+          "source": "pSelect->Fdss[FDSET_WRITE].fd_count"
+        },
+        {
+          "field": "Fdss[2].fd_count",
+          "access": "read",
+          "type": {
+            "type": "UINT",
+            "bits": 32,
+            "signed": false
+          },
+          "function": "VIOSockSelect",
+          "file": "viosock_select_analysis/snapshots/pre/Device.c",
+          "line": 991,
+          "source": "pSelect->Fdss[FDSET_EXCPT].fd_count"
+        },
+        {
+          "field": "Timeout",
+          "access": "read",
+          "type": {
+            "type": "LONGLONG",
+            "bits": 64,
+            "signed": true
+          },
+          "function": "VIOSockSelect",
+          "file": "viosock_select_analysis/snapshots/pre/Device.c",
+          "line": 1032,
+          "source": "pSelect->Timeout"
+        },
+        {
+          "field": "Timeout",
+          "access": "read",
+          "type": {
+            "type": "LONGLONG",
+            "bits": 64,
+            "signed": true
+          },
+          "function": "VIOSockSelect",
+          "file": "viosock_select_analysis/snapshots/pre/Device.c",
+          "line": 1043,
+          "source": "pSelect->Timeout"
+        },
+        {
+          "field": "Fdss[0].fd_count",
+          "access": "read",
+          "type": {
+            "type": "UINT",
+            "bits": 32,
+            "signed": false
+          },
+          "function": "VIOSockSelectCopyFds",
+          "file": "viosock_select_analysis/snapshots/pre/Device.c",
+          "line": 924,
+          "source": "pSelect->Fdss[iFdSet].fd_count",
+          "binding": {
+            "iFdSet": "0",
+            "uStartIndex": "0"
+          }
+        },
+        {
+          "field": "Fdss[0].fd_array[i]",
+          "access": "read",
+          "type": {
+            "type": "ULONGLONG",
+            "bits": 64,
+            "signed": false
+          },
+          "function": "VIOSockSelectCopyFds",
+          "file": "viosock_select_analysis/snapshots/pre/Device.c",
+          "line": 926,
+          "source": "pSelect->Fdss[iFdSet].fd_array[i]",
+          "binding": {
+            "iFdSet": "0",
+            "uStartIndex": "0"
+          }
+        },
+        {
+          "field": "Fdss[0].fd_count",
+          "access": "read",
+          "type": {
+            "type": "UINT",
+            "bits": 32,
+            "signed": false
+          },
+          "function": "VIOSockSelectCopyFds",
+          "file": "viosock_select_analysis/snapshots/pre/Device.c",
+          "line": 951,
+          "source": "pSelect->Fdss[iFdSet].fd_count",
+          "binding": {
+            "iFdSet": "0",
+            "uStartIndex": "0"
+          }
+        },
+        {
+          "field": "Fdss[1].fd_count",
+          "access": "read",
+          "type": {
+            "type": "UINT",
+            "bits": 32,
+            "signed": false
+          },
+          "function": "VIOSockSelectCopyFds",
+          "file": "viosock_select_analysis/snapshots/pre/Device.c",
+          "line": 924,
+          "source": "pSelect->Fdss[iFdSet].fd_count",
+          "binding": {
+            "iFdSet": "1"
+          }
+        },
+        {
+          "field": "Fdss[1].fd_array[i]",
+          "access": "read",
+          "type": {
+            "type": "ULONGLONG",
+            "bits": 64,
+            "signed": false
+          },
+          "function": "VIOSockSelectCopyFds",
+          "file": "viosock_select_analysis/snapshots/pre/Device.c",
+          "line": 926,
+          "source": "pSelect->Fdss[iFdSet].fd_array[i]",
+          "binding": {
+            "iFdSet": "1"
+          }
+        },
+        {
+          "field": "Fdss[1].fd_count",
+          "access": "read",
+          "type": {
+            "type": "UINT",
+            "bits": 32,
+            "signed": false
+          },
+          "function": "VIOSockSelectCopyFds",
+          "file": "viosock_select_analysis/snapshots/pre/Device.c",
+          "line": 951,
+          "source": "pSelect->Fdss[iFdSet].fd_count",
+          "binding": {
+            "iFdSet": "1"
+          }
+        },
+        {
+          "field": "Fdss[2].fd_count",
+          "access": "read",
+          "type": {
+            "type": "UINT",
+            "bits": 32,
+            "signed": false
+          },
+          "function": "VIOSockSelectCopyFds",
+          "file": "viosock_select_analysis/snapshots/pre/Device.c",
+          "line": 924,
+          "source": "pSelect->Fdss[iFdSet].fd_count",
+          "binding": {
+            "iFdSet": "2"
+          }
+        },
+        {
+          "field": "Fdss[2].fd_array[i]",
+          "access": "read",
+          "type": {
+            "type": "ULONGLONG",
+            "bits": 64,
+            "signed": false
+          },
+          "function": "VIOSockSelectCopyFds",
+          "file": "viosock_select_analysis/snapshots/pre/Device.c",
+          "line": 926,
+          "source": "pSelect->Fdss[iFdSet].fd_array[i]",
+          "binding": {
+            "iFdSet": "2"
+          }
+        },
+        {
+          "field": "Fdss[2].fd_count",
+          "access": "read",
+          "type": {
+            "type": "UINT",
+            "bits": 32,
+            "signed": false
+          },
+          "function": "VIOSockSelectCopyFds",
+          "file": "viosock_select_analysis/snapshots/pre/Device.c",
+          "line": 951,
+          "source": "pSelect->Fdss[iFdSet].fd_count",
+          "binding": {
+            "iFdSet": "2"
+          }
+        },
+        {
+          "field": "Fdss[0]",
+          "access": "read",
+          "type": {
+            "type": "VIRTIO_VSOCK_FD_SET",
+            "bits": null,
+            "signed": null
+          },
+          "function": "VIOSockSelectCheckPkt",
+          "file": "viosock_select_analysis/snapshots/pre/Device.c",
+          "line": 713,
+          "source": "pPkt->pSelect->Fdss[FDSET_READ]"
+        },
+        {
+          "field": "Fdss[1]",
+          "access": "read",
+          "type": {
+            "type": "VIRTIO_VSOCK_FD_SET",
+            "bits": null,
+            "signed": null
+          },
+          "function": "VIOSockSelectCheckPkt",
+          "file": "viosock_select_analysis/snapshots/pre/Device.c",
+          "line": 726,
+          "source": "pPkt->pSelect->Fdss[FDSET_WRITE]"
+        },
+        {
+          "field": "Fdss[2]",
+          "access": "read",
+          "type": {
+            "type": "VIRTIO_VSOCK_FD_SET",
+            "bits": null,
+            "signed": null
+          },
+          "function": "VIOSockSelectCheckPkt",
+          "file": "viosock_select_analysis/snapshots/pre/Device.c",
+          "line": 740,
+          "source": "pPkt->pSelect->Fdss[FDSET_EXCPT]"
+        },
+        {
+          "field": "Fdss[0].fd_count",
+          "access": "read",
+          "type": {
+            "type": "UINT",
+            "bits": 32,
+            "signed": false
+          },
+          "function": "VIOSockSelectCheckPkt",
+          "file": "viosock_select_analysis/snapshots/pre/Device.c",
+          "line": 753,
+          "source": "pPkt->pSelect->Fdss[FDSET_READ].fd_count"
+        },
+        {
+          "field": "Fdss[1].fd_count",
+          "access": "read",
+          "type": {
+            "type": "UINT",
+            "bits": 32,
+            "signed": false
+          },
+          "function": "VIOSockSelectCheckPkt",
+          "file": "viosock_select_analysis/snapshots/pre/Device.c",
+          "line": 753,
+          "source": "pPkt->pSelect->Fdss[FDSET_WRITE].fd_count"
+        },
+        {
+          "field": "Fdss[2].fd_count",
+          "access": "read",
+          "type": {
+            "type": "UINT",
+            "bits": 32,
+            "signed": false
+          },
+          "function": "VIOSockSelectCheckPkt",
+          "file": "viosock_select_analysis/snapshots/pre/Device.c",
+          "line": 754,
+          "source": "pPkt->pSelect->Fdss[FDSET_EXCPT].fd_count"
+        }
+      ],
+      "interproc_edges": [
+        {
+          "from": "VIOSockSelect",
+          "to": "VIOSockSelectCopyFds",
+          "param": "pSelect",
+          "path": "(whole)",
+          "took_address": false,
+          "file": "viosock_select_analysis/snapshots/pre/Device.c",
+          "line": 1011,
+          "binding": {
+            "iFdSet": "0",
+            "uStartIndex": "0"
+          }
+        },
+        {
+          "from": "VIOSockSelect",
+          "to": "VIOSockSelectCopyFds",
+          "param": "pPkt",
+          "path": "(field-alias only)",
+          "took_address": false,
+          "file": "viosock_select_analysis/snapshots/pre/Device.c",
+          "line": 1011,
+          "binding": {
+            "iFdSet": "0",
+            "uStartIndex": "0"
+          },
+          "field_alias_prefixes": [
+            "pSelect"
+          ]
+        },
+        {
+          "from": "VIOSockSelect",
+          "to": "VIOSockSelectCopyFds",
+          "param": "pSelect",
+          "path": "(whole)",
+          "took_address": false,
+          "file": "viosock_select_analysis/snapshots/pre/Device.c",
+          "line": 1012,
+          "binding": {
+            "iFdSet": "1"
+          }
+        },
+        {
+          "from": "VIOSockSelect",
+          "to": "VIOSockSelectCopyFds",
+          "param": "pPkt",
+          "path": "(field-alias only)",
+          "took_address": false,
+          "file": "viosock_select_analysis/snapshots/pre/Device.c",
+          "line": 1012,
+          "binding": {
+            "iFdSet": "1"
+          },
+          "field_alias_prefixes": [
+            "pSelect"
+          ]
+        },
+        {
+          "from": "VIOSockSelect",
+          "to": "VIOSockSelectCopyFds",
+          "param": "pSelect",
+          "path": "(whole)",
+          "took_address": false,
+          "file": "viosock_select_analysis/snapshots/pre/Device.c",
+          "line": 1013,
+          "binding": {
+            "iFdSet": "2"
+          }
+        },
+        {
+          "from": "VIOSockSelect",
+          "to": "VIOSockSelectCopyFds",
+          "param": "pPkt",
+          "path": "(field-alias only)",
+          "took_address": false,
+          "file": "viosock_select_analysis/snapshots/pre/Device.c",
+          "line": 1013,
+          "binding": {
+            "iFdSet": "2"
+          },
+          "field_alias_prefixes": [
+            "pSelect"
+          ]
+        },
+        {
+          "from": "VIOSockSelect",
+          "to": "VIOSockSelectCheckPkt",
+          "param": "pPkt",
+          "path": "(field-alias only)",
+          "took_address": false,
+          "file": "viosock_select_analysis/snapshots/pre/Device.c",
+          "line": 1028,
+          "field_alias_prefixes": [
+            "pSelect"
+          ]
+        },
+        {
+          "from": "VIOSockSelect",
+          "to": "VIOSockSelectCleanupPkt",
+          "param": "pPkt",
+          "path": "(field-alias only)",
+          "took_address": false,
+          "file": "viosock_select_analysis/snapshots/pre/Device.c",
+          "line": 1070,
+          "field_alias_prefixes": [
+            "pSelect"
+          ]
+        },
+        {
+          "from": "VIOSockSelectCleanupPkt",
+          "to": "VIOSockSelectCleanupFds",
+          "param": "pPkt",
+          "path": "(field-alias only)",
+          "took_address": false,
+          "file": "viosock_select_analysis/snapshots/pre/Device.c",
+          "line": 686,
+          "binding": {
+            "iFdSet": "0",
+            "uStartIndex": "0"
+          },
+          "field_alias_prefixes": [
+            "pSelect"
+          ]
+        },
+        {
+          "from": "VIOSockSelectCleanupPkt",
+          "to": "VIOSockSelectCleanupFds",
+          "param": "pPkt",
+          "path": "(field-alias only)",
+          "took_address": false,
+          "file": "viosock_select_analysis/snapshots/pre/Device.c",
+          "line": 687,
+          "binding": {
+            "iFdSet": "1"
+          },
+          "field_alias_prefixes": [
+            "pSelect"
+          ]
+        },
+        {
+          "from": "VIOSockSelectCleanupPkt",
+          "to": "VIOSockSelectCleanupFds",
+          "param": "pPkt",
+          "path": "(field-alias only)",
+          "took_address": false,
+          "file": "viosock_select_analysis/snapshots/pre/Device.c",
+          "line": 688,
+          "binding": {
+            "iFdSet": "2"
+          },
+          "field_alias_prefixes": [
+            "pSelect"
+          ]
+        }
+      ],
+      "kernel_constraints": [
+        {
+          "kind": "guard",
+          "expr": "(FD_SETSIZE < pSelect->Fdss[FDSET_READ].fd_count + pSelect->Fdss[FDSET_WRITE].fd_count + pSelect->Fdss[FDSET_EXCPT].fd_count)",
+          "fields": [
+            "Fdss[0].fd_count",
+            "Fdss[1].fd_count",
+            "Fdss[2].fd_count"
+          ],
+          "operand_types": [
+            {
+              "field": "Fdss[0].fd_count",
+              "type": "UINT",
+              "bits": 32,
+              "signed": false
+            },
+            {
+              "field": "Fdss[1].fd_count",
+              "type": "UINT",
+              "bits": 32,
+              "signed": false
+            },
+            {
+              "field": "Fdss[2].fd_count",
+              "type": "UINT",
+              "bits": 32,
+              "signed": false
+            }
+          ],
+          "arith_bits": 32,
+          "signed": false,
+          "effect": {
+            "type": "reject",
+            "detail": "STATUS_INVALID_PARAMETER"
+          },
+          "function": "VIOSockSelect",
+          "file": "viosock_select_analysis/snapshots/pre/Device.c",
+          "line": 990,
+          "nest_depth": 0,
+          "dominates_use": true,
+          "dom_reason": "사용 지점 6개 모두 지배"
+        },
+        {
+          "kind": "guard",
+          "expr": "(pSelect->Timeout)",
+          "fields": [
+            "Timeout"
+          ],
+          "operand_types": [
+            {
+              "field": "Timeout",
+              "type": "LONGLONG",
+              "bits": 64,
+              "signed": true
+            }
+          ],
+          "arith_bits": 64,
+          "signed": true,
+          "effect": {
+            "type": "branch"
+          },
+          "function": "VIOSockSelect",
+          "file": "viosock_select_analysis/snapshots/pre/Device.c",
+          "line": 1032,
+          "nest_depth": 2
+        },
+        {
+          "kind": "loop",
+          "expr": "i < pSelect->Fdss[iFdSet].fd_count",
+          "fields": [
+            "Fdss[0].fd_count"
+          ],
+          "operand_types": [
+            {
+              "field": "Fdss[0].fd_count",
+              "type": "UINT",
+              "bits": 32,
+              "signed": false
+            }
+          ],
+          "arith_bits": 32,
+          "signed": false,
+          "effect": {
+            "type": "loop_bound"
+          },
+          "function": "VIOSockSelectCopyFds",
+          "file": "viosock_select_analysis/snapshots/pre/Device.c",
+          "line": 924,
+          "nest_depth": 0,
+          "binding": {
+            "iFdSet": "0",
+            "uStartIndex": "0"
+          }
+        },
+        {
+          "kind": "guard",
+          "expr": "(hSocket)",
+          "fields": [
+            "Fdss[0].fd_array[i]"
+          ],
+          "operand_types": [
+            {
+              "field": "Fdss[0].fd_array[i]",
+              "type": "ULONGLONG",
+              "bits": 64,
+              "signed": false
+            }
+          ],
+          "arith_bits": 64,
+          "signed": false,
+          "effect": {
+            "type": "branch"
+          },
+          "function": "VIOSockSelectCopyFds",
+          "file": "viosock_select_analysis/snapshots/pre/Device.c",
+          "line": 927,
+          "nest_depth": 1,
+          "binding": {
+            "iFdSet": "0",
+            "uStartIndex": "0"
+          }
+        },
+        {
+          "kind": "loop",
+          "expr": "i < pSelect->Fdss[iFdSet].fd_count",
+          "fields": [
+            "Fdss[1].fd_count"
+          ],
+          "operand_types": [
+            {
+              "field": "Fdss[1].fd_count",
+              "type": "UINT",
+              "bits": 32,
+              "signed": false
+            }
+          ],
+          "arith_bits": 32,
+          "signed": false,
+          "effect": {
+            "type": "loop_bound"
+          },
+          "function": "VIOSockSelectCopyFds",
+          "file": "viosock_select_analysis/snapshots/pre/Device.c",
+          "line": 924,
+          "nest_depth": 0,
+          "binding": {
+            "iFdSet": "1"
+          }
+        },
+        {
+          "kind": "guard",
+          "expr": "(hSocket)",
+          "fields": [
+            "Fdss[1].fd_array[i]"
+          ],
+          "operand_types": [
+            {
+              "field": "Fdss[1].fd_array[i]",
+              "type": "ULONGLONG",
+              "bits": 64,
+              "signed": false
+            }
+          ],
+          "arith_bits": 64,
+          "signed": false,
+          "effect": {
+            "type": "branch"
+          },
+          "function": "VIOSockSelectCopyFds",
+          "file": "viosock_select_analysis/snapshots/pre/Device.c",
+          "line": 927,
+          "nest_depth": 1,
+          "binding": {
+            "iFdSet": "1"
+          }
+        },
+        {
+          "kind": "loop",
+          "expr": "i < pSelect->Fdss[iFdSet].fd_count",
+          "fields": [
+            "Fdss[2].fd_count"
+          ],
+          "operand_types": [
+            {
+              "field": "Fdss[2].fd_count",
+              "type": "UINT",
+              "bits": 32,
+              "signed": false
+            }
+          ],
+          "arith_bits": 32,
+          "signed": false,
+          "effect": {
+            "type": "loop_bound"
+          },
+          "function": "VIOSockSelectCopyFds",
+          "file": "viosock_select_analysis/snapshots/pre/Device.c",
+          "line": 924,
+          "nest_depth": 0,
+          "binding": {
+            "iFdSet": "2"
+          }
+        },
+        {
+          "kind": "guard",
+          "expr": "(hSocket)",
+          "fields": [
+            "Fdss[2].fd_array[i]"
+          ],
+          "operand_types": [
+            {
+              "field": "Fdss[2].fd_array[i]",
+              "type": "ULONGLONG",
+              "bits": 64,
+              "signed": false
+            }
+          ],
+          "arith_bits": 64,
+          "signed": false,
+          "effect": {
+            "type": "branch"
+          },
+          "function": "VIOSockSelectCopyFds",
+          "file": "viosock_select_analysis/snapshots/pre/Device.c",
+          "line": 927,
+          "nest_depth": 1,
+          "binding": {
+            "iFdSet": "2"
+          }
+        }
+      ],
+      "kernel_value_guards": [],
+      "scalar_aliases": [
+        {
+          "function": "VIOSockSelectCopyFds",
+          "var": "hSocket",
+          "expr": "pSelect->Fdss[iFdSet].fd_array[i]",
+          "fields": [
+            "Fdss[0].fd_array[i]"
+          ]
+        }
+      ],
+      "return_flows": [
+        {
+          "function": "VIOSockSelect",
+          "var": "pContext",
+          "line": 956,
+          "call": "GetDeviceContextFromRequest(Request)",
+          "status": "unresolved",
+          "reason": "GetDeviceContextFromRequest: 콜리 정의 없음"
+        },
+        {
+          "function": "VIOSockSelect",
+          "var": "status",
+          "line": 970,
+          "call": "WdfRequestRetrieveInputBuffer(Request, sizeof(*pSelect), &pSelect, &stSelectLen)",
+          "status": "unresolved",
+          "reason": "WdfRequestRetrieveInputBuffer: 콜리 정의 없음"
+        },
+        {
+          "function": "VIOSockSelect",
+          "var": "status",
+          "line": 980,
+          "call": "WdfRequestRetrieveOutputBuffer(Request, sizeof(*pSelect), &pSelect, &stSelectLen)",
+          "status": "unresolved",
+          "reason": "WdfRequestRetrieveOutputBuffer: 콜리 정의 없음"
+        },
+        {
+          "function": "VIOSockSelect",
+          "var": "bIs32BitProcess",
+          "line": 997,
+          "call": "WdfRequestIsFrom32BitProcess(Request)",
+          "status": "unresolved",
+          "reason": "WdfRequestIsFrom32BitProcess: 콜리 정의 없음"
+        },
+        {
+          "function": "VIOSockSelect",
+          "var": "status",
+          "line": 1002,
+          "call": "WdfObjectAllocateContext(Request, &Attributes, &pPkt)",
+          "status": "unresolved",
+          "reason": "WdfObjectAllocateContext: 콜리 정의 없음"
+        },
+        {
+          "function": "VIOSockSelect",
+          "var": "status",
+          "line": 1034,
+          "call": "WdfRequestMarkCancelableEx(Request, VIOSockSelectCancel)",
+          "status": "unresolved",
+          "reason": "WdfRequestMarkCancelableEx: 콜리 정의 없음"
+        },
+        {
+          "function": "VIOSockSelectCopyFds",
+          "var": "Socket",
+          "line": 929,
+          "call": "VIOSockGetSocketFromHandle(pContext, hSocket, bIs32BitProcess)",
+          "status": "unresolved",
+          "reason": "VIOSockGetSocketFromHandle: 콜리 정의 없음"
+        },
+        {
+          "function": "VIOSockSelectCopyFds",
+          "var": "pSocket",
+          "line": 932,
+          "call": "GetSocketContext(Socket)",
+          "status": "unresolved",
+          "reason": "GetSocketContext: 콜리 정의 없음"
+        },
+        {
+          "function": "VIOSockSelectCheckPkt",
+          "var": "pSocket",
+          "line": 719,
+          "call": "GetSocketContext(pHandleSet[i].Socket)",
+          "status": "unresolved",
+          "reason": "GetSocketContext: 콜리 정의 없음"
+        },
+        {
+          "function": "VIOSockSelectCheckPkt",
+          "var": "pSocket",
+          "line": 732,
+          "call": "GetSocketContext(pHandleSet[i].Socket)",
+          "status": "unresolved",
+          "reason": "GetSocketContext: 콜리 정의 없음"
+        },
+        {
+          "function": "VIOSockSelectCheckPkt",
+          "var": "pSocket",
+          "line": 746,
+          "call": "GetSocketContext(pHandleSet[i].Socket)",
+          "status": "unresolved",
+          "reason": "GetSocketContext: 콜리 정의 없음"
+        }
+      ],
+      "pointer_aliases": [
+        {
+          "function": "VIOSockSelect",
+          "var": "pPkt",
+          "kind": "field-store",
+          "prefix": "pSelect",
+          "prefix_components": [
+            [
+              "field",
+              "pSelect"
+            ]
+          ],
+          "path": "(whole)",
+          "path_components": [],
+          "expr": "pPkt->pSelect = pSelect",
+          "line": 1009,
+          "certain": true
+        },
+        {
+          "function": "VIOSockSelectCopyFds",
+          "var": "hSocket",
+          "kind": "value-copy",
+          "path": "Fdss[0].fd_array[i]",
+          "path_components": [
+            [
+              "field",
+              "Fdss"
+            ],
+            [
+              "index",
+              "0"
+            ],
+            [
+              "field",
+              "fd_array"
+            ],
+            [
+              "index",
+              "i"
+            ]
+          ],
+          "expr": "pSelect->Fdss[iFdSet].fd_array[i]",
+          "line": 926,
+          "certain": false,
+          "reason": "스칼라 값 복사(포인터 별칭 아님) → Safety 미사용"
+        },
+        {
+          "function": "VIOSockSelectCopyFds",
+          "var": "pHandleSet",
+          "kind": "field-store",
+          "prefix": "[i].hSocket",
+          "prefix_components": [
+            [
+              "index",
+              "i"
+            ],
+            [
+              "field",
+              "hSocket"
+            ]
+          ],
+          "path": "Fdss[0].fd_array[i]",
+          "path_components": [
+            [
+              "field",
+              "Fdss"
+            ],
+            [
+              "index",
+              "0"
+            ],
+            [
+              "field",
+              "fd_array"
+            ],
+            [
+              "index",
+              "i"
+            ]
+          ],
+          "expr": "pHandleSet[i].hSocket = hSocket",
+          "line": 934,
+          "certain": false,
+          "reason": "접두사 인덱스 미해석 → 모호(미귀속)"
+        },
+        {
+          "function": "VIOSockSelectCopyFds",
+          "var": "hSocket",
+          "kind": "value-copy",
+          "path": "Fdss[1].fd_array[i]",
+          "path_components": [
+            [
+              "field",
+              "Fdss"
+            ],
+            [
+              "index",
+              "1"
+            ],
+            [
+              "field",
+              "fd_array"
+            ],
+            [
+              "index",
+              "i"
+            ]
+          ],
+          "expr": "pSelect->Fdss[iFdSet].fd_array[i]",
+          "line": 926,
+          "certain": false,
+          "reason": "스칼라 값 복사(포인터 별칭 아님) → Safety 미사용"
+        },
+        {
+          "function": "VIOSockSelectCopyFds",
+          "var": "pHandleSet",
+          "kind": "field-store",
+          "prefix": "[i].hSocket",
+          "prefix_components": [
+            [
+              "index",
+              "i"
+            ],
+            [
+              "field",
+              "hSocket"
+            ]
+          ],
+          "path": "Fdss[1].fd_array[i]",
+          "path_components": [
+            [
+              "field",
+              "Fdss"
+            ],
+            [
+              "index",
+              "1"
+            ],
+            [
+              "field",
+              "fd_array"
+            ],
+            [
+              "index",
+              "i"
+            ]
+          ],
+          "expr": "pHandleSet[i].hSocket = hSocket",
+          "line": 934,
+          "certain": false,
+          "reason": "접두사 인덱스 미해석 → 모호(미귀속)"
+        },
+        {
+          "function": "VIOSockSelectCopyFds",
+          "var": "hSocket",
+          "kind": "value-copy",
+          "path": "Fdss[2].fd_array[i]",
+          "path_components": [
+            [
+              "field",
+              "Fdss"
+            ],
+            [
+              "index",
+              "2"
+            ],
+            [
+              "field",
+              "fd_array"
+            ],
+            [
+              "index",
+              "i"
+            ]
+          ],
+          "expr": "pSelect->Fdss[iFdSet].fd_array[i]",
+          "line": 926,
+          "certain": false,
+          "reason": "스칼라 값 복사(포인터 별칭 아님) → Safety 미사용"
+        },
+        {
+          "function": "VIOSockSelectCopyFds",
+          "var": "pHandleSet",
+          "kind": "field-store",
+          "prefix": "[i].hSocket",
+          "prefix_components": [
+            [
+              "index",
+              "i"
+            ],
+            [
+              "field",
+              "hSocket"
+            ]
+          ],
+          "path": "Fdss[2].fd_array[i]",
+          "path_components": [
+            [
+              "field",
+              "Fdss"
+            ],
+            [
+              "index",
+              "2"
+            ],
+            [
+              "field",
+              "fd_array"
+            ],
+            [
+              "index",
+              "i"
+            ]
+          ],
+          "expr": "pHandleSet[i].hSocket = hSocket",
+          "line": 934,
+          "certain": false,
+          "reason": "접두사 인덱스 미해석 → 모호(미귀속)"
+        },
+        {
+          "function": "VIOSockSelectCheckPkt",
+          "var": "pFds",
+          "kind": "address-of",
+          "path": "Fdss[0]",
+          "path_components": [
+            [
+              "field",
+              "Fdss"
+            ],
+            [
+              "index",
+              "FDSET_READ"
+            ]
+          ],
+          "expr": "&pPkt->pSelect->Fdss[FDSET_READ]",
+          "line": 713,
+          "certain": false,
+          "reason": "pFds 이 함수 내 3회 대입 → 모호 → Safety 미사용"
+        },
+        {
+          "function": "VIOSockSelectCheckPkt",
+          "var": "pFds",
+          "kind": "address-of",
+          "path": "Fdss[1]",
+          "path_components": [
+            [
+              "field",
+              "Fdss"
+            ],
+            [
+              "index",
+              "FDSET_WRITE"
+            ]
+          ],
+          "expr": "&pPkt->pSelect->Fdss[FDSET_WRITE]",
+          "line": 726,
+          "certain": false,
+          "reason": "pFds 이 함수 내 3회 대입 → 모호 → Safety 미사용"
+        },
+        {
+          "function": "VIOSockSelectCheckPkt",
+          "var": "pFds",
+          "kind": "address-of",
+          "path": "Fdss[2]",
+          "path_components": [
+            [
+              "field",
+              "Fdss"
+            ],
+            [
+              "index",
+              "FDSET_EXCPT"
+            ]
+          ],
+          "expr": "&pPkt->pSelect->Fdss[FDSET_EXCPT]",
+          "line": 740,
+          "certain": false,
+          "reason": "pFds 이 함수 내 3회 대입 → 모호 → Safety 미사용"
+        }
+      ],
+      "supported": true,
+      "user_side": [],
+      "field_correspondence": [
+        {
+          "field": "Fdss[0]",
+          "kernel_reads": 1,
+          "kernel_writes": 0,
+          "user_writes": 0,
+          "user_reads": 0,
+          "correspondence": "kernel only (user write not resolved)"
+        },
+        {
+          "field": "Fdss[0].fd_array[i]",
+          "kernel_reads": 1,
+          "kernel_writes": 0,
+          "user_writes": 0,
+          "user_reads": 0,
+          "correspondence": "kernel only (user write not resolved)"
+        },
+        {
+          "field": "Fdss[0].fd_count",
+          "kernel_reads": 4,
+          "kernel_writes": 0,
+          "user_writes": 0,
+          "user_reads": 0,
+          "correspondence": "kernel only (user write not resolved)"
+        },
+        {
+          "field": "Fdss[1]",
+          "kernel_reads": 1,
+          "kernel_writes": 0,
+          "user_writes": 0,
+          "user_reads": 0,
+          "correspondence": "kernel only (user write not resolved)"
+        },
+        {
+          "field": "Fdss[1].fd_array[i]",
+          "kernel_reads": 1,
+          "kernel_writes": 0,
+          "user_writes": 0,
+          "user_reads": 0,
+          "correspondence": "kernel only (user write not resolved)"
+        },
+        {
+          "field": "Fdss[1].fd_count",
+          "kernel_reads": 4,
+          "kernel_writes": 0,
+          "user_writes": 0,
+          "user_reads": 0,
+          "correspondence": "kernel only (user write not resolved)"
+        },
+        {
+          "field": "Fdss[2]",
+          "kernel_reads": 1,
+          "kernel_writes": 0,
+          "user_writes": 0,
+          "user_reads": 0,
+          "correspondence": "kernel only (user write not resolved)"
+        },
+        {
+          "field": "Fdss[2].fd_array[i]",
+          "kernel_reads": 1,
+          "kernel_writes": 0,
+          "user_writes": 0,
+          "user_reads": 0,
+          "correspondence": "kernel only (user write not resolved)"
+        },
+        {
+          "field": "Fdss[2].fd_count",
+          "kernel_reads": 4,
+          "kernel_writes": 0,
+          "user_writes": 0,
+          "user_reads": 0,
+          "correspondence": "kernel only (user write not resolved)"
+        },
+        {
+          "field": "Timeout",
+          "kernel_reads": 2,
+          "kernel_writes": 0,
+          "user_writes": 0,
+          "user_reads": 0,
+          "correspondence": "kernel only (user write not resolved)"
+        }
+      ],
+      "user_path": "direct/unknown (사용자 측 검증 미발견 — 커널 K가 유일 관문)",
+      "mapped_from_user": false
+    },
+    {
+      "ioctl": "IOCTL_GET_AF",
+      "processing_function": "VIOSockDeviceGetAf",
+      "input_buffer": {
+        "var": "",
+        "decl_type": null
+      },
+      "error": "버퍼 구조체 타입 해석 실패",
+      "supported": false,
+      "mapped_from_user": true
+    }
+  ],
+  "files": {
+    "user": [
+      "viosock_select_analysis/snapshots/pre/vio_sockets.h"
+    ],
+    "driver": [
+      "viosock_select_analysis/snapshots/pre/Device.c"
+    ],
+    "header": [
+      "viosock_select_analysis/snapshots/pre/public.h",
+      "viosock_select_analysis/snapshots/pre/viosock.h",
+      "viosock_select_analysis/snapshots/pre/vio_sockets.h"
+    ]
+  }
+}

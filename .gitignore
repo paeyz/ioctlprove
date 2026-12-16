@@ -1,0 +1,68 @@
+# ─── 비공개: 책임공개 절차 진행 중인 자료 ─────────────────────────────────────
+# 절차가 끝나기 전에는 공개하지 않는다.
+private/
+
+# Obsidian 연구 노트(vault) 전체. 공개용 요약은 README.md 에 있다.
+wiki/
+
+# ─── 분석 대상 소스 (외부 저장소) ──────────────────────────────────────────────
+# 커밋하지 않는다. targets/targets.lock.json 의 커밋 핀으로 재현한다:
+#   python3 targets/fetch.py
+Windows-driver-samples/
+kvm-guest-drivers-windows/
+dokany/
+winfsp/
+usbdk/
+windivert/
+tap-windows6/
+vigembus/
+wintun/
+
+# ─── 외부 도구 (수 GB) ────────────────────────────────────────────────────────
+# tools/README.md 의 안내로 설치한다(그 안내문만 커밋한다).
+tools/*
+!tools/README.md
+
+# ─── 발견 내용을 담은 트리아지 결과 ──────────────────────────────────────────
+# 기계 트리아지 출력에 SAT 의무의 파일:줄이 그대로 들어 있다 — 사실상 취약점 기술서다.
+# 스크립트를 돌리면 재생성되므로 커밋하지 않는다.
+experiments/driver_hunt/triage_review.json
+experiments/driver_hunt/candidates.json
+experiments/driver_hunt/e2e.json
+# 포인터 손실 계측 결과 — 취약 case 이름과 사이트 줄번호를 담는다(위와 같은 이유)
+experiments/pointer_eval/census_ptr.json
+
+# ─── 재생성 가능한 산출물 ─────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+# git 은 **같은 줄의 트레일링 주석을 지원하지 않는다** — `패턴  # 설명` 은 패턴 전체가
+# 리터럴로 취급돼 아무것도 제외하지 못한다. 주석은 반드시 별도 줄에 둔다.
+#
+
+# Joern 이 저장소 루트에 만드는 CPG 작업 디렉터리(재생성 가능, 2.2MB)
+workspace/
+
+# CodeQL 데이터베이스(수백 MB). 실험은 스크래치패드에 만드는 것이 기본이다.
+experiments/*/db_*/
+
+# LLVM IR 덤프(`*.ll`)는 **커밋한다** — 전부 합쳐 44KB 이고, 13·실험의
+# 재현 자료로 README 에서 직접 인용한다(`loopoff.O1.ll` 등). 그래서 제외하지 않는다.
+*.o
+*.obj
+*.ilk
+*.pdb
+*.exe
+
+# ─── 편집기 / 도구 상태 ───────────────────────────────────────────────────────
+.omc/
+.vscode/
+.DS_Store
+
+# 작업용 문서. 저장소에 넣지 않는다.
+docs/
+# 변이 검사 결과: 대상 드라이버의 의무 위치(file:line)를 담는다 → 로컬 전용
+eval/mutation_result.json
+
+# 미공개 평가셋(외부 드라이버 클론) — 소스는 커밋하지 않고 커밋 해시만 고정
+heldout/
+eval/mutation_result_*.json

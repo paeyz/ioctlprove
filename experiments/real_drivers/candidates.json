@@ -1,0 +1,375 @@
+[
+  {
+    "driver": "kmdf/sys",
+    "ioctl": "IOCTL_NONPNP_METHOD_BUFFERED",
+    "pf": "FileEvtIoDeviceControl",
+    "struct": "#scalar:CHAR",
+    "kind": "copy-length",
+    "target": "RtlCopyMemory(data) [src]",
+    "line": 864,
+    "obligation": "OutputBufferLength <= 38",
+    "basis": "복사 대상 data 크기식 38(kernel-array) + 입력 유래 길이 __ioctl_output_length",
+    "K_used": [],
+    "loop_facts": [],
+    "library": "unknown",
+    "counterexample": {
+      "__ioctl_input_length": 0,
+      "__ioctl_output_length": 9223372036854775808
+    },
+    "assumptions": [
+      "WDF retrieve 성공 → 입력 길이 >= 0 (실패 가드가 사용 지점을 지배)"
+    ],
+    "input_length": {
+      "vars": [
+        "bufSize",
+        "InputBufferLength"
+      ],
+      "exprs": [],
+      "min_expr": "0",
+      "sources": [
+        "wdf-retrieve-out",
+        "wdf-handler-param"
+      ],
+      "min_guarded": true,
+      "bits": 64,
+      "out_vars": [
+        "bufSize",
+        "OutputBufferLength"
+      ],
+      "out_exprs": []
+    }
+  },
+  {
+    "driver": "kmdf/sys",
+    "ioctl": "IOCTL_NONPNP_METHOD_OUT_DIRECT",
+    "pf": "FileEvtIoDeviceControl",
+    "struct": "#scalar:CHAR",
+    "kind": "copy-length",
+    "target": "RtlCopyMemory(data) [src]",
+    "line": 976,
+    "obligation": "OutputBufferLength <= 38",
+    "basis": "복사 대상 data 크기식 38(kernel-array) + 입력 유래 길이 __ioctl_output_length",
+    "K_used": [],
+    "loop_facts": [],
+    "library": "unknown",
+    "counterexample": {
+      "__ioctl_input_length": 0,
+      "__ioctl_output_length": 9223372036854775808
+    },
+    "assumptions": [
+      "WDF retrieve 성공 → 입력 길이 >= 0 (실패 가드가 사용 지점을 지배)"
+    ],
+    "input_length": {
+      "vars": [
+        "bufSize",
+        "InputBufferLength"
+      ],
+      "exprs": [],
+      "min_expr": "0",
+      "sources": [
+        "wdf-retrieve-out",
+        "wdf-handler-param"
+      ],
+      "min_guarded": true,
+      "bits": 64,
+      "out_vars": [
+        "bufSize",
+        "OutputBufferLength"
+      ],
+      "out_exprs": []
+    }
+  },
+  {
+    "driver": "kmdf/sys",
+    "ioctl": "IOCTL_NONPNP_METHOD_NEITHER",
+    "pf": "FileEvtIoDeviceControl",
+    "struct": "#scalar:CHAR",
+    "kind": "copy-length",
+    "target": "RtlCopyMemory(data) [src]",
+    "line": 1027,
+    "obligation": "outBufLength <= 38",
+    "basis": "복사 대상 data 크기식 38(kernel-array) + 입력 유래 길이 __ioctl_output_length",
+    "K_used": [],
+    "loop_facts": [],
+    "library": "unknown",
+    "counterexample": {
+      "__ioctl_input_length": 0,
+      "__ioctl_output_length": 9223372036854775808
+    },
+    "assumptions": [],
+    "input_length": {
+      "vars": [
+        "inBufLength",
+        "InputBufferLength"
+      ],
+      "exprs": [],
+      "min_expr": null,
+      "sources": [
+        "wdf-retrieve-out",
+        "wdf-handler-param"
+      ],
+      "min_guarded": false,
+      "bits": 64,
+      "out_vars": [
+        "outBufLength",
+        "OutputBufferLength"
+      ],
+      "out_exprs": []
+    }
+  },
+  {
+    "driver": "wdm/sys",
+    "ioctl": "IOCTL_SIOCTL_METHOD_BUFFERED",
+    "pf": "SioctlDeviceControl",
+    "struct": "#scalar:CHAR",
+    "kind": "copy-length",
+    "target": "RtlCopyBytes(data) [src]",
+    "line": 368,
+    "obligation": "outBufLength <= 38",
+    "basis": "복사 대상 data 크기식 38(kernel-array) + 입력 유래 길이 __ioctl_output_length",
+    "K_used": [],
+    "loop_facts": [],
+    "library": "unknown",
+    "counterexample": {
+      "__ioctl_input_length": 0,
+      "__ioctl_output_length": 39
+    },
+    "assumptions": [
+      "WDF 계약에 따라 retrieve 의 실제 길이 = InputBufferLength 로 동일 기호 모델링"
+    ],
+    "input_length": {
+      "vars": [
+        "inBufLength"
+      ],
+      "exprs": [
+        "irpSp->Parameters.DeviceIoControl.InputBufferLength"
+      ],
+      "min_expr": null,
+      "sources": [
+        "wdm-irp-stack"
+      ],
+      "min_guarded": true,
+      "bits": 32,
+      "out_vars": [
+        "outBufLength"
+      ],
+      "out_exprs": [
+        "irpSp->Parameters.DeviceIoControl.OutputBufferLength"
+      ]
+    }
+  },
+  {
+    "driver": "wdm/sys",
+    "ioctl": "IOCTL_SIOCTL_METHOD_NEITHER",
+    "pf": "SioctlDeviceControl",
+    "struct": "#scalar:CHAR",
+    "kind": "copy-length",
+    "target": "RtlCopyBytes(data) [src]",
+    "line": 566,
+    "obligation": "outBufLength <= 38",
+    "basis": "복사 대상 data 크기식 38(kernel-array) + 입력 유래 길이 __ioctl_output_length",
+    "K_used": [],
+    "loop_facts": [],
+    "library": "unknown",
+    "counterexample": {
+      "__ioctl_input_length": 0,
+      "__ioctl_output_length": 39
+    },
+    "assumptions": [
+      "WDF 계약에 따라 retrieve 의 실제 길이 = InputBufferLength 로 동일 기호 모델링"
+    ],
+    "input_length": {
+      "vars": [
+        "inBufLength"
+      ],
+      "exprs": [
+        "irpSp->Parameters.DeviceIoControl.InputBufferLength"
+      ],
+      "min_expr": null,
+      "sources": [
+        "wdm-irp-stack"
+      ],
+      "min_guarded": true,
+      "bits": 32,
+      "out_vars": [
+        "outBufLength"
+      ],
+      "out_exprs": [
+        "irpSp->Parameters.DeviceIoControl.OutputBufferLength"
+      ]
+    }
+  },
+  {
+    "driver": "wdm/sys",
+    "ioctl": "IOCTL_SIOCTL_METHOD_OUT_DIRECT",
+    "pf": "SioctlDeviceControl",
+    "struct": "#scalar:CHAR",
+    "kind": "copy-length",
+    "target": "RtlCopyBytes(data) [src]",
+    "line": 683,
+    "obligation": "outBufLength <= 38",
+    "basis": "복사 대상 data 크기식 38(kernel-array) + 입력 유래 길이 __ioctl_output_length",
+    "K_used": [],
+    "loop_facts": [],
+    "library": "unknown",
+    "counterexample": {
+      "__ioctl_input_length": 0,
+      "__ioctl_output_length": 39
+    },
+    "assumptions": [
+      "WDF 계약에 따라 retrieve 의 실제 길이 = InputBufferLength 로 동일 기호 모델링"
+    ],
+    "input_length": {
+      "vars": [
+        "inBufLength"
+      ],
+      "exprs": [
+        "irpSp->Parameters.DeviceIoControl.InputBufferLength"
+      ],
+      "min_expr": null,
+      "sources": [
+        "wdm-irp-stack"
+      ],
+      "min_guarded": true,
+      "bits": 32,
+      "out_vars": [
+        "outBufLength"
+      ],
+      "out_exprs": [
+        "irpSp->Parameters.DeviceIoControl.OutputBufferLength"
+      ]
+    }
+  },
+  {
+    "driver": "KasanDemo-WDM/sys",
+    "ioctl": "IOCTL_KASANTRIGGER_OOBR_STACK",
+    "pf": "KasanTriggerDeviceControl",
+    "struct": "#scalar:ULONG",
+    "kind": "index-bound",
+    "target": "StackVariable[Index]",
+    "line": 68,
+    "obligation": "Index <= 8 - 1",
+    "basis": "커널 배열 StackVariable 크기 8(UCHAR) + 입력 유래 인덱스 (*)",
+    "K_used": [
+      "(inBufLength != sizeof(ULONG) || outBufLength != sizeof(UCHAR))"
+    ],
+    "loop_facts": [],
+    "library": "unknown",
+    "counterexample": {
+      "__ioctl_input_length": 4,
+      "__ioctl_output_length": 1,
+      "(*)": 4294967288
+    },
+    "assumptions": [
+      "WDF 계약에 따라 retrieve 의 실제 길이 = InputBufferLength 로 동일 기호 모델링"
+    ],
+    "input_length": {
+      "vars": [
+        "inBufLength"
+      ],
+      "exprs": [
+        "irpSp->Parameters.DeviceIoControl.InputBufferLength"
+      ],
+      "min_expr": null,
+      "sources": [
+        "wdm-irp-stack"
+      ],
+      "min_guarded": false,
+      "bits": 32,
+      "out_vars": [
+        "outBufLength"
+      ],
+      "out_exprs": [
+        "irpSp->Parameters.DeviceIoControl.OutputBufferLength"
+      ]
+    }
+  },
+  {
+    "driver": "KasanDemo-WDM/sys",
+    "ioctl": "IOCTL_KASANTRIGGER_OOBR_GLOBAL",
+    "pf": "KasanTriggerDeviceControl",
+    "struct": "#scalar:ULONG",
+    "kind": "index-bound",
+    "target": "GlobalVariable[Index]",
+    "line": 81,
+    "obligation": "Index <= 8 - 1",
+    "basis": "커널 배열 GlobalVariable 크기 8(UCHAR) + 입력 유래 인덱스 (*)",
+    "K_used": [
+      "(inBufLength != sizeof(ULONG) || outBufLength != sizeof(UCHAR))"
+    ],
+    "loop_facts": [],
+    "library": "unknown",
+    "counterexample": {
+      "__ioctl_input_length": 4,
+      "__ioctl_output_length": 1,
+      "(*)": 4294967288
+    },
+    "assumptions": [
+      "WDF 계약에 따라 retrieve 의 실제 길이 = InputBufferLength 로 동일 기호 모델링"
+    ],
+    "input_length": {
+      "vars": [
+        "inBufLength"
+      ],
+      "exprs": [
+        "irpSp->Parameters.DeviceIoControl.InputBufferLength"
+      ],
+      "min_expr": null,
+      "sources": [
+        "wdm-irp-stack"
+      ],
+      "min_guarded": false,
+      "bits": 32,
+      "out_vars": [
+        "outBufLength"
+      ],
+      "out_exprs": [
+        "irpSp->Parameters.DeviceIoControl.OutputBufferLength"
+      ]
+    }
+  },
+  {
+    "driver": "KasanDemo-WDM/sys",
+    "ioctl": "IOCTL_KASANTRIGGER_OOBR_HEAP",
+    "pf": "KasanTriggerDeviceControl",
+    "struct": "#scalar:ULONG",
+    "kind": "index-bound",
+    "target": "buffer[Index]",
+    "line": 102,
+    "obligation": "Index <= (KASANTRIGGER_ARRAY_SIZE)/1 - 1",
+    "basis": "커널 배열 buffer 크기 (KASANTRIGGER_ARRAY_SIZE)/1(PCHAR) + 입력 유래 인덱스 (*)",
+    "K_used": [
+      "(inBufLength != sizeof(ULONG) || outBufLength != sizeof(UCHAR))"
+    ],
+    "loop_facts": [],
+    "library": "unknown",
+    "counterexample": {
+      "__ioctl_input_length": 4,
+      "__ioctl_output_length": 1,
+      "(*)": 4294967288
+    },
+    "assumptions": [
+      "WDF 계약에 따라 retrieve 의 실제 길이 = InputBufferLength 로 동일 기호 모델링"
+    ],
+    "input_length": {
+      "vars": [
+        "inBufLength"
+      ],
+      "exprs": [
+        "irpSp->Parameters.DeviceIoControl.InputBufferLength"
+      ],
+      "min_expr": null,
+      "sources": [
+        "wdm-irp-stack"
+      ],
+      "min_guarded": false,
+      "bits": 32,
+      "out_vars": [
+        "outBufLength"
+      ],
+      "out_exprs": [
+        "irpSp->Parameters.DeviceIoControl.OutputBufferLength"
+      ]
+    }
+  }
+]

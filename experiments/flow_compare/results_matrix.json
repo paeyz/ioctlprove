@@ -1,0 +1,311 @@
+[
+  {
+    "case": "t0_direct",
+    "P": "T0",
+    "group": "대조군",
+    "kind": "대조군 직접 필드",
+    "treesitter": {
+      "verdict": "ok",
+      "note": "guard✅[0] loop✅[0]",
+      "linked": [
+        0
+      ],
+      "symbolic": []
+    },
+    "joern_engine": {
+      "buf_attribution": false,
+      "cross_fn_return": false,
+      "callsite_resolved_sets": [],
+      "cross_paths": []
+    },
+    "joern_rules": {
+      "alias": [],
+      "guards_selected": [
+        [
+          18,
+          "pReq->Sets[SET_A].count > LIMIT"
+        ]
+      ],
+      "guards_resolvable": [
+        [
+          18,
+          "pReq->Sets[SET_A].count > LIMIT"
+        ]
+      ]
+    },
+    "joern_flow_counts": {
+      "F2G": "2",
+      "B2G": "0",
+      "F2L": "3",
+      "B2L": "0"
+    }
+  },
+  {
+    "case": "t1_retval",
+    "P": "T1",
+    "group": "①반환값",
+    "kind": "반환값 전파",
+    "treesitter": {
+      "verdict": "ok",
+      "note": "guard✅[0] loop✅[0]",
+      "linked": [
+        0
+      ],
+      "symbolic": []
+    },
+    "joern_engine": {
+      "buf_attribution": false,
+      "cross_fn_return": true,
+      "callsite_resolved_sets": [
+        0
+      ],
+      "cross_paths": [
+        "p->Sets[k].count => return p->Sets[k].count; => RET => T1GetCount(pReq, SET_A) => n => n => n > LIMIT",
+        "p->Sets[k].count => return p->Sets[k].count; => RET => T1GetCount(pReq, SET_A) => n => n => n => i => i < n"
+      ]
+    },
+    "joern_rules": {
+      "alias": [],
+      "guards_selected": [],
+      "guards_resolvable": []
+    },
+    "joern_flow_counts": {
+      "F2G": "1",
+      "B2G": "0",
+      "F2L": "1",
+      "B2L": "0"
+    }
+  },
+  {
+    "case": "t1fp_argsens",
+    "P": "T1FP",
+    "group": "①반환값(FP)",
+    "kind": "반환값 인자 민감도(가드 A/루프 B)",
+    "treesitter": {
+      "verdict": "ok",
+      "note": "guard✅[0] loop✅[1]",
+      "linked": [
+        0,
+        1
+      ],
+      "symbolic": []
+    },
+    "joern_engine": {
+      "buf_attribution": false,
+      "cross_fn_return": true,
+      "callsite_resolved_sets": [
+        0,
+        1
+      ],
+      "cross_paths": [
+        "p->Sets[k].count => return p->Sets[k].count; => RET => T1FPGetCount(pReq, SET_A) => n0 => n0 => n0 > LIMIT",
+        "p->Sets[k].count => return p->Sets[k].count; => RET => T1FPGetCount(pReq, SET_B) => n1 => n1 => i => i < n1"
+      ]
+    },
+    "joern_rules": {
+      "alias": [],
+      "guards_selected": [],
+      "guards_resolvable": []
+    },
+    "joern_flow_counts": {
+      "F2G": "1",
+      "B2G": "0",
+      "F2L": "1",
+      "B2L": "0"
+    }
+  },
+  {
+    "case": "t2a_localalias",
+    "P": "T2A",
+    "group": "②포인터별칭(지역)",
+    "kind": "지역 포인터 별칭",
+    "treesitter": {
+      "verdict": "ok",
+      "note": "guard✅[0] loop✅[0]",
+      "linked": [
+        0
+      ],
+      "symbolic": []
+    },
+    "joern_engine": {
+      "buf_attribution": false,
+      "cross_fn_return": false,
+      "callsite_resolved_sets": [],
+      "cross_paths": []
+    },
+    "joern_rules": {
+      "alias": [
+        "q"
+      ],
+      "guards_selected": [
+        [
+          21,
+          "q->Sets[SET_A].count > LIMIT"
+        ]
+      ],
+      "guards_resolvable": []
+    },
+    "joern_flow_counts": {
+      "F2G": "2",
+      "B2G": "0",
+      "F2L": "3",
+      "B2L": "0"
+    }
+  },
+  {
+    "case": "t2b_structfield",
+    "P": "T2B",
+    "group": "②포인터별칭(구조체필드)",
+    "kind": "구조체 필드 경유 별칭",
+    "treesitter": {
+      "verdict": "miss",
+      "note": "❌guard 미연결 ❌loop 미연결",
+      "linked": [],
+      "symbolic": []
+    },
+    "joern_engine": {
+      "buf_attribution": false,
+      "cross_fn_return": false,
+      "callsite_resolved_sets": [],
+      "cross_paths": []
+    },
+    "joern_rules": {
+      "alias": [],
+      "guards_selected": [],
+      "guards_resolvable": []
+    },
+    "joern_flow_counts": {
+      "F2G": "2",
+      "B2G": "0",
+      "F2L": "3",
+      "B2L": "0"
+    }
+  },
+  {
+    "case": "t2c_doubleptr",
+    "P": "T2C",
+    "group": "②포인터별칭(이중간접)",
+    "kind": "이중 간접",
+    "treesitter": {
+      "verdict": "miss",
+      "note": "❌guard 미연결 ❌loop 미연결",
+      "linked": [],
+      "symbolic": []
+    },
+    "joern_engine": {
+      "buf_attribution": false,
+      "cross_fn_return": false,
+      "callsite_resolved_sets": [],
+      "cross_paths": []
+    },
+    "joern_rules": {
+      "alias": [
+        "pp"
+      ],
+      "guards_selected": [
+        [
+          21,
+          "(*pp)->Sets[SET_A].count > LIMIT"
+        ]
+      ],
+      "guards_resolvable": []
+    },
+    "joern_flow_counts": {
+      "F2G": "2",
+      "B2G": "0",
+      "F2L": "3",
+      "B2L": "0"
+    }
+  },
+  {
+    "case": "t2fp_otherobj",
+    "P": "T2FP",
+    "group": "②포인터별칭(FP)",
+    "kind": "다른 객체(입력 귀속되면 FP)",
+    "treesitter": {
+      "verdict": "ok",
+      "note": "guard⬜무귀속 loop⬜무귀속",
+      "linked": [],
+      "symbolic": []
+    },
+    "joern_engine": {
+      "buf_attribution": false,
+      "cross_fn_return": false,
+      "callsite_resolved_sets": [],
+      "cross_paths": []
+    },
+    "joern_rules": {
+      "alias": [],
+      "guards_selected": [],
+      "guards_resolvable": []
+    },
+    "joern_flow_counts": {
+      "F2G": "2",
+      "B2G": "0",
+      "F2L": "3",
+      "B2L": "0"
+    }
+  },
+  {
+    "case": "t3_interproc",
+    "P": "T3",
+    "group": "③함수간필드",
+    "kind": "함수 간 필드 전파",
+    "treesitter": {
+      "verdict": "partial",
+      "note": "⚠️loop 심볼릭(k) guard⬜무귀속",
+      "linked": [],
+      "symbolic": [
+        "k"
+      ]
+    },
+    "joern_engine": {
+      "buf_attribution": false,
+      "cross_fn_return": false,
+      "callsite_resolved_sets": [],
+      "cross_paths": []
+    },
+    "joern_rules": {
+      "alias": [],
+      "guards_selected": [],
+      "guards_resolvable": []
+    },
+    "joern_flow_counts": {
+      "F2G": "0",
+      "B2G": "0",
+      "F2L": "2",
+      "B2L": "0"
+    }
+  },
+  {
+    "case": "t3fp_othercaller",
+    "P": "T3FP",
+    "group": "③함수간필드(FP)",
+    "kind": "호출부 구분(SET_B는 타객체)",
+    "treesitter": {
+      "verdict": "partial",
+      "note": "⚠️loop 심볼릭(k) guard⬜무귀속",
+      "linked": [],
+      "symbolic": [
+        "k"
+      ]
+    },
+    "joern_engine": {
+      "buf_attribution": false,
+      "cross_fn_return": false,
+      "callsite_resolved_sets": [],
+      "cross_paths": []
+    },
+    "joern_rules": {
+      "alias": [],
+      "guards_selected": [],
+      "guards_resolvable": []
+    },
+    "joern_flow_counts": {
+      "F2G": "0",
+      "B2G": "0",
+      "F2L": "2",
+      "B2L": "0"
+    }
+  }
+]

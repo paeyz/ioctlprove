@@ -1,0 +1,27 @@
+{
+  "unit_tests": {
+    "passed": 93,
+    "ground_truth_6of6": true,
+    "completed": true
+  },
+  "sample_corpus": {
+    "per_set": {
+      "sioctl": 3,
+      "nonpnp": 3,
+      "KasanDemo": 3
+    },
+    "total_sat": 9
+  },
+  "hunt_targets": {
+    "sat": 6,
+    "unsat": 93,
+    "unknown": 15,
+    "defuse_supported_targets": "8/13"
+  },
+  "real_targets": {
+    "sat": 0,
+    "unsat": 87,
+    "unknown": 3,
+    "defuse_supported_targets": "6/10"
+  }
+}

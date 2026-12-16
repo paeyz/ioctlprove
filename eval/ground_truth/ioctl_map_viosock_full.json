@@ -1,0 +1,329 @@
+{
+  "framework_detected": "WDF",
+  "driver": {
+    "framework": "WDF",
+    "nt_device": "\\Device\\Viosock",
+    "dos_device": "\\DosDevices\\Viosock",
+    "handler": "VIOSockEvtIoDeviceControl",
+    "evidence": {
+      "device_name_macro": "VIOSOCK_DEVICE_NAME",
+      "wdf_assign_name_line": 254,
+      "symlink_macro": "VIOSOCK_SYMLINK_NAME",
+      "wdf_create_symlink_line": 298,
+      "dispatch_assign_line": 342,
+      "handler_decl_line": 580,
+      "switch_line": 593
+    },
+    "cases": [
+      {
+        "name": "IOCTL_GET_CONFIG",
+        "line": 595,
+        "ioctl": {
+          "resolved": true,
+          "value": 134295556,
+          "hex": "0x08013004",
+          "device_type": 2049,
+          "function": 3073,
+          "method": 0,
+          "access": 0,
+          "form": "CTL_CODE"
+        }
+      },
+      {
+        "name": "IOCTL_SELECT",
+        "line": 599,
+        "ioctl": {
+          "resolved": true,
+          "value": 134295560,
+          "hex": "0x08013008",
+          "device_type": 2049,
+          "function": 3074,
+          "method": 0,
+          "access": 0,
+          "form": "CTL_CODE"
+        }
+      },
+      {
+        "name": "IOCTL_GET_AF",
+        "line": 603,
+        "ioctl": {
+          "resolved": true,
+          "value": 134295564,
+          "hex": "0x0801300C",
+          "device_type": 2049,
+          "function": 3075,
+          "method": 0,
+          "access": 0,
+          "form": "CTL_CODE"
+        }
+      }
+    ],
+    "file": "kvm-guest-drivers-windows/viosock/sys/Device.c",
+    "chain_verified": true
+  },
+  "user": {
+    "opens": [
+      {
+        "abi": "win32",
+        "function": "CreateFileW",
+        "file": "kvm-guest-drivers-windows/viosock/inc/vio_sockets.h",
+        "line": 70,
+        "handle": "hDevice",
+        "device_path": "\\??\\Viosock",
+        "device_macro": "VIOSOCK_NAME",
+        "device_resolved": true
+      },
+      {
+        "abi": "win32",
+        "function": "CreateFileW",
+        "file": "kvm-guest-drivers-windows/viosock/inc/vio_sockets.h",
+        "line": 94,
+        "handle": "hDevice",
+        "device_path": "\\??\\Viosock",
+        "device_macro": "VIOSOCK_NAME",
+        "device_resolved": true
+      },
+      {
+        "abi": "native",
+        "function": "NtCreateFile",
+        "file": "kvm-guest-drivers-windows/viosock/lib/native.c",
+        "line": 186,
+        "handle": "hFile",
+        "device_path": "\\??\\Viosock",
+        "device_macro": "VIOSOCK_NAME",
+        "device_resolved": true
+      }
+    ],
+    "calls": [
+      {
+        "abi": "win32",
+        "transport": "DeviceIoControl",
+        "file": "kvm-guest-drivers-windows/viosock/inc/vio_sockets.h",
+        "line": 81,
+        "handle_expr": "hDevice",
+        "code_expr": "IOCTL_GET_AF",
+        "buffers": {
+          "input": "NULL",
+          "input_length": "0",
+          "output": "&dwAF",
+          "output_length": "sizeof(dwAF)"
+        },
+        "resolved": true,
+        "ioctl": {
+          "expr": "IOCTL_GET_AF",
+          "resolved": true,
+          "value": 134295564,
+          "hex": "0x0801300C",
+          "device_type": 2049,
+          "function": 3075,
+          "method": 0,
+          "access": 0,
+          "form": "CTL_CODE"
+        },
+        "device": {
+          "path": "\\??\\Viosock",
+          "macro": "VIOSOCK_NAME"
+        },
+        "interprocedural": false,
+        "evidence_chain": [
+          {
+            "step": "transport",
+            "function": "DeviceIoControl",
+            "file": "kvm-guest-drivers-windows/viosock/inc/vio_sockets.h",
+            "line": 81
+          },
+          {
+            "step": "ioctl_constant",
+            "expr": "IOCTL_GET_AF",
+            "file": "kvm-guest-drivers-windows/viosock/inc/vio_sockets.h"
+          },
+          {
+            "step": "handle_open",
+            "via": "CreateFileW",
+            "macro": "VIOSOCK_NAME",
+            "device": "\\??\\Viosock",
+            "file": "kvm-guest-drivers-windows/viosock/inc/vio_sockets.h",
+            "line": 70
+          }
+        ],
+        "unsupported_reasons": [],
+        "match": {
+          "matched": true,
+          "reason": "장치 경로와 IOCTL 숫자값 일치",
+          "case": {
+            "name": "IOCTL_GET_AF",
+            "line": 603,
+            "hex": "0x0801300C"
+          }
+        }
+      },
+      {
+        "abi": "win32",
+        "transport": "DeviceIoControl",
+        "file": "kvm-guest-drivers-windows/viosock/inc/vio_sockets.h",
+        "line": 109,
+        "handle_expr": "hDevice",
+        "code_expr": "IOCTL_GET_CONFIG",
+        "buffers": {
+          "input": "NULL",
+          "input_length": "0",
+          "output": "pConfig",
+          "output_length": "sizeof(*pConfig)"
+        },
+        "resolved": true,
+        "ioctl": {
+          "expr": "IOCTL_GET_CONFIG",
+          "resolved": true,
+          "value": 134295556,
+          "hex": "0x08013004",
+          "device_type": 2049,
+          "function": 3073,
+          "method": 0,
+          "access": 0,
+          "form": "CTL_CODE"
+        },
+        "device": {
+          "path": "\\??\\Viosock",
+          "macro": "VIOSOCK_NAME"
+        },
+        "interprocedural": false,
+        "evidence_chain": [
+          {
+            "step": "transport",
+            "function": "DeviceIoControl",
+            "file": "kvm-guest-drivers-windows/viosock/inc/vio_sockets.h",
+            "line": 109
+          },
+          {
+            "step": "ioctl_constant",
+            "expr": "IOCTL_GET_CONFIG",
+            "file": "kvm-guest-drivers-windows/viosock/inc/vio_sockets.h"
+          },
+          {
+            "step": "handle_open",
+            "via": "CreateFileW",
+            "macro": "VIOSOCK_NAME",
+            "device": "\\??\\Viosock",
+            "file": "kvm-guest-drivers-windows/viosock/inc/vio_sockets.h",
+            "line": 94
+          }
+        ],
+        "unsupported_reasons": [],
+        "match": {
+          "matched": true,
+          "reason": "장치 경로와 IOCTL 숫자값 일치",
+          "case": {
+            "name": "IOCTL_GET_CONFIG",
+            "line": 595,
+            "hex": "0x08013004"
+          }
+        }
+      },
+      {
+        "abi": "native",
+        "transport": "NtDeviceIoControlFile",
+        "file": "kvm-guest-drivers-windows/viosock/lib/native.c",
+        "line": 237,
+        "handle_expr": "(HANDLE)s",
+        "code_expr": "dwIoControlCode",
+        "buffers": {
+          "input": "lpInBuffer",
+          "input_length": "nInBufferSize",
+          "output": "lpOutBuffer",
+          "output_length": "nOutBufferSize"
+        },
+        "resolved": true,
+        "ioctl": {
+          "expr": "dwIoControlCode",
+          "resolved": true,
+          "value": 134295560,
+          "hex": "0x08013008",
+          "device_type": 2049,
+          "function": 3074,
+          "method": 0,
+          "access": 0,
+          "form": "CTL_CODE"
+        },
+        "device": {
+          "path": "\\??\\Viosock",
+          "macro": "VIOSOCK_NAME"
+        },
+        "interprocedural": true,
+        "evidence_chain": [
+          {
+            "step": "transport",
+            "function": "NtDeviceIoControlFile",
+            "file": "kvm-guest-drivers-windows/viosock/lib/native.c",
+            "line": 237
+          },
+          {
+            "step": "arg_from_caller",
+            "callee": "VIOSockDeviceControl",
+            "caller": "VIOSockSelect",
+            "file": "kvm-guest-drivers-windows/viosock/lib/viosocklib.c",
+            "line": 939,
+            "code_param": 1,
+            "handle_param": 0
+          },
+          {
+            "step": "ioctl_constant",
+            "expr": "IOCTL_SELECT",
+            "file": "kvm-guest-drivers-windows/viosock/lib/viosocklib.c"
+          },
+          {
+            "step": "opener_call",
+            "callee": "VIOSockCreateFile",
+            "file": "kvm-guest-drivers-windows/viosock/lib/viosocklib.c",
+            "line": 936
+          },
+          {
+            "step": "opener_open",
+            "function": "VIOSockCreateFile",
+            "via": "NtCreateFile",
+            "macro": "VIOSOCK_NAME",
+            "file": "kvm-guest-drivers-windows/viosock/lib/native.c",
+            "line": 186
+          }
+        ],
+        "unsupported_reasons": [],
+        "match": {
+          "matched": true,
+          "reason": "장치 경로와 IOCTL 숫자값 일치",
+          "case": {
+            "name": "IOCTL_SELECT",
+            "line": 599,
+            "hex": "0x08013008"
+          }
+        }
+      }
+    ]
+  },
+  "unmatched_driver_cases": [],
+  "capabilities": {
+    "source_files_scanned": 14,
+    "macros_collected": 176,
+    "driver_chain_verified": true,
+    "driver_cases_total": 3,
+    "driver_cases_resolved": 3,
+    "user_calls_total": 3,
+    "user_calls_resolved": 3,
+    "user_calls_interprocedural": 1,
+    "matched": 3,
+    "unsupported_patterns": []
+  },
+  "files": {
+    "user": [
+      "kvm-guest-drivers-windows/viosock/inc/vio_sockets.h",
+      "kvm-guest-drivers-windows/viosock/lib/viosocklib.c",
+      "kvm-guest-drivers-windows/viosock/lib/native.c"
+    ],
+    "driver": [
+      "kvm-guest-drivers-windows/viosock/sys/Device.c"
+    ],
+    "header": [
+      "kvm-guest-drivers-windows/viosock/sys/public.h",
+      "kvm-guest-drivers-windows/viosock/inc/vio_sockets.h",
+      "kvm-guest-drivers-windows/viosock/sys/viosock.h"
+    ]
+  }
+}

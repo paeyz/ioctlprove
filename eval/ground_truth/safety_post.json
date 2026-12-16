@@ -1,0 +1,539 @@
+{
+  "framework": "WDF",
+  "z3_version": "4.13.0",
+  "disclaimer": "UNSAT 은 '모델링한 지배 가드 K 와 자동 도출한 S 의무' 범위 안에서 반례가 없다는 뜻이며, 모든 실행 경로의 안전성 증명이 아니다. 변환 불가 식/흐름은 unknown 으로 남긴다.",
+  "cases": [
+    {
+      "ioctl": "IOCTL_GET_CONFIG",
+      "supported": false,
+      "error": "입력 버퍼 없음(이 case 는 출력 전용 retrieve 만 가짐)"
+    },
+    {
+      "ioctl": "IOCTL_SELECT",
+      "processing_function": "VIOSockSelect",
+      "struct": "_VIRTIO_VSOCK_SELECT",
+      "array_size_derived": 64,
+      "K_guards": [
+        {
+          "line": 997,
+          "reject_if": "(fdRead > FD_SETSIZE || fdWrite > FD_SETSIZE || fdExcpt > FD_SETSIZE)",
+          "role": "K (pass=¬reject)"
+        },
+        {
+          "line": 1003,
+          "reject_if": "(uTotalFdCount == 0 || uTotalFdCount > FD_SETSIZE)",
+          "role": "K (pass=¬reject)"
+        },
+        {
+          "line": 971,
+          "reject_if": "retrieve 실패(최소 길이 sizeof(*pSelect))",
+          "role": "K (길이 >= 최소길이)"
+        }
+      ],
+      "U_derived": [
+        {
+          "user_reject_if": "(Src->fd_count > FD_SETSIZE)",
+          "derived_U": "each count <= 64"
+        }
+      ],
+      "transfer": {
+        "method": 0,
+        "name": "METHOD_BUFFERED",
+        "output_user_visible": false
+      },
+      "input_length": {
+        "vars": [
+          "stSelectLen"
+        ],
+        "exprs": [],
+        "min_expr": "sizeof(*pSelect)",
+        "sources": [
+          "wdf-retrieve-out"
+        ],
+        "min_guarded": true,
+        "bits": 64,
+        "out_vars": [
+          "stSelectLen"
+        ],
+        "out_exprs": []
+      },
+      "assumptions": [
+        "WDF retrieve 성공 → 입력 길이 >= sizeof(*pSelect) (실패 가드가 사용 지점을 지배)"
+      ],
+      "write_target_S_connected": true,
+      "S_obligations": [
+        {
+          "kind": "read-array",
+          "target": "Fdss[0].fd_array[i]",
+          "obligation": "Fdss[0].fd_count <= 64",
+          "basis": "루프 `i < pSelect->Fdss[iFdSet].fd_count` 의 상한 Fdss[0].fd_count + 같은 루프변수로 인덱싱되는 배열 Fdss[0].fd_array[i] 의 선언 크기 64",
+          "derivation": "structural",
+          "array_size": 64,
+          "field": "Fdss[0].fd_count",
+          "direct": {
+            "status": "unsat"
+          },
+          "library": {
+            "status": "unsat"
+          }
+        },
+        {
+          "kind": "read-array",
+          "target": "Fdss[1].fd_array[i]",
+          "obligation": "Fdss[1].fd_count <= 64",
+          "basis": "루프 `i < pSelect->Fdss[iFdSet].fd_count` 의 상한 Fdss[1].fd_count + 같은 루프변수로 인덱싱되는 배열 Fdss[1].fd_array[i] 의 선언 크기 64",
+          "derivation": "structural",
+          "array_size": 64,
+          "field": "Fdss[1].fd_count",
+          "direct": {
+            "status": "unsat"
+          },
+          "library": {
+            "status": "unsat"
+          }
+        },
+        {
+          "kind": "read-array",
+          "target": "Fdss[2].fd_array[i]",
+          "obligation": "Fdss[2].fd_count <= 64",
+          "basis": "루프 `i < pSelect->Fdss[iFdSet].fd_count` 의 상한 Fdss[2].fd_count + 같은 루프변수로 인덱싱되는 배열 Fdss[2].fd_array[i] 의 선언 크기 64",
+          "derivation": "structural",
+          "array_size": 64,
+          "field": "Fdss[2].fd_count",
+          "direct": {
+            "status": "unsat"
+          },
+          "library": {
+            "status": "unsat"
+          }
+        },
+        {
+          "kind": "write-array",
+          "target": "pPkt->Fds[uStartIndex + i]",
+          "obligation": "(0) + Fdss[0].fd_count <= 64",
+          "basis": "쓰기 대상 pPkt->Fds 크기 64(struct에서) + 복사 루프 i<Fdss[0].fd_count + 누적 오프셋(호출부에서); 관계: 없음",
+          "array_size": 64,
+          "index_expr": "uStartIndex + i",
+          "offset_sets": [],
+          "fdcount_relations": [],
+          "evidence": {
+            "loop_line": 924,
+            "write_line": 934,
+            "pointer": "pHandleSet"
+          },
+          "direct": {
+            "status": "unsat"
+          },
+          "library": {
+            "status": "unsat"
+          }
+        },
+        {
+          "kind": "write-array",
+          "target": "pPkt->Fds[uStartIndex + i]",
+          "obligation": "(FdCount[0]) + Fdss[1].fd_count <= 64",
+          "basis": "쓰기 대상 pPkt->Fds 크기 64(struct에서) + 복사 루프 i<Fdss[1].fd_count + 누적 오프셋(호출부에서); 관계: FdCount[0] <= Fdss[0].fd_count",
+          "array_size": 64,
+          "index_expr": "uStartIndex + i",
+          "offset_sets": [
+            0
+          ],
+          "fdcount_relations": [
+            "FdCount[0] <= Fdss[0].fd_count"
+          ],
+          "evidence": {
+            "loop_line": 924,
+            "write_line": 934,
+            "pointer": "pHandleSet"
+          },
+          "direct": {
+            "status": "unsat"
+          },
+          "library": {
+            "status": "unsat"
+          }
+        },
+        {
+          "kind": "write-array",
+          "target": "pPkt->Fds[uStartIndex + i]",
+          "obligation": "(FdCount[0] + FdCount[1]) + Fdss[2].fd_count <= 64",
+          "basis": "쓰기 대상 pPkt->Fds 크기 64(struct에서) + 복사 루프 i<Fdss[2].fd_count + 누적 오프셋(호출부에서); 관계: FdCount[0] <= Fdss[0].fd_count, FdCount[1] <= Fdss[1].fd_count",
+          "array_size": 64,
+          "index_expr": "uStartIndex + i",
+          "offset_sets": [
+            0,
+            1
+          ],
+          "fdcount_relations": [
+            "FdCount[0] <= Fdss[0].fd_count",
+            "FdCount[1] <= Fdss[1].fd_count"
+          ],
+          "evidence": {
+            "loop_line": 924,
+            "write_line": 934,
+            "pointer": "pHandleSet"
+          },
+          "direct": {
+            "status": "unsat"
+          },
+          "library": {
+            "status": "unsat"
+          }
+        },
+        {
+          "kind": "buffer-length",
+          "target": "Timeout",
+          "obligation": "1568 <= 입력길이",
+          "basis": "타입 레이아웃(x64/자연정렬)에서 오프셋 1560, 원소 8; 고정 오프셋 접근 중 최대 extent(같은 지배 가드 집합)",
+          "derivation": "length-layout",
+          "flexible": false,
+          "loop_facts": [],
+          "cond_facts": [
+            "(NT_SUCCESS(status))",
+            "(status == STATUS_PENDING)"
+          ],
+          "access": "read",
+          "line": 1044,
+          "K_used": [
+            "(fdRead > FD_SETSIZE || fdWrite > FD_SETSIZE || fdExcpt > FD_SETSIZE)",
+            "(uTotalFdCount == 0 || uTotalFdCount > FD_SETSIZE)"
+          ],
+          "direct": {
+            "status": "unsat"
+          },
+          "library": {
+            "status": "unsat"
+          }
+        },
+        {
+          "kind": "buffer-length",
+          "target": "Fdss[0].fd_count",
+          "obligation": "0 + (0)×520 + 4 <= 입력길이",
+          "basis": "타입 레이아웃(x64/자연정렬)에서 오프셋 0, 원소 4",
+          "derivation": "length-layout",
+          "flexible": false,
+          "loop_facts": [],
+          "cond_facts": [],
+          "access": "read",
+          "line": 991,
+          "K_used": [],
+          "direct": {
+            "status": "unsat"
+          },
+          "library": {
+            "status": "unsat"
+          }
+        },
+        {
+          "kind": "buffer-length",
+          "target": "Fdss[1].fd_count",
+          "obligation": "0 + (1)×520 + 4 <= 입력길이",
+          "basis": "타입 레이아웃(x64/자연정렬)에서 오프셋 0, 원소 4",
+          "derivation": "length-layout",
+          "flexible": false,
+          "loop_facts": [],
+          "cond_facts": [],
+          "access": "read",
+          "line": 992,
+          "K_used": [],
+          "direct": {
+            "status": "unsat"
+          },
+          "library": {
+            "status": "unsat"
+          }
+        },
+        {
+          "kind": "buffer-length",
+          "target": "Fdss[2].fd_count",
+          "obligation": "0 + (2)×520 + 4 <= 입력길이",
+          "basis": "타입 레이아웃(x64/자연정렬)에서 오프셋 0, 원소 4",
+          "derivation": "length-layout",
+          "flexible": false,
+          "loop_facts": [],
+          "cond_facts": [],
+          "access": "read",
+          "line": 993,
+          "K_used": [],
+          "direct": {
+            "status": "unsat"
+          },
+          "library": {
+            "status": "unsat"
+          }
+        },
+        {
+          "kind": "buffer-length",
+          "target": "Fdss[0].fd_count",
+          "obligation": "0 + (0)×520 + 4 <= 입력길이",
+          "basis": "타입 레이아웃(x64/자연정렬)에서 오프셋 0, 원소 4",
+          "derivation": "length-layout",
+          "flexible": false,
+          "loop_facts": [],
+          "cond_facts": [],
+          "access": "read",
+          "line": 924,
+          "K_used": [
+            "(fdRead > FD_SETSIZE || fdWrite > FD_SETSIZE || fdExcpt > FD_SETSIZE)",
+            "(uTotalFdCount == 0 || uTotalFdCount > FD_SETSIZE)"
+          ],
+          "direct": {
+            "status": "unsat"
+          },
+          "library": {
+            "status": "unsat"
+          }
+        },
+        {
+          "kind": "buffer-length",
+          "target": "Fdss[0].fd_array[i]",
+          "obligation": "8 + (0)×520 + (i)×8 + 8 <= 입력길이",
+          "basis": "타입 레이아웃(x64/자연정렬)에서 오프셋 8, 원소 8",
+          "derivation": "length-layout",
+          "flexible": false,
+          "loop_facts": [
+            "i < pSelect->Fdss[0].fd_count"
+          ],
+          "cond_facts": [],
+          "access": "read",
+          "line": 926,
+          "K_used": [
+            "(fdRead > FD_SETSIZE || fdWrite > FD_SETSIZE || fdExcpt > FD_SETSIZE)",
+            "(uTotalFdCount == 0 || uTotalFdCount > FD_SETSIZE)"
+          ],
+          "direct": {
+            "status": "unsat"
+          },
+          "library": {
+            "status": "unsat"
+          }
+        },
+        {
+          "kind": "buffer-length",
+          "target": "Fdss[1].fd_count",
+          "obligation": "0 + (1)×520 + 4 <= 입력길이",
+          "basis": "타입 레이아웃(x64/자연정렬)에서 오프셋 0, 원소 4",
+          "derivation": "length-layout",
+          "flexible": false,
+          "loop_facts": [],
+          "cond_facts": [],
+          "access": "read",
+          "line": 924,
+          "K_used": [
+            "(fdRead > FD_SETSIZE || fdWrite > FD_SETSIZE || fdExcpt > FD_SETSIZE)",
+            "(uTotalFdCount == 0 || uTotalFdCount > FD_SETSIZE)"
+          ],
+          "direct": {
+            "status": "unsat"
+          },
+          "library": {
+            "status": "unsat"
+          }
+        },
+        {
+          "kind": "buffer-length",
+          "target": "Fdss[1].fd_array[i]",
+          "obligation": "8 + (1)×520 + (i)×8 + 8 <= 입력길이",
+          "basis": "타입 레이아웃(x64/자연정렬)에서 오프셋 8, 원소 8",
+          "derivation": "length-layout",
+          "flexible": false,
+          "loop_facts": [
+            "i < pSelect->Fdss[1].fd_count"
+          ],
+          "cond_facts": [],
+          "access": "read",
+          "line": 926,
+          "K_used": [
+            "(fdRead > FD_SETSIZE || fdWrite > FD_SETSIZE || fdExcpt > FD_SETSIZE)",
+            "(uTotalFdCount == 0 || uTotalFdCount > FD_SETSIZE)"
+          ],
+          "direct": {
+            "status": "unsat"
+          },
+          "library": {
+            "status": "unsat"
+          }
+        },
+        {
+          "kind": "buffer-length",
+          "target": "Fdss[2].fd_count",
+          "obligation": "0 + (2)×520 + 4 <= 입력길이",
+          "basis": "타입 레이아웃(x64/자연정렬)에서 오프셋 0, 원소 4",
+          "derivation": "length-layout",
+          "flexible": false,
+          "loop_facts": [],
+          "cond_facts": [],
+          "access": "read",
+          "line": 924,
+          "K_used": [
+            "(fdRead > FD_SETSIZE || fdWrite > FD_SETSIZE || fdExcpt > FD_SETSIZE)",
+            "(uTotalFdCount == 0 || uTotalFdCount > FD_SETSIZE)"
+          ],
+          "direct": {
+            "status": "unsat"
+          },
+          "library": {
+            "status": "unsat"
+          }
+        },
+        {
+          "kind": "buffer-length",
+          "target": "Fdss[2].fd_array[i]",
+          "obligation": "8 + (2)×520 + (i)×8 + 8 <= 입력길이",
+          "basis": "타입 레이아웃(x64/자연정렬)에서 오프셋 8, 원소 8",
+          "derivation": "length-layout",
+          "flexible": false,
+          "loop_facts": [
+            "i < pSelect->Fdss[2].fd_count"
+          ],
+          "cond_facts": [],
+          "access": "read",
+          "line": 926,
+          "K_used": [
+            "(fdRead > FD_SETSIZE || fdWrite > FD_SETSIZE || fdExcpt > FD_SETSIZE)",
+            "(uTotalFdCount == 0 || uTotalFdCount > FD_SETSIZE)"
+          ],
+          "direct": {
+            "status": "unsat"
+          },
+          "library": {
+            "status": "unsat"
+          }
+        },
+        {
+          "kind": "buffer-length",
+          "target": "Fdss[0]",
+          "obligation": "0 + (0)×520 + 520 <= 입력길이",
+          "basis": "타입 레이아웃(x64/자연정렬)에서 오프셋 0, 원소 520",
+          "derivation": "length-layout",
+          "flexible": false,
+          "loop_facts": [],
+          "cond_facts": [],
+          "access": "read",
+          "line": 713,
+          "K_used": [
+            "(fdRead > FD_SETSIZE || fdWrite > FD_SETSIZE || fdExcpt > FD_SETSIZE)",
+            "(uTotalFdCount == 0 || uTotalFdCount > FD_SETSIZE)"
+          ],
+          "direct": {
+            "status": "unsat"
+          },
+          "library": {
+            "status": "unsat"
+          }
+        },
+        {
+          "kind": "buffer-length",
+          "target": "Fdss[1]",
+          "obligation": "0 + (1)×520 + 520 <= 입력길이",
+          "basis": "타입 레이아웃(x64/자연정렬)에서 오프셋 0, 원소 520",
+          "derivation": "length-layout",
+          "flexible": false,
+          "loop_facts": [],
+          "cond_facts": [],
+          "access": "read",
+          "line": 726,
+          "K_used": [
+            "(fdRead > FD_SETSIZE || fdWrite > FD_SETSIZE || fdExcpt > FD_SETSIZE)",
+            "(uTotalFdCount == 0 || uTotalFdCount > FD_SETSIZE)"
+          ],
+          "direct": {
+            "status": "unsat"
+          },
+          "library": {
+            "status": "unsat"
+          }
+        },
+        {
+          "kind": "buffer-length",
+          "target": "Fdss[2]",
+          "obligation": "0 + (2)×520 + 520 <= 입력길이",
+          "basis": "타입 레이아웃(x64/자연정렬)에서 오프셋 0, 원소 520",
+          "derivation": "length-layout",
+          "flexible": false,
+          "loop_facts": [],
+          "cond_facts": [],
+          "access": "read",
+          "line": 740,
+          "K_used": [
+            "(fdRead > FD_SETSIZE || fdWrite > FD_SETSIZE || fdExcpt > FD_SETSIZE)",
+            "(uTotalFdCount == 0 || uTotalFdCount > FD_SETSIZE)"
+          ],
+          "direct": {
+            "status": "unsat"
+          },
+          "library": {
+            "status": "unsat"
+          }
+        }
+      ],
+      "verdict": {
+        "direct_path": "no counterexample (K∧¬S UNSAT, 모델링 범위 내)",
+        "library_path": "safe-within-model (K∧U∧¬S UNSAT)"
+      },
+      "unknown": [],
+      "supported": true,
+      "ground_truth_comparison": {
+        "inferred_version_from_analysis": "post-like (per-field+sum guards)",
+        "ground_truth_expected_direct_SAT": false,
+        "analysis_direct_SAT": false,
+        "match": true,
+        "note": "반례는 분석이 Z3로 자체 생성(아래 counterexample). GT의 witness와 값이 달라도 무방 — 하드코딩 안 함.",
+        "ground_truth_witness_for_reference": {
+          "fdRead": "0xFFFFFFFE",
+          "fdWrite": "0x40 (64)",
+          "fdExcpt": "0x02"
+        },
+        "ground_truth_fix_commit": "c6bef93d7909584bbda4e5c87603ea175825f342"
+      },
+      "ground_truth_6of6": {
+        "checks": [
+          {
+            "check": "per-set count 스칼라 필드 3개",
+            "expected": "3 (Fdss[0/1/2].fd_count)",
+            "found": "3: ['Fdss[0].fd_count', 'Fdss[1].fd_count', 'Fdss[2].fd_count']",
+            "status": "auto"
+          },
+          {
+            "check": "count 필드 타입 = UINT(32, unsigned)",
+            "expected": "bits=32, signed=False",
+            "found": "[(32, False), (32, False), (32, False)]",
+            "status": "auto"
+          },
+          {
+            "check": "커널 입력검증(K) 가드가 카운트 필드 참조",
+            "expected": "pre=single-summed / post=per-field+sum",
+            "found": "shape=multiple (per-field bound + sum), n=2, guards=['(fdRead > FD_SETSIZE || fdWrite > FD', '(uTotalFdCount == 0 || uTotalFdCount']",
+            "status": "auto"
+          },
+          {
+            "check": "복사 루프 종료조건 = count 필드",
+            "expected": "i < Fdss[k].fd_count",
+            "found": "['i < pSelect->Fdss[iFdSet].fd_count', 'i < pSelect->Fdss[iFdSet].fd_count', 'i < pSelect->Fdss[iFdSet].fd_count']",
+            "status": "auto"
+          },
+          {
+            "check": "사용자 입력검증(U): count ≤ FD_SETSIZE",
+            "expected": "Src->fd_count > FD_SETSIZE → reject",
+            "found": "['(Src->fd_count > FD_SETSIZE)']",
+            "status": "auto"
+          },
+          {
+            "check": "S(복사 대상 배열 OOB) 자동 판정",
+            "expected": "fd_count 합계 ≤ FD_SETSIZE (복사 대상 Fds[64])",
+            "found": "쓰기 대상 S 자동 도출·연결됨: pPkt->Fds[uStartIndex + i] direct=unsat; pPkt->Fds[uStartIndex + i] direct=unsat; pPkt->Fds[uStartIndex + i] direct=unsat",
+            "status": "auto"
+          }
+        ],
+        "auto_matched": 6,
+        "total_checks": 6,
+        "achieved": "6/6"
+      }
+    },
+    {
+      "ioctl": "IOCTL_GET_AF",
+      "supported": false,
+      "error": "입력 버퍼 없음(이 case 는 출력 전용 retrieve 만 가짐)"
+    }
+  ]
+}

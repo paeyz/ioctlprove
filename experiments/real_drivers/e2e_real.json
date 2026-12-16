@@ -1,0 +1,646 @@
+[
+  {
+    "name": "dokany/sys",
+    "dir": "dokany/sys",
+    "chain_verified": true,
+    "framework": "WDM",
+    "driver_cases_total": 34,
+    "driver_cases_resolved": 0,
+    "user_calls": 0,
+    "matched": 0,
+    "defuse_cases": 34,
+    "defuse_supported": 0,
+    "defuse_errors": [
+      "처리 함수를 찾지 못함(핸들러/케이스에서 retrieve 미발견)",
+      "처리 함수를 찾지 못함(핸들러/케이스에서 retrieve 미발견)",
+      "처리 함수를 찾지 못함(핸들러/케이스에서 retrieve 미발견)",
+      "처리 함수를 찾지 못함(핸들러/케이스에서 retrieve 미발견)",
+      "처리 함수를 찾지 못함(핸들러/케이스에서 retrieve 미발견)",
+      "처리 함수를 찾지 못함(핸들러/케이스에서 retrieve 미발견)",
+      "처리 함수를 찾지 못함(핸들러/케이스에서 retrieve 미발견)",
+      "처리 함수를 찾지 못함(핸들러/케이스에서 retrieve 미발견)",
+      "처리 함수를 찾지 못함(핸들러/케이스에서 retrieve 미발견)",
+      "처리 함수를 찾지 못함(핸들러/케이스에서 retrieve 미발견)",
+      "처리 함수를 찾지 못함(핸들러/케이스에서 retrieve 미발견)",
+      "처리 함수를 찾지 못함(핸들러/케이스에서 retrieve 미발견)",
+      "처리 함수를 찾지 못함(핸들러/케이스에서 retrieve 미발견)",
+      "처리 함수를 찾지 못함(핸들러/케이스에서 retrieve 미발견)",
+      "처리 함수를 찾지 못함(핸들러/케이스에서 retrieve 미발견)",
+      "처리 함수를 찾지 못함(핸들러/케이스에서 retrieve 미발견)",
+      "처리 함수를 찾지 못함(핸들러/케이스에서 retrieve 미발견)",
+      "처리 함수를 찾지 못함(핸들러/케이스에서 retrieve 미발견)",
+      "처리 함수를 찾지 못함(핸들러/케이스에서 retrieve 미발견)",
+      "처리 함수를 찾지 못함(핸들러/케이스에서 retrieve 미발견)",
+      "처리 함수를 찾지 못함(핸들러/케이스에서 retrieve 미발견)",
+      "처리 함수를 찾지 못함(핸들러/케이스에서 retrieve 미발견)",
+      "처리 함수를 찾지 못함(핸들러/케이스에서 retrieve 미발견)",
+      "처리 함수를 찾지 못함(핸들러/케이스에서 retrieve 미발견)",
+      "처리 함수를 찾지 못함(핸들러/케이스에서 retrieve 미발견)",
+      "처리 함수를 찾지 못함(핸들러/케이스에서 retrieve 미발견)",
+      "처리 함수를 찾지 못함(핸들러/케이스에서 retrieve 미발견)",
+      "처리 함수를 찾지 못함(핸들러/케이스에서 retrieve 미발견)",
+      "처리 함수를 찾지 못함(핸들러/케이스에서 retrieve 미발견)",
+      "처리 함수를 찾지 못함(핸들러/케이스에서 retrieve 미발견)",
+      "처리 함수를 찾지 못함(핸들러/케이스에서 retrieve 미발견)",
+      "처리 함수를 찾지 못함(핸들러/케이스에서 retrieve 미발견)",
+      "처리 함수를 찾지 못함(핸들러/케이스에서 retrieve 미발견)",
+      "처리 함수를 찾지 못함(핸들러/케이스에서 retrieve 미발견)"
+    ],
+    "fields": 0,
+    "guards": 0,
+    "loops": 0,
+    "obligations": 0,
+    "sat": 0,
+    "unsat": 0,
+    "unknown_obl": 0,
+    "verdicts": [],
+    "unsupported": [
+      "드라이버 case 'FSCTL_OPBATCH_ACK_CLOSE_PENDING'의 IOCTL 값을 매크로로 해석 못함",
+      "드라이버 case 'FSCTL_OPLOCK_BREAK_ACKNOWLEDGE'의 IOCTL 값을 매크로로 해석 못함",
+      "드라이버 case 'FSCTL_OPLOCK_BREAK_ACK_NO_2'의 IOCTL 값을 매크로로 해석 못함",
+      "드라이버 case 'FSCTL_OPLOCK_BREAK_NOTIFY'의 IOCTL 값을 매크로로 해석 못함"
+    ],
+    "error": null,
+    "seconds": 19.09,
+    "stage": "S2_ioctl_value"
+  },
+  {
+    "name": "ivshmem",
+    "dir": "kvm-guest-drivers-windows/ivshmem",
+    "chain_verified": true,
+    "framework": "WDF",
+    "driver_cases_total": 7,
+    "driver_cases_resolved": 7,
+    "user_calls": 0,
+    "matched": 0,
+    "defuse_cases": 7,
+    "defuse_supported": 4,
+    "defuse_errors": [
+      "입력 버퍼 없음(이 case 는 출력 전용 retrieve 만 가짐)",
+      "입력 버퍼 없음(이 case 는 출력 전용 retrieve 만 가짐)",
+      "처리 함수를 찾지 못함(핸들러/케이스에서 retrieve 미발견)"
+    ],
+    "fields": 7,
+    "guards": 4,
+    "loops": 0,
+    "obligations": 5,
+    "sat": 0,
+    "unsat": 5,
+    "unknown_obl": 0,
+    "verdicts": [
+      {
+        "ioctl": "IOCTL_IVSHMEM_REQUEST_MMAP",
+        "direct": "no counterexample (K∧¬S UNSAT, 모델링 범위 내)",
+        "n_obl": 1,
+        "sat": 0
+      },
+      {
+        "ioctl": "IOCTL_IVSHMEM_REQUEST_KMAP",
+        "direct": "no counterexample (K∧¬S UNSAT, 모델링 범위 내)",
+        "n_obl": 1,
+        "sat": 0
+      },
+      {
+        "ioctl": "IOCTL_IVSHMEM_RING_DOORBELL",
+        "direct": "no counterexample (K∧¬S UNSAT, 모델링 범위 내)",
+        "n_obl": 1,
+        "sat": 0
+      },
+      {
+        "ioctl": "IOCTL_IVSHMEM_REGISTER_EVENT",
+        "direct": "no counterexample (K∧¬S UNSAT, 모델링 범위 내)",
+        "n_obl": 2,
+        "sat": 0
+      }
+    ],
+    "unsupported": [],
+    "error": null,
+    "seconds": 28.88,
+    "stage": "S3_user_match"
+  },
+  {
+    "name": "viocrypt/sys",
+    "dir": "kvm-guest-drivers-windows/viocrypt/sys",
+    "chain_verified": false,
+    "framework": "WDF",
+    "driver_cases_total": 0,
+    "driver_cases_resolved": 0,
+    "user_calls": 0,
+    "matched": 0,
+    "defuse_cases": 0,
+    "defuse_supported": 0,
+    "defuse_errors": [],
+    "fields": 0,
+    "guards": 0,
+    "loops": 0,
+    "obligations": 0,
+    "sat": 0,
+    "unsat": 0,
+    "unknown_obl": 0,
+    "verdicts": [],
+    "unsupported": [],
+    "error": null,
+    "seconds": 5.26,
+    "stage": "S1_dispatch_chain"
+  },
+  {
+    "name": "pci",
+    "dir": "kvm-guest-drivers-windows/viofs/pci",
+    "chain_verified": true,
+    "framework": "WDF",
+    "driver_cases_total": 3,
+    "driver_cases_resolved": 3,
+    "user_calls": 0,
+    "matched": 0,
+    "defuse_cases": 3,
+    "defuse_supported": 2,
+    "defuse_errors": [
+      "입력 버퍼 없음(이 case 는 출력 전용 retrieve 만 가짐)"
+    ],
+    "fields": 2,
+    "guards": 5,
+    "loops": 0,
+    "obligations": 2,
+    "sat": 0,
+    "unsat": 2,
+    "unknown_obl": 0,
+    "verdicts": [
+      {
+        "ioctl": "IOCTL_VIRTFS_FUSE_REQUEST",
+        "direct": "no counterexample (K∧¬S UNSAT, 모델링 범위 내)",
+        "n_obl": 1,
+        "sat": 0
+      },
+      {
+        "ioctl": "IOCTL_VIRTFS_FUSE_REQUEST_READ",
+        "direct": "no counterexample (K∧¬S UNSAT, 모델링 범위 내)",
+        "n_obl": 1,
+        "sat": 0
+      }
+    ],
+    "unsupported": [],
+    "error": null,
+    "seconds": 3.65,
+    "stage": "S3_user_match"
+  },
+  {
+    "name": "vioinput/sys",
+    "dir": "kvm-guest-drivers-windows/vioinput/sys",
+    "chain_verified": true,
+    "framework": "WDF",
+    "driver_cases_total": 6,
+    "driver_cases_resolved": 0,
+    "user_calls": 0,
+    "matched": 0,
+    "defuse_cases": 6,
+    "defuse_supported": 0,
+    "defuse_errors": [
+      "처리 함수를 찾지 못함(핸들러/케이스에서 retrieve 미발견)",
+      "처리 함수를 찾지 못함(핸들러/케이스에서 retrieve 미발견)",
+      "처리 함수를 찾지 못함(핸들러/케이스에서 retrieve 미발견)",
+      "처리 함수를 찾지 못함(핸들러/케이스에서 retrieve 미발견)",
+      "처리 함수를 찾지 못함(핸들러/케이스에서 retrieve 미발견)",
+      "WdfRequestRetrieveInputBuffer 미발견"
+    ],
+    "fields": 0,
+    "guards": 0,
+    "loops": 0,
+    "obligations": 0,
+    "sat": 0,
+    "unsat": 0,
+    "unknown_obl": 0,
+    "verdicts": [],
+    "unsupported": [
+      "드라이버 case 'IOCTL_HID_GET_DEVICE_ATTRIBUTES'의 IOCTL 값을 매크로로 해석 못함",
+      "드라이버 case 'IOCTL_HID_GET_DEVICE_DESCRIPTOR'의 IOCTL 값을 매크로로 해석 못함",
+      "드라이버 case 'IOCTL_HID_GET_FEATURE'의 IOCTL 값을 매크로로 해석 못함",
+      "드라이버 case 'IOCTL_HID_GET_REPORT_DESCRIPTOR'의 IOCTL 값을 매크로로 해석 못함"
+    ],
+    "error": null,
+    "seconds": 5.74,
+    "stage": "S2_ioctl_value"
+  },
+  {
+    "name": "vioserial/sys",
+    "dir": "kvm-guest-drivers-windows/vioserial/sys",
+    "chain_verified": true,
+    "framework": "WDF",
+    "driver_cases_total": 2,
+    "driver_cases_resolved": 2,
+    "user_calls": 0,
+    "matched": 0,
+    "defuse_cases": 2,
+    "defuse_supported": 0,
+    "defuse_errors": [
+      "입력 버퍼 없음(이 case 는 출력 전용 retrieve 만 가짐)",
+      "입력 버퍼 없음(이 case 는 출력 전용 retrieve 만 가짐)"
+    ],
+    "fields": 0,
+    "guards": 0,
+    "loops": 0,
+    "obligations": 0,
+    "sat": 0,
+    "unsat": 0,
+    "unknown_obl": 0,
+    "verdicts": [],
+    "unsupported": [],
+    "error": null,
+    "seconds": 8.42,
+    "stage": "S3_user_match"
+  },
+  {
+    "name": "viosock/sys",
+    "dir": "kvm-guest-drivers-windows/viosock/sys",
+    "chain_verified": true,
+    "framework": "WDF",
+    "driver_cases_total": 19,
+    "driver_cases_resolved": 15,
+    "user_calls": 1,
+    "matched": 1,
+    "defuse_cases": 29,
+    "defuse_supported": 29,
+    "defuse_errors": [],
+    "fields": 89,
+    "guards": 33,
+    "loops": 3,
+    "obligations": 58,
+    "sat": 0,
+    "unsat": 55,
+    "unknown_obl": 3,
+    "verdicts": [
+      {
+        "ioctl": "IOCTL_GET_CONFIG",
+        "direct": "no counterexample (K∧¬S UNSAT, 모델링 범위 내)",
+        "n_obl": 1,
+        "sat": 0
+      },
+      {
+        "ioctl": "IOCTL_SELECT",
+        "direct": "no counterexample (K∧¬S UNSAT, 모델링 범위 내)",
+        "n_obl": 18,
+        "sat": 0
+      },
+      {
+        "ioctl": "IOCTL_SELECT",
+        "direct": "no counterexample (K∧¬S UNSAT, 모델링 범위 내)",
+        "n_obl": 1,
+        "sat": 0
+      },
+      {
+        "ioctl": "IOCTL_GET_AF",
+        "direct": "no counterexample (K∧¬S UNSAT, 모델링 범위 내)",
+        "n_obl": 1,
+        "sat": 0
+      },
+      {
+        "ioctl": "FIONREAD",
+        "direct": "no counterexample (K∧¬S UNSAT, 모델링 범위 내)",
+        "n_obl": 1,
+        "sat": 0
+      },
+      {
+        "ioctl": "FIONBIO",
+        "direct": "no counterexample (K∧¬S UNSAT, 모델링 범위 내)",
+        "n_obl": 1,
+        "sat": 0
+      },
+      {
+        "ioctl": "SIO_ADDRESS_LIST_QUERY",
+        "direct": "no counterexample (K∧¬S UNSAT, 모델링 범위 내)",
+        "n_obl": 1,
+        "sat": 0
+      },
+      {
+        "ioctl": "SIO_ADDRESS_LIST_CHANGE",
+        "direct": "no counterexample (K∧¬S UNSAT, 모델링 범위 내)",
+        "n_obl": 1,
+        "sat": 0
+      },
+      {
+        "ioctl": "IOCTL_SOCKET_BIND",
+        "direct": "no counterexample (K∧¬S UNSAT, 모델링 범위 내)",
+        "n_obl": 1,
+        "sat": 0
+      },
+      {
+        "ioctl": "IOCTL_SOCKET_BIND",
+        "direct": "unknown (의무 2/2 판정 보류 — 분석불가, 안전 아님)",
+        "n_obl": 2,
+        "sat": 0
+      },
+      {
+        "ioctl": "IOCTL_SOCKET_CONNECT",
+        "direct": "no counterexample (K∧¬S UNSAT, 모델링 범위 내)",
+        "n_obl": 1,
+        "sat": 0
+      },
+      {
+        "ioctl": "IOCTL_SOCKET_CONNECT",
+        "direct": "unknown (의무 1/1 판정 보류 — 분석불가, 안전 아님)",
+        "n_obl": 1,
+        "sat": 0
+      },
+      {
+        "ioctl": "IOCTL_SOCKET_READ",
+        "direct": "no counterexample (K∧¬S UNSAT, 모델링 범위 내)",
+        "n_obl": 1,
+        "sat": 0
+      },
+      {
+        "ioctl": "IOCTL_SOCKET_READ",
+        "direct": "no counterexample (K∧¬S UNSAT, 모델링 범위 내)",
+        "n_obl": 1,
+        "sat": 0
+      },
+      {
+        "ioctl": "IOCTL_SOCKET_SHUTDOWN",
+        "direct": "no counterexample (K∧¬S UNSAT, 모델링 범위 내)",
+        "n_obl": 1,
+        "sat": 0
+      },
+      {
+        "ioctl": "IOCTL_SOCKET_SHUTDOWN",
+        "direct": "no counterexample (K∧¬S UNSAT, 모델링 범위 내)",
+        "n_obl": 1,
+        "sat": 0
+      },
+      {
+        "ioctl": "IOCTL_SOCKET_LISTEN",
+        "direct": "no counterexample (K∧¬S UNSAT, 모델링 범위 내)",
+        "n_obl": 1,
+        "sat": 0
+      },
+      {
+        "ioctl": "IOCTL_SOCKET_LISTEN",
+        "direct": "no counterexample (K∧¬S UNSAT, 모델링 범위 내)",
+        "n_obl": 1,
+        "sat": 0
+      },
+      {
+        "ioctl": "IOCTL_SOCKET_ENUM_NET_EVENTS",
+        "direct": "no counterexample (K∧¬S UNSAT, 모델링 범위 내)",
+        "n_obl": 1,
+        "sat": 0
+      },
+      {
+        "ioctl": "IOCTL_SOCKET_EVENT_SELECT",
+        "direct": "no counterexample (K∧¬S UNSAT, 모델링 범위 내)",
+        "n_obl": 1,
+        "sat": 0
+      },
+      {
+        "ioctl": "IOCTL_SOCKET_EVENT_SELECT",
+        "direct": "no counterexample (K∧¬S UNSAT, 모델링 범위 내)",
+        "n_obl": 1,
+        "sat": 0
+      },
+      {
+        "ioctl": "IOCTL_SOCKET_GET_PEER_NAME",
+        "direct": "no counterexample (K∧¬S UNSAT, 모델링 범위 내)",
+        "n_obl": 1,
+        "sat": 0
+      },
+      {
+        "ioctl": "IOCTL_SOCKET_GET_SOCK_NAME",
+        "direct": "no counterexample (K∧¬S UNSAT, 모델링 범위 내)",
+        "n_obl": 1,
+        "sat": 0
+      },
+      {
+        "ioctl": "IOCTL_SOCKET_GET_SOCK_OPT",
+        "direct": "no counterexample (K∧¬S UNSAT, 모델링 범위 내)",
+        "n_obl": 1,
+        "sat": 0
+      },
+      {
+        "ioctl": "IOCTL_SOCKET_GET_SOCK_OPT",
+        "direct": "no counterexample (K∧¬S UNSAT, 모델링 범위 내)",
+        "n_obl": 11,
+        "sat": 0
+      },
+      {
+        "ioctl": "IOCTL_SOCKET_SET_SOCK_OPT",
+        "direct": "no counterexample (K∧¬S UNSAT, 모델링 범위 내)",
+        "n_obl": 1,
+        "sat": 0
+      },
+      {
+        "ioctl": "IOCTL_SOCKET_SET_SOCK_OPT",
+        "direct": "no counterexample (K∧¬S UNSAT, 모델링 범위 내)",
+        "n_obl": 2,
+        "sat": 0
+      },
+      {
+        "ioctl": "IOCTL_SOCKET_IOCTL",
+        "direct": "no counterexample (K∧¬S UNSAT, 모델링 범위 내)",
+        "n_obl": 1,
+        "sat": 0
+      },
+      {
+        "ioctl": "IOCTL_SOCKET_IOCTL",
+        "direct": "no counterexample (K∧¬S UNSAT, 모델링 범위 내)",
+        "n_obl": 1,
+        "sat": 0
+      }
+    ],
+    "unsupported": [
+      "드라이버 case 'FIONBIO'의 IOCTL 값을 매크로로 해석 못함",
+      "드라이버 case 'FIONREAD'의 IOCTL 값을 매크로로 해석 못함",
+      "드라이버 case 'SIO_ADDRESS_LIST_CHANGE'의 IOCTL 값을 매크로로 해석 못함",
+      "드라이버 case 'SIO_ADDRESS_LIST_QUERY'의 IOCTL 값을 매크로로 해석 못함"
+    ],
+    "error": null,
+    "seconds": 27.62,
+    "stage": "S7_done"
+  },
+  {
+    "name": "src",
+    "dir": "tap-windows6/src",
+    "chain_verified": true,
+    "framework": "WDM",
+    "driver_cases_total": 11,
+    "driver_cases_resolved": 11,
+    "user_calls": 0,
+    "matched": 0,
+    "defuse_cases": 13,
+    "defuse_supported": 9,
+    "defuse_errors": [
+      "처리 함수를 찾지 못함(핸들러/케이스에서 retrieve 미발견)",
+      "처리 함수를 찾지 못함(핸들러/케이스에서 retrieve 미발견)",
+      "버퍼 구조체 타입 해석 실패",
+      "WdfRequestRetrieveInputBuffer 미발견"
+    ],
+    "fields": 17,
+    "guards": 0,
+    "loops": 0,
+    "obligations": 17,
+    "sat": 0,
+    "unsat": 17,
+    "unknown_obl": 0,
+    "verdicts": [
+      {
+        "ioctl": "TAP_WIN_IOCTL_GET_VERSION",
+        "direct": "no counterexample (K∧¬S UNSAT, 모델링 범위 내)",
+        "n_obl": 3,
+        "sat": 0
+      },
+      {
+        "ioctl": "TAP_WIN_IOCTL_GET_MTU",
+        "direct": "no counterexample (K∧¬S UNSAT, 모델링 범위 내)",
+        "n_obl": 1,
+        "sat": 0
+      },
+      {
+        "ioctl": "TAP_WIN_IOCTL_CONFIG_TUN",
+        "direct": "no counterexample (K∧¬S UNSAT, 모델링 범위 내)",
+        "n_obl": 3,
+        "sat": 0
+      },
+      {
+        "ioctl": "TAP_WIN_IOCTL_CONFIG_POINT_TO_POINT",
+        "direct": "no counterexample (K∧¬S UNSAT, 모델링 범위 내)",
+        "n_obl": 2,
+        "sat": 0
+      },
+      {
+        "ioctl": "TAP_WIN_IOCTL_CONFIG_DHCP_MASQ",
+        "direct": "no counterexample (K∧¬S UNSAT, 모델링 범위 내)",
+        "n_obl": 4,
+        "sat": 0
+      },
+      {
+        "ioctl": "TAP_WIN_IOCTL_SET_MEDIA_STATUS",
+        "direct": "no counterexample (K∧¬S UNSAT, 모델링 범위 내)",
+        "n_obl": 1,
+        "sat": 0
+      },
+      {
+        "ioctl": "TAP_WIN_IOCTL_SET_MEDIA_STATUS",
+        "direct": "no counterexample (K∧¬S UNSAT, 모델링 범위 내)",
+        "n_obl": 1,
+        "sat": 0
+      },
+      {
+        "ioctl": "TAP_WIN_IOCTL_PRIORITY_BEHAVIOR",
+        "direct": "no counterexample (K∧¬S UNSAT, 모델링 범위 내)",
+        "n_obl": 1,
+        "sat": 0
+      },
+      {
+        "ioctl": "TAP_WIN_IOCTL_PRIORITY_BEHAVIOR",
+        "direct": "no counterexample (K∧¬S UNSAT, 모델링 범위 내)",
+        "n_obl": 1,
+        "sat": 0
+      }
+    ],
+    "unsupported": [],
+    "error": null,
+    "seconds": 7.37,
+    "stage": "S3_user_match"
+  },
+  {
+    "name": "windivert/sys",
+    "dir": "windivert/sys",
+    "chain_verified": true,
+    "framework": "WDF",
+    "driver_cases_total": 7,
+    "driver_cases_resolved": 7,
+    "user_calls": 1,
+    "matched": 0,
+    "defuse_cases": 7,
+    "defuse_supported": 7,
+    "defuse_errors": [],
+    "fields": 12,
+    "guards": 4,
+    "loops": 0,
+    "obligations": 7,
+    "sat": 0,
+    "unsat": 7,
+    "unknown_obl": 0,
+    "verdicts": [
+      {
+        "ioctl": "IOCTL_WINDIVERT_INITIALIZE",
+        "direct": "no counterexample (K∧¬S UNSAT, 모델링 범위 내)",
+        "n_obl": 1,
+        "sat": 0
+      },
+      {
+        "ioctl": "IOCTL_WINDIVERT_STARTUP",
+        "direct": "no counterexample (K∧¬S UNSAT, 모델링 범위 내)",
+        "n_obl": 1,
+        "sat": 0
+      },
+      {
+        "ioctl": "IOCTL_WINDIVERT_SHUTDOWN",
+        "direct": "no counterexample (K∧¬S UNSAT, 모델링 범위 내)",
+        "n_obl": 1,
+        "sat": 0
+      },
+      {
+        "ioctl": "IOCTL_WINDIVERT_SET_PARAM",
+        "direct": "no counterexample (K∧¬S UNSAT, 모델링 범위 내)",
+        "n_obl": 1,
+        "sat": 0
+      },
+      {
+        "ioctl": "IOCTL_WINDIVERT_GET_PARAM",
+        "direct": "no counterexample (K∧¬S UNSAT, 모델링 범위 내)",
+        "n_obl": 1,
+        "sat": 0
+      },
+      {
+        "ioctl": "IOCTL_WINDIVERT_RECV",
+        "direct": "no counterexample (K∧¬S UNSAT, 모델링 범위 내)",
+        "n_obl": 1,
+        "sat": 0
+      },
+      {
+        "ioctl": "IOCTL_WINDIVERT_SEND",
+        "direct": "no counterexample (K∧¬S UNSAT, 모델링 범위 내)",
+        "n_obl": 1,
+        "sat": 0
+      }
+    ],
+    "unsupported": [
+      "open 호출의 장치 경로 해석 실패",
+      "함수 'WinDivertSendEx'의 호출부를 주어진 파일에서 못 찾음",
+      "핸들 'handle'의 출처(open/opener/상위 인자)를 못 찾음 (함수=monitor_worker)",
+      "핸들 'upper_handle'의 출처(open/opener/상위 인자)를 못 찾음 (함수=main)"
+    ],
+    "error": null,
+    "seconds": 11.61,
+    "stage": "S3_user_match"
+  },
+  {
+    "name": "wintun/driver",
+    "dir": "wintun/driver",
+    "chain_verified": true,
+    "framework": "WDM",
+    "driver_cases_total": 1,
+    "driver_cases_resolved": 1,
+    "user_calls": 0,
+    "matched": 0,
+    "defuse_cases": 1,
+    "defuse_supported": 1,
+    "defuse_errors": [],
+    "fields": 6,
+    "guards": 0,
+    "loops": 0,
+    "obligations": 1,
+    "sat": 0,
+    "unsat": 1,
+    "unknown_obl": 0,
+    "verdicts": [
+      {
+        "ioctl": "TUN_IOCTL_REGISTER_RINGS",
+        "direct": "no counterexample (K∧¬S UNSAT, 모델링 범위 내)",
+        "n_obl": 1,
+        "sat": 0
+      }
+    ],
+    "unsupported": [],
+    "error": null,
+    "seconds": 2.61,
+    "stage": "S3_user_match"
+  }
+]

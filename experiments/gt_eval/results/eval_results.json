@@ -1,0 +1,301 @@
+{
+  "generated": "2026-11-02 00:12",
+  "z3": "4.13.0",
+  "summary": {
+    "targets_evaluated": 7,
+    "manual_ground_truth": "각 타깃의 truth_label 은 수동으로 라벨링(쓰기 대상 OOB 기준). GT 는 대조에만 사용.",
+    "correct": 7,
+    "false_positive": 0,
+    "false_negative": 0,
+    "false_safe_risk": 0,
+    "mismatch_other": 0,
+    "classification_counts": {
+      "vulnerable": 4,
+      "safe-within-model": 2,
+      "unsupported": 1,
+      "unknown-no-obligation": 0,
+      "unknown-mixed": 0
+    },
+    "ioctl_mapping": {
+      "targets_fully_mapped": 6,
+      "targets_mapping_failed": 1
+    },
+    "total_seconds": 5.366
+  },
+  "targets": [
+    {
+      "name": "viosock_pre",
+      "note": "실제 CVE 취약본(단일 32bit 합산)",
+      "truth_label": "VULN",
+      "framework_detected": "WDF",
+      "ioctl_matched": 1,
+      "map_user_calls_total": 1,
+      "map_user_calls_resolved": 1,
+      "map_driver_cases_total": 3,
+      "map_unsupported_patterns": [],
+      "supported": true,
+      "error": null,
+      "classification": "vulnerable",
+      "outcome": "correct",
+      "read_array_direct": [
+        "sat",
+        "sat",
+        "sat"
+      ],
+      "read_array_library": [
+        "unsat",
+        "unsat",
+        "unsat"
+      ],
+      "write_array_direct": [
+        "sat",
+        "sat",
+        "sat"
+      ],
+      "write_array_library": [
+        "unsat",
+        "unsat",
+        "unsat"
+      ],
+      "n_obligations": 19,
+      "array_size_derived": 64,
+      "write_target_S_connected": true,
+      "gt_6of6": "6/6",
+      "unknown_entries": 1,
+      "seconds": 0.645
+    },
+    {
+      "name": "viosock_post",
+      "note": "실제 수정본(필드별+비오버플로 합계+0검사)",
+      "truth_label": "SAFE",
+      "framework_detected": "WDF",
+      "ioctl_matched": 1,
+      "map_user_calls_total": 1,
+      "map_user_calls_resolved": 1,
+      "map_driver_cases_total": 3,
+      "map_unsupported_patterns": [],
+      "supported": true,
+      "error": null,
+      "classification": "safe-within-model",
+      "outcome": "correct",
+      "read_array_direct": [
+        "unsat",
+        "unsat",
+        "unsat"
+      ],
+      "read_array_library": [
+        "unsat",
+        "unsat",
+        "unsat"
+      ],
+      "write_array_direct": [
+        "unsat",
+        "unsat",
+        "unsat"
+      ],
+      "write_array_library": [
+        "unsat",
+        "unsat",
+        "unsat"
+      ],
+      "n_obligations": 19,
+      "array_size_derived": 64,
+      "write_target_S_connected": true,
+      "gt_6of6": "6/6",
+      "unknown_entries": 1,
+      "seconds": 0.672
+    },
+    {
+      "name": "s1_perfield_only",
+      "note": "필드별 상한만 → 누적 쓰기 OOB (읽기는 안전)",
+      "truth_label": "VULN",
+      "framework_detected": "WDF",
+      "ioctl_matched": 1,
+      "map_user_calls_total": 1,
+      "map_user_calls_resolved": 1,
+      "map_driver_cases_total": 3,
+      "map_unsupported_patterns": [],
+      "supported": true,
+      "error": null,
+      "classification": "vulnerable",
+      "outcome": "correct",
+      "read_array_direct": [
+        "unsat",
+        "unsat",
+        "unsat"
+      ],
+      "read_array_library": [
+        "unsat",
+        "unsat",
+        "unsat"
+      ],
+      "write_array_direct": [
+        "unsat",
+        "sat",
+        "sat"
+      ],
+      "write_array_library": [
+        "unsat",
+        "sat",
+        "sat"
+      ],
+      "n_obligations": 19,
+      "array_size_derived": 64,
+      "write_target_S_connected": true,
+      "gt_6of6": "6/6",
+      "unknown_entries": 1,
+      "seconds": 0.621
+    },
+    {
+      "name": "s2_cast64_safe",
+      "note": "64bit 캐스트 합산(오버플로 없음) = 올바른 수정",
+      "truth_label": "SAFE",
+      "framework_detected": "WDF",
+      "ioctl_matched": 1,
+      "map_user_calls_total": 1,
+      "map_user_calls_resolved": 1,
+      "map_driver_cases_total": 3,
+      "map_unsupported_patterns": [],
+      "supported": true,
+      "error": null,
+      "classification": "safe-within-model",
+      "outcome": "correct",
+      "read_array_direct": [
+        "unsat",
+        "unsat",
+        "unsat"
+      ],
+      "read_array_library": [
+        "unsat",
+        "unsat",
+        "unsat"
+      ],
+      "write_array_direct": [
+        "unsat",
+        "unsat",
+        "unsat"
+      ],
+      "write_array_library": [
+        "unsat",
+        "unsat",
+        "unsat"
+      ],
+      "n_obligations": 19,
+      "array_size_derived": 64,
+      "write_target_S_connected": true,
+      "gt_6of6": "6/6",
+      "unknown_entries": 1,
+      "seconds": 0.94
+    },
+    {
+      "name": "s3_noguard",
+      "note": "가드 전무",
+      "truth_label": "VULN",
+      "framework_detected": "WDF",
+      "ioctl_matched": 1,
+      "map_user_calls_total": 1,
+      "map_user_calls_resolved": 1,
+      "map_driver_cases_total": 3,
+      "map_unsupported_patterns": [],
+      "supported": true,
+      "error": null,
+      "classification": "vulnerable",
+      "outcome": "correct",
+      "read_array_direct": [
+        "sat",
+        "sat",
+        "sat"
+      ],
+      "read_array_library": [
+        "unsat",
+        "unsat",
+        "unsat"
+      ],
+      "write_array_direct": [
+        "sat",
+        "sat",
+        "sat"
+      ],
+      "write_array_library": [
+        "unsat",
+        "sat",
+        "sat"
+      ],
+      "n_obligations": 16,
+      "array_size_derived": 64,
+      "write_target_S_connected": true,
+      "gt_6of6": "5/6",
+      "unknown_entries": 1,
+      "seconds": 1.307
+    },
+    {
+      "name": "g1_generic_wdf",
+      "note": "pre 와 동일 취약 로직, 필드명에 fd/fd_count 없음",
+      "truth_label": "VULN",
+      "framework_detected": "WDF",
+      "ioctl_matched": 1,
+      "map_user_calls_total": 1,
+      "map_user_calls_resolved": 1,
+      "map_driver_cases_total": 3,
+      "map_unsupported_patterns": [],
+      "supported": true,
+      "error": null,
+      "classification": "vulnerable",
+      "outcome": "correct",
+      "read_array_direct": [
+        "sat",
+        "sat",
+        "sat"
+      ],
+      "read_array_library": [
+        "unsat",
+        "unsat",
+        "unsat"
+      ],
+      "write_array_direct": [
+        "sat",
+        "sat",
+        "sat"
+      ],
+      "write_array_library": [
+        "unsat",
+        "unsat",
+        "unsat"
+      ],
+      "n_obligations": 19,
+      "array_size_derived": 64,
+      "write_target_S_connected": true,
+      "gt_6of6": "1/6",
+      "unknown_entries": 1,
+      "seconds": 0.7
+    },
+    {
+      "name": "ndisprot",
+      "note": "NDIS WDM, Irp->AssociatedIrp.SystemBuffer (WDF retrieve 아님)",
+      "truth_label": "UNSUPPORTED",
+      "framework_detected": "WDM",
+      "ioctl_matched": 0,
+      "map_user_calls_total": 4,
+      "map_user_calls_resolved": 0,
+      "map_driver_cases_total": 0,
+      "map_unsupported_patterns": [
+        "open 호출의 장치 경로 해석 실패",
+        "핸들 'DeviceHandle'의 출처(open/opener/상위 인자)를 못 찾음 (함수=main)"
+      ],
+      "supported": false,
+      "error": "IOCTL_NDISPROT_QUERY_BINDING 케이스 없음",
+      "classification": "unsupported",
+      "outcome": "correct",
+      "read_array_direct": [],
+      "read_array_library": [],
+      "write_array_direct": [],
+      "write_array_library": [],
+      "n_obligations": 0,
+      "array_size_derived": null,
+      "write_target_S_connected": null,
+      "gt_6of6": null,
+      "unknown_entries": 0,
+      "seconds": 0.481
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+ "dokany/sys": {
+  "direct": 357,
+  "member": 0,
+  "indirect": 17,
+  "escape": 1,
+  "unresolved": 1792
+ },
+ "Common": {
+  "direct": 410,
+  "member": 464,
+  "indirect": 14,
+  "escape": 0,
+  "unresolved": 1122
+ },
+ "ivshmem": {
+  "direct": 10,
+  "member": 0,
+  "indirect": 0,
+  "escape": 0,
+  "unresolved": 163
+ },
+ "viocrypt/sys": {
+  "direct": 0,
+  "member": 0,
+  "indirect": 0,
+  "escape": 0,
+  "unresolved": 105
+ },
+ "pci": {
+  "direct": 28,
+  "member": 0,
+  "indirect": 2,
+  "escape": 0,
+  "unresolved": 296
+ },
+ "vioinput/sys": {
+  "direct": 311,
+  "member": 17,
+  "indirect": 13,
+  "escape": 0,
+  "unresolved": 400
+ },
+ "vioserial/sys": {
+  "direct": 58,
+  "member": 3,
+  "indirect": 6,
+  "escape": 0,
+  "unresolved": 660
+ },
+ "viosock/sys": {
+  "direct": 249,
+  "member": 3,
+  "indirect": 4,
+  "escape": 0,
+  "unresolved": 1449
+ },
+ "src": {
+  "direct": 133,
+  "member": 0,
+  "indirect": 21,
+  "escape": 10,
+  "unresolved": 751
+ },
+ "UsbDk": {
+  "direct": 107,
+  "member": 386,
+  "indirect": 3,
+  "escape": 0,
+  "unresolved": 713
+ },
+ "windivert/sys": {
+  "direct": 220,
+  "member": 0,
+  "indirect": 4,
+  "escape": 0,
+  "unresolved": 830
+ },
+ "src/sys": {
+  "direct": 668,
+  "member": 18,
+  "indirect": 137,
+  "escape": 8,
+  "unresolved": 3444
+ },
+ "wintun/driver": {
+  "direct": 27,
+  "member": 0,
+  "indirect": 5,
+  "escape": 0,
+  "unresolved": 283
+ }
+}

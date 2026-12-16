@@ -1,0 +1,47 @@
+{
+  "Windows-driver-samples": {
+    "url": "https://github.com/microsoft/Windows-driver-samples",
+    "commit": "3c3fb49073c047c4cc8e6c203c6331f62b426507",
+    "commit_date": "2026-09-18"
+  },
+  "kvm-guest-drivers-windows": {
+    "url": "https://github.com/virtio-win/kvm-guest-drivers-windows.git",
+    "commit": "d92b9c073ec1108f51846d0bd109c5796b46fd36",
+    "commit_date": "2026-10-09"
+  },
+  "dokany": {
+    "url": "https://github.com/dokan-dev/dokany.git",
+    "commit": "49ae5ed3628806878408995916d772b60241e083",
+    "commit_date": "2026-10-24"
+  },
+  "winfsp": {
+    "url": "https://github.com/winfsp/winfsp.git",
+    "commit": "4425d4807aea4626affb151e38c1cc774ccd5e75",
+    "commit_date": "2026-10-13"
+  },
+  "usbdk": {
+    "url": "https://github.com/daynix/UsbDk.git",
+    "commit": "af46b7ee3302413d2533c492fac2aa154cfd3d70",
+    "commit_date": "2020-10-05"
+  },
+  "windivert": {
+    "url": "https://github.com/basil00/Divert.git",
+    "commit": "97101072dbe31d744ca3429da389350a3df39e18",
+    "commit_date": "2022-04-10"
+  },
+  "tap-windows6": {
+    "url": "https://github.com/OpenVPN/tap-windows6.git",
+    "commit": "0cad8664c2a51832df61f2e1853b6da317d1c129",
+    "commit_date": "2024-02-27"
+  },
+  "vigembus": {
+    "url": "https://github.com/nefarius/ViGEmBus.git",
+    "commit": "d986e1d93708ec9b11049542fa6027272cce716c",
+    "commit_date": "2023-09-08"
+  },
+  "wintun": {
+    "url": "https://github.com/WireGuard/wintun.git",
+    "commit": "ec0a6b98456fe1ba52567bb2add4bbf5f64315a1",
+    "commit_date": "2026-02-24"
+  }
+}

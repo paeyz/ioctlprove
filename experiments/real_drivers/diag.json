@@ -1,0 +1,203 @@
+{
+  "classes": {
+    "L1 배열 필드/접근 없음": 10,
+    "L5 의무 생성됨 (buffer-length,read-array)": 1,
+    "L5 의무 생성됨 (buffer-length)": 2
+  },
+  "rows": [
+    {
+      "driver": "ivshmem",
+      "ioctl": "IOCTL_IVSHMEM_REQUEST_MMAP",
+      "struct": "#scalar:BOOLEAN",
+      "class": "L1 배열 필드/접근 없음",
+      "flex": [],
+      "arr_access": 0,
+      "sym_idx": [],
+      "loops": 0,
+      "len_guards": [],
+      "obl": 0
+    },
+    {
+      "driver": "ivshmem",
+      "ioctl": "IOCTL_IVSHMEM_REQUEST_KMAP",
+      "struct": "#scalar:BOOLEAN",
+      "class": "L1 배열 필드/접근 없음",
+      "flex": [],
+      "arr_access": 0,
+      "sym_idx": [],
+      "loops": 0,
+      "len_guards": [],
+      "obl": 0
+    },
+    {
+      "driver": "pci",
+      "ioctl": "IOCTL_VIRTFS_FUSE_REQUEST",
+      "struct": "fuse_in_header",
+      "class": "L1 배열 필드/접근 없음",
+      "flex": [],
+      "arr_access": 0,
+      "sym_idx": [],
+      "loops": 0,
+      "len_guards": [],
+      "obl": 0
+    },
+    {
+      "driver": "viosock/sys",
+      "ioctl": "IOCTL_SELECT",
+      "struct": "_VIRTIO_VSOCK_SELECT",
+      "class": "L5 의무 생성됨 (buffer-length,read-array)",
+      "flex": [],
+      "arr_access": 19,
+      "sym_idx": [
+        "i"
+      ],
+      "loops": 3,
+      "len_guards": [],
+      "obl": 19
+    },
+    {
+      "driver": "src",
+      "ioctl": "TAP_WIN_IOCTL_SET_MEDIA_STATUS",
+      "struct": "#scalar:ULONG",
+      "class": "L1 배열 필드/접근 없음",
+      "flex": [],
+      "arr_access": 0,
+      "sym_idx": [],
+      "loops": 0,
+      "len_guards": [
+        "(outBufLength >= MACADDR_SIZE )",
+        "(outBufLength >= size)",
+        "(outBufLength >= size)",
+        "(inBufLength >= sizeof(IPADDR)*3)",
+        "(inBufLength >= sizeof(IPADDR)*2)",
+        "(inBufLength >= sizeof(IPADDR)*4)",
+        "(inBufLength <= DHCP_USER_SUPPLIED_OPTIONS_BUFFER_SIZE && ad",
+        "(GetDebugLine( (LPTSTR)Irp->AssociatedIrp.SystemBuffer,outBu",
+        "(inBufLength >= sizeof(ULONG))",
+        "(inBufLength >= sizeof(ULONG))"
+      ],
+      "obl": 0
+    },
+    {
+      "driver": "src",
+      "ioctl": "TAP_WIN_IOCTL_PRIORITY_BEHAVIOR",
+      "struct": "#scalar:ULONG",
+      "class": "L1 배열 필드/접근 없음",
+      "flex": [],
+      "arr_access": 0,
+      "sym_idx": [],
+      "loops": 0,
+      "len_guards": [
+        "(outBufLength >= MACADDR_SIZE )",
+        "(outBufLength >= size)",
+        "(outBufLength >= size)",
+        "(inBufLength >= sizeof(IPADDR)*3)",
+        "(inBufLength >= sizeof(IPADDR)*2)",
+        "(inBufLength >= sizeof(IPADDR)*4)",
+        "(inBufLength <= DHCP_USER_SUPPLIED_OPTIONS_BUFFER_SIZE && ad",
+        "(GetDebugLine( (LPTSTR)Irp->AssociatedIrp.SystemBuffer,outBu",
+        "(inBufLength >= sizeof(ULONG))",
+        "(inBufLength >= sizeof(ULONG))"
+      ],
+      "obl": 0
+    },
+    {
+      "driver": "windivert/sys",
+      "ioctl": "IOCTL_WINDIVERT_RECV",
+      "struct": "__anon_11197",
+      "class": "L5 의무 생성됨 (buffer-length)",
+      "flex": [],
+      "arr_access": 0,
+      "sym_idx": [],
+      "loops": 0,
+      "len_guards": [
+        "(inbuflen < sizeof(WINDIVERT_IOCTL))"
+      ],
+      "obl": 1
+    },
+    {
+      "driver": "windivert/sys",
+      "ioctl": "IOCTL_WINDIVERT_SEND",
+      "struct": "__anon_11197",
+      "class": "L5 의무 생성됨 (buffer-length)",
+      "flex": [],
+      "arr_access": 0,
+      "sym_idx": [],
+      "loops": 0,
+      "len_guards": [
+        "(inbuflen < sizeof(WINDIVERT_IOCTL))"
+      ],
+      "obl": 1
+    },
+    {
+      "driver": "windivert/sys",
+      "ioctl": "IOCTL_WINDIVERT_INITIALIZE",
+      "struct": "#scalar:CHAR",
+      "class": "L1 배열 필드/접근 없음",
+      "flex": [],
+      "arr_access": 0,
+      "sym_idx": [],
+      "loops": 0,
+      "len_guards": [
+        "(inbuflen < sizeof(WINDIVERT_IOCTL))"
+      ],
+      "obl": 0
+    },
+    {
+      "driver": "windivert/sys",
+      "ioctl": "IOCTL_WINDIVERT_STARTUP",
+      "struct": "#scalar:CHAR",
+      "class": "L1 배열 필드/접근 없음",
+      "flex": [],
+      "arr_access": 0,
+      "sym_idx": [],
+      "loops": 0,
+      "len_guards": [
+        "(inbuflen < sizeof(WINDIVERT_IOCTL))"
+      ],
+      "obl": 0
+    },
+    {
+      "driver": "windivert/sys",
+      "ioctl": "IOCTL_WINDIVERT_SHUTDOWN",
+      "struct": "#scalar:CHAR",
+      "class": "L1 배열 필드/접근 없음",
+      "flex": [],
+      "arr_access": 0,
+      "sym_idx": [],
+      "loops": 0,
+      "len_guards": [
+        "(inbuflen < sizeof(WINDIVERT_IOCTL))"
+      ],
+      "obl": 0
+    },
+    {
+      "driver": "windivert/sys",
+      "ioctl": "IOCTL_WINDIVERT_SET_PARAM",
+      "struct": "#scalar:CHAR",
+      "class": "L1 배열 필드/접근 없음",
+      "flex": [],
+      "arr_access": 0,
+      "sym_idx": [],
+      "loops": 0,
+      "len_guards": [
+        "(inbuflen < sizeof(WINDIVERT_IOCTL))"
+      ],
+      "obl": 0
+    },
+    {
+      "driver": "windivert/sys",
+      "ioctl": "IOCTL_WINDIVERT_GET_PARAM",
+      "struct": "#scalar:CHAR",
+      "class": "L1 배열 필드/접근 없음",
+      "flex": [],
+      "arr_access": 0,
+      "sym_idx": [],
+      "loops": 0,
+      "len_guards": [
+        "(inbuflen < sizeof(WINDIVERT_IOCTL))"
+      ],
+      "obl": 0
+    }
+  ]
+}

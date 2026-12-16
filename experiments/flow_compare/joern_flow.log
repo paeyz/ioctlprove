@@ -1,0 +1,167 @@
+executing flow_compare/joern_flow.sc with params=Map(srcDir -> /repo/flow_compare/src)
+Using generator for language: NEWC: CCpgGenerator
+Creating project `w7flow` for code at `/repo/flow_compare/src`
+Project with name w7flow already exists - overwriting
+=======================================================================================================
+Invoking CPG generator in a separate process. Note that the new process will consume additional memory.
+If you are importing a large codebase (and/or running into memory issues), please try the following:
+1) exit joern
+2) invoke the frontend: /repo/tools/joern-cli/c2cpg.sh -J-Xmx3964m /repo/flow_compare/src --output /repo/workspace/w7flow/cpg.bin.zip
+3) start joern, import the cpg: `importCpg("path/to/cpg")`
+=======================================================================================================
+
+moving cpg.bin.zip to cpg.bin because it is already a database file
+Creating working copy of CPG to be safe
+Loading base CPG from: /repo/workspace/w7flow/cpg.bin.tmp
+Code successfully imported. You can now query it using `cpg`.
+For an overview of all imported code, type `workspace`.
+Adding default overlays to base CPG
+The graph has been modified. You may want to use the `save` command to persist changes to disk.  All changes will also be saved collectively on exit
+The graph has been modified. You may want to use the `save` command to persist changes to disk.  All changes will also be saved collectively on exit
+PARSE	methods=71	calls=517	files=12
+CASE	T0	buf=pReq
+NODES	guards=1	loops=1	fieldReads=4	bufIdents=5
+GUARD	pReq->Sets[SET_A].count > LIMIT
+LOOPC	i < pReq->Sets[SET_A].count
+FLOW	F2G=2	B2G=0	F2L=3	B2L=0
+PATH	F2G	pReq->Sets[SET_A].count => pReq->Sets[SET_A].count > LIMIT
+PATH	F2G	pReq->Sets[SET_A].count > LIMIT
+PATH	F2L	pReq->Sets[SET_A].count => pReq->Sets[SET_A].count => i => i < pReq->Sets[SET_A].count
+PATH	F2L	pReq->Sets[SET_A].count => i => i < pReq->Sets[SET_A].count
+PATH	F2L	i < pReq->Sets[SET_A].count
+ASGN	sink	1	ULONGLONG[64]	sink[LIMIT]
+ASGN	status	1	Request,pReq,len	WdfRequestRetrieveInputBuffer(Request, sizeof(*pReq), &pReq, &len)
+ASGN	i	0		0
+ASGN	sink[i]	1	pReq,i	pReq->Sets[SET_A].items[i]
+IFRET	13	!NT_SUCCESS(status)	status
+IFRET	18	pReq->Sets[SET_A].count > LIMIT	pReq
+ENDCASE	T0
+CASE	T1FP	buf=pReq
+NODES	guards=1	loops=1	fieldReads=1	bufIdents=5
+GUARD	n0 > LIMIT
+LOOPC	i < n1
+FLOW	F2G=1	B2G=0	F2L=1	B2L=0
+PATH	F2G	p->Sets[k].count => return p->Sets[k].count; => RET => T1FPGetCount(pReq, SET_A) => n0 => n0 => n0 > LIMIT
+PATH	F2L	p->Sets[k].count => return p->Sets[k].count; => RET => T1FPGetCount(pReq, SET_B) => n1 => n1 => i => i < n1
+ASGN	sink	1	ULONGLONG[64]	sink[LIMIT]
+ASGN	status	1	Request,pReq,len	WdfRequestRetrieveInputBuffer(Request, sizeof(*pReq), &pReq, &len)
+ASGN	n0	1	pReq	T1FPGetCount(pReq, SET_A)
+ASGN	n1	1	pReq	T1FPGetCount(pReq, SET_B)
+ASGN	i	0		0
+ASGN	sink[i]	1	pReq,i	pReq->Sets[SET_B].items[i]
+IFRET	20	!NT_SUCCESS(status)	status
+IFRET	28	n0 > LIMIT	n0
+ENDCASE	T1FP
+CASE	T1	buf=pReq
+NODES	guards=1	loops=1	fieldReads=1	bufIdents=4
+GUARD	n > LIMIT
+LOOPC	i < n
+FLOW	F2G=1	B2G=0	F2L=1	B2L=0
+PATH	F2G	p->Sets[k].count => return p->Sets[k].count; => RET => T1GetCount(pReq, SET_A) => n => n => n > LIMIT
+PATH	F2L	p->Sets[k].count => return p->Sets[k].count; => RET => T1GetCount(pReq, SET_A) => n => n => n => i => i < n
+ASGN	sink	1	ULONGLONG[64]	sink[LIMIT]
+ASGN	status	1	Request,pReq,len	WdfRequestRetrieveInputBuffer(Request, sizeof(*pReq), &pReq, &len)
+ASGN	n	1	pReq	T1GetCount(pReq, SET_A)
+ASGN	i	0		0
+ASGN	sink[i]	1	pReq,i	pReq->Sets[SET_A].items[i]
+IFRET	19	!NT_SUCCESS(status)	status
+IFRET	26	n > LIMIT	n
+ENDCASE	T1
+CASE	T2A	buf=pReq
+NODES	guards=1	loops=1	fieldReads=4	bufIdents=3
+GUARD	q->Sets[SET_A].count > LIMIT
+LOOPC	i < q->Sets[SET_A].count
+FLOW	F2G=2	B2G=0	F2L=3	B2L=0
+PATH	F2G	q->Sets[SET_A].count > LIMIT
+PATH	F2G	q->Sets[SET_A].count => q->Sets[SET_A].count > LIMIT
+PATH	F2L	q->Sets[SET_A].count => q->Sets[SET_A].count => i => i < q->Sets[SET_A].count
+PATH	F2L	q->Sets[SET_A].count => i => i < q->Sets[SET_A].count
+PATH	F2L	i < q->Sets[SET_A].count
+ASGN	sink	1	ULONGLONG[64]	sink[LIMIT]
+ASGN	status	1	Request,pReq,len	WdfRequestRetrieveInputBuffer(Request, sizeof(*pReq), &pReq, &len)
+ASGN	q	0	pReq	pReq
+ASGN	i	0		0
+ASGN	sink[i]	1	q,i	q->Sets[SET_A].items[i]
+IFRET	14	!NT_SUCCESS(status)	status
+IFRET	21	q->Sets[SET_A].count > LIMIT	q
+ENDCASE	T2A
+CASE	T2B	buf=pReq
+NODES	guards=1	loops=1	fieldReads=4	bufIdents=3
+GUARD	ctx.inner->Sets[SET_A].count > LIMIT
+LOOPC	i < ctx.inner->Sets[SET_A].count
+FLOW	F2G=2	B2G=0	F2L=3	B2L=0
+PATH	F2G	ctx.inner->Sets[SET_A].count > LIMIT
+PATH	F2G	ctx.inner->Sets[SET_A].count => ctx.inner->Sets[SET_A].count > LIMIT
+PATH	F2L	ctx.inner->Sets[SET_A].count => i => i < ctx.inner->Sets[SET_A].count
+PATH	F2L	ctx.inner->Sets[SET_A].count => ctx.inner->Sets[SET_A].count => i => i < ctx.inner->Sets[SET_A].count
+PATH	F2L	i < ctx.inner->Sets[SET_A].count
+ASGN	sink	1	ULONGLONG[64]	sink[LIMIT]
+ASGN	status	1	Request,pReq,len	WdfRequestRetrieveInputBuffer(Request, sizeof(*pReq), &pReq, &len)
+ASGN	ctx.inner	0	pReq	pReq
+ASGN	ctx.tag	0		1
+ASGN	i	0		0
+ASGN	sink[i]	1	ctx,i	ctx.inner->Sets[SET_A].items[i]
+IFRET	14	!NT_SUCCESS(status)	status
+IFRET	22	ctx.inner->Sets[SET_A].count > LIMIT	ctx
+ENDCASE	T2B
+CASE	T2C	buf=pReq
+NODES	guards=1	loops=1	fieldReads=4	bufIdents=3
+GUARD	(*pp)->Sets[SET_A].count > LIMIT
+LOOPC	i < (*pp)->Sets[SET_A].count
+FLOW	F2G=2	B2G=0	F2L=3	B2L=0
+PATH	F2G	(*pp)->Sets[SET_A].count > LIMIT
+PATH	F2G	(*pp)->Sets[SET_A].count => (*pp)->Sets[SET_A].count > LIMIT
+PATH	F2L	(*pp)->Sets[SET_A].count => i => i < (*pp)->Sets[SET_A].count
+PATH	F2L	(*pp)->Sets[SET_A].count => (*pp)->Sets[SET_A].count => i => i < (*pp)->Sets[SET_A].count
+PATH	F2L	i < (*pp)->Sets[SET_A].count
+ASGN	sink	1	ULONGLONG[64]	sink[LIMIT]
+ASGN	status	1	Request,pReq,len	WdfRequestRetrieveInputBuffer(Request, sizeof(*pReq), &pReq, &len)
+ASGN	pp	0	pReq	&pReq
+ASGN	i	0		0
+ASGN	sink[i]	1	pp,i	(*pp)->Sets[SET_A].items[i]
+IFRET	14	!NT_SUCCESS(status)	status
+IFRET	21	(*pp)->Sets[SET_A].count > LIMIT	pp
+ENDCASE	T2C
+CASE	T2FP	buf=pReq
+NODES	guards=1	loops=1	fieldReads=4	bufIdents=3
+GUARD	c2.inner->Sets[SET_A].count > LIMIT
+LOOPC	i < c2.inner->Sets[SET_A].count
+FLOW	F2G=2	B2G=0	F2L=3	B2L=0
+PATH	F2G	c2.inner->Sets[SET_A].count => c2.inner->Sets[SET_A].count > LIMIT
+PATH	F2G	c2.inner->Sets[SET_A].count > LIMIT
+PATH	F2L	i < c2.inner->Sets[SET_A].count
+PATH	F2L	c2.inner->Sets[SET_A].count => i => i < c2.inner->Sets[SET_A].count
+PATH	F2L	c2.inner->Sets[SET_A].count => c2.inner->Sets[SET_A].count => i => i < c2.inner->Sets[SET_A].count
+ASGN	sink	1	ULONGLONG[64]	sink[LIMIT]
+ASGN	status	1	Request,pReq,len	WdfRequestRetrieveInputBuffer(Request, sizeof(*pReq), &pReq, &len)
+ASGN	c1.inner	0	pReq	pReq
+ASGN	c2.inner	0	gT2FPOther	&gT2FPOther
+ASGN	i	0		0
+ASGN	sink[i]	1	c2,i	c2.inner->Sets[SET_A].items[i]
+IFRET	17	!NT_SUCCESS(status)	status
+IFRET	25	c2.inner->Sets[SET_A].count > LIMIT	c2
+ENDCASE	T2FP
+CASE	T3FP	buf=pReq
+NODES	guards=0	loops=1	fieldReads=2	bufIdents=3
+LOOPC	i < p->Sets[k].count
+FLOW	F2G=0	B2G=0	F2L=2	B2L=0
+PATH	F2L	p->Sets[k].count => i => i < p->Sets[k].count
+PATH	F2L	i < p->Sets[k].count
+ASGN	sink	1	ULONGLONG[64]	sink[LIMIT]
+ASGN	status	1	Request,pReq,len	WdfRequestRetrieveInputBuffer(Request, sizeof(*pReq), &pReq, &len)
+IFRET	25	!NT_SUCCESS(status)	status
+CALLEELOOP	T3FPUse	i < p->Sets[k].count
+ENDCASE	T3FP
+CASE	T3	buf=pReq
+NODES	guards=0	loops=1	fieldReads=2	bufIdents=3
+LOOPC	i < p->Sets[k].count
+FLOW	F2G=0	B2G=0	F2L=2	B2L=0
+PATH	F2L	i < p->Sets[k].count
+PATH	F2L	p->Sets[k].count => i => i < p->Sets[k].count
+ASGN	sink	1	ULONGLONG[64]	sink[LIMIT]
+ASGN	status	1	Request,pReq,len	WdfRequestRetrieveInputBuffer(Request, sizeof(*pReq), &pReq, &len)
+IFRET	23	!NT_SUCCESS(status)	status
+CALLEELOOP	T3Use	i < p->Sets[k].count
+ENDCASE	T3
+DONE
+closing/saving project `w7flow`

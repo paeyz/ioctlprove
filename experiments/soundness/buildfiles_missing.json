@@ -1,0 +1,25 @@
+{
+ "dokany/sys": [
+  "dokany/sys/util/fcb.c",
+  "dokany/sys/util/irp_buffer_helper.c",
+  "dokany/sys/util/log.c",
+  "dokany/sys/util/mountmgr.c",
+  "dokany/sys/util/str.c"
+ ],
+ "Common": [
+  "kvm-guest-drivers-windows/NetKVM/wlh/ParaNdis6_Driver.cpp",
+  "kvm-guest-drivers-windows/NetKVM/wlh/ParaNdis6_Impl.cpp",
+  "kvm-guest-drivers-windows/NetKVM/wlh/ParaNdis6_Oid.cpp",
+  "kvm-guest-drivers-windows/NetKVM/wlh/ParaNdis6_RSS.cpp",
+  "kvm-guest-drivers-windows/NetKVM/wlh/ParaNdis_Poll.cpp"
+ ],
+ "ivshmem": [],
+ "viocrypt/sys": [],
+ "pci": [],
+ "vioinput/sys": [],
+ "vioserial/sys": [],
+ "viosock/sys": [],
+ "UsbDk": [],
+ "windivert/sys": [],
+ "wintun/driver": []
+}

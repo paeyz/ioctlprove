@@ -1,0 +1,26 @@
+executing joern_hybrid/interproc.sc with params=Map(srcDir -> /repo/joern_hybrid/post_sanitized)
+Using generator for language: NEWC: CCpgGenerator
+Creating project `vs_interproc` for code at `/repo/joern_hybrid/post_sanitized`
+=======================================================================================================
+Invoking CPG generator in a separate process. Note that the new process will consume additional memory.
+If you are importing a large codebase (and/or running into memory issues), please try the following:
+1) exit joern
+2) invoke the frontend: /repo/tools/joern-cli/c2cpg.sh -J-Xmx3964m /repo/joern_hybrid/post_sanitized --output /repo/workspace/vs_interproc/cpg.bin.zip
+3) start joern, import the cpg: `importCpg("path/to/cpg")`
+=======================================================================================================
+
+moving cpg.bin.zip to cpg.bin because it is already a database file
+Creating working copy of CPG to be safe
+Loading base CPG from: /repo/workspace/vs_interproc/cpg.bin.tmp
+Code successfully imported. You can now query it using `cpg`.
+For an overview of all imported code, type `workspace`.
+Adding default overlays to base CPG
+The graph has been modified. You may want to use the `save` command to persist changes to disk.  All changes will also be saved collectively on exit
+The graph has been modified. You may want to use the `save` command to persist changes to disk.  All changes will also be saved collectively on exit
+[ip] CopyFds 호출 6번째 인자(스칼라)=List(pPkt->FdCount[FDSET_READ] + pPkt->FdCount[FDSET_WRITE], 0, pPkt->FdCount[FDSET_READ])
+[ip] CopyFds 내 uStartIndex 사용=1
+[IP1 스칼라 함수간] callArg(uStartIndex) -> CopyFds.uStartIndex flows=3
+[ip] CopyFds 호출 3번째 인자=List(pSelect)
+[IP2 포인터 함수간] callArg(pSelect) -> CopyFds.fd_count flows=0
+[IP3 intra 재확인] CopyFds field-read -> for-cond flows=2
+closing/saving project `vs_interproc`

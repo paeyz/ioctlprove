@@ -1,0 +1,16 @@
+[
+  {
+    "target": "wdm/sys",
+    "file": "sdma.c",
+    "switch_line": 1217,
+    "seh": false,
+    "lost": [
+      [
+        "복사",
+        1266,
+        "RtlCopyBytes"
+      ]
+    ],
+    "n_lost": 1
+  }
+]

@@ -1,0 +1,27 @@
+{
+  "counts": {
+    "처리 함수 미발견(입력 없는 case 포함)": 121,
+    "출력 전용 case → 공격자 입력 없음(정답)": 48,
+    "지원(분석 성공)": 21,
+    "타입 해석 실패: 스칼라/문자 버퍼 → 구조체 필드 없음(정답)": 42,
+    "타입 해석 실패: 기타": 3,
+    "타입 해석 실패: 구조체 정의 파일 미제공(WDK 등)": 7
+  },
+  "decl_types": {
+    "PUCHAR": 3,
+    "PCHAR": 8,
+    "ULONG": 5,
+    "PVOID": 20,
+    "None": 3,
+    "NTSTATUS": 1,
+    "PBATTERY_STATUS": 1,
+    "PBATTERY_INFORMATION": 1,
+    "PBATTERY_MANUFACTURE_DATE": 1,
+    "PULONG": 2,
+    "PBATTERY_REPORTING_SCALE": 1,
+    "PWSTR": 2,
+    "PTHERMAL_WAIT_READ": 1,
+    "PBOOLEAN": 1,
+    "BOOLEAN": 2
+  }
+}

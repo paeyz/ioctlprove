@@ -1,0 +1,20 @@
+{
+  "copy": {
+    "무관 / 길이=sizeof": 13,
+    "무관 / 길이=기타": 57,
+    "입력관련 / 길이=입력유래": 1,
+    "무관 / 길이=상수": 3
+  },
+  "nopf": {
+    "호출 있음(입력 인자 아님)": 59,
+    "입력 변수를 인자로 넘김": 2,
+    "호출 없음(입력 없는 case)": 57
+  },
+  "alloc": {
+    "ExAllocatePool2 / 기타": 15,
+    "ExAllocatePoolZero / 기타": 18,
+    "ExAllocatePoolZero / 상수/해석가능": 1,
+    "WdfMemoryCreate / 기타": 2,
+    "ExAllocatePool2 / 상수/해석가능": 1
+  }
+}

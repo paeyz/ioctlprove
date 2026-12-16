@@ -1,0 +1,542 @@
+[
+  {
+    "case": "t0_direct",
+    "kind": "대조군 직접 필드",
+    "expect": {
+      "guard": [
+        0
+      ],
+      "loop": [
+        0
+      ]
+    },
+    "measure": {
+      "supported": true,
+      "guards": [
+        {
+          "expr": "(pReq->Sets[SET_A].count > LIMIT)",
+          "fn": "T0Process",
+          "idx": [
+            0
+          ],
+          "symb": [],
+          "fields": [
+            "Sets[0].count"
+          ]
+        }
+      ],
+      "loops": [
+        {
+          "expr": "i < pReq->Sets[SET_A].count",
+          "fn": "T0Process",
+          "idx": [
+            0
+          ],
+          "symb": [],
+          "fields": [
+            "Sets[0].count"
+          ]
+        }
+      ],
+      "guard_idx": [
+        0
+      ],
+      "loop_idx": [
+        0
+      ],
+      "guard_symb": [],
+      "loop_symb": [],
+      "linked": [
+        0
+      ],
+      "symbolic": [],
+      "aliases": [],
+      "return_flows": [
+        [
+          "status",
+          "unresolved",
+          "WdfRequestRetrieveInputBuffer: 콜리 정의 없음"
+        ]
+      ]
+    },
+    "verdict": "ok",
+    "note": "guard✅[0] loop✅[0]"
+  },
+  {
+    "case": "t1_retval",
+    "kind": "반환값 전파",
+    "expect": {
+      "guard": [
+        0
+      ],
+      "loop": [
+        0
+      ]
+    },
+    "measure": {
+      "supported": true,
+      "guards": [
+        {
+          "expr": "(n > LIMIT)",
+          "fn": "T1Process",
+          "idx": [
+            0
+          ],
+          "symb": [],
+          "fields": [
+            "Sets[0].count"
+          ]
+        }
+      ],
+      "loops": [
+        {
+          "expr": "i < n",
+          "fn": "T1Process",
+          "idx": [
+            0
+          ],
+          "symb": [],
+          "fields": [
+            "Sets[0].count"
+          ]
+        }
+      ],
+      "guard_idx": [
+        0
+      ],
+      "loop_idx": [
+        0
+      ],
+      "guard_symb": [],
+      "loop_symb": [],
+      "linked": [
+        0
+      ],
+      "symbolic": [],
+      "aliases": [
+        [
+          "n",
+          [
+            "Sets[0].count"
+          ],
+          "return"
+        ]
+      ],
+      "return_flows": [
+        [
+          "status",
+          "unresolved",
+          "WdfRequestRetrieveInputBuffer: 콜리 정의 없음"
+        ],
+        [
+          "n",
+          "resolved",
+          "Sets[0].count"
+        ]
+      ]
+    },
+    "verdict": "ok",
+    "note": "guard✅[0] loop✅[0]"
+  },
+  {
+    "case": "t1fp_argsens",
+    "kind": "반환값 인자 민감도(가드 A/루프 B)",
+    "expect": {
+      "guard": [
+        0
+      ],
+      "loop": [
+        1
+      ]
+    },
+    "measure": {
+      "supported": true,
+      "guards": [
+        {
+          "expr": "(n0 > LIMIT)",
+          "fn": "T1FPProcess",
+          "idx": [
+            0
+          ],
+          "symb": [],
+          "fields": [
+            "Sets[0].count"
+          ]
+        }
+      ],
+      "loops": [
+        {
+          "expr": "i < n1",
+          "fn": "T1FPProcess",
+          "idx": [
+            1
+          ],
+          "symb": [],
+          "fields": [
+            "Sets[1].count"
+          ]
+        }
+      ],
+      "guard_idx": [
+        0
+      ],
+      "loop_idx": [
+        1
+      ],
+      "guard_symb": [],
+      "loop_symb": [],
+      "linked": [
+        0,
+        1
+      ],
+      "symbolic": [],
+      "aliases": [
+        [
+          "n0",
+          [
+            "Sets[0].count"
+          ],
+          "return"
+        ],
+        [
+          "n1",
+          [
+            "Sets[1].count"
+          ],
+          "return"
+        ]
+      ],
+      "return_flows": [
+        [
+          "status",
+          "unresolved",
+          "WdfRequestRetrieveInputBuffer: 콜리 정의 없음"
+        ],
+        [
+          "n0",
+          "resolved",
+          "Sets[0].count"
+        ],
+        [
+          "n1",
+          "resolved",
+          "Sets[1].count"
+        ]
+      ]
+    },
+    "verdict": "ok",
+    "note": "guard✅[0] loop✅[1]"
+  },
+  {
+    "case": "t2a_localalias",
+    "kind": "지역 포인터 별칭",
+    "expect": {
+      "guard": [
+        0
+      ],
+      "loop": [
+        0
+      ]
+    },
+    "measure": {
+      "supported": true,
+      "guards": [
+        {
+          "expr": "(q->Sets[SET_A].count > LIMIT)",
+          "fn": "T2AProcess",
+          "idx": [
+            0
+          ],
+          "symb": [],
+          "fields": [
+            "Sets[0].count"
+          ]
+        }
+      ],
+      "loops": [
+        {
+          "expr": "i < q->Sets[SET_A].count",
+          "fn": "T2AProcess",
+          "idx": [
+            0
+          ],
+          "symb": [],
+          "fields": [
+            "Sets[0].count"
+          ]
+        }
+      ],
+      "guard_idx": [
+        0
+      ],
+      "loop_idx": [
+        0
+      ],
+      "guard_symb": [],
+      "loop_symb": [],
+      "linked": [
+        0
+      ],
+      "symbolic": [],
+      "aliases": [],
+      "return_flows": [
+        [
+          "status",
+          "unresolved",
+          "WdfRequestRetrieveInputBuffer: 콜리 정의 없음"
+        ]
+      ]
+    },
+    "verdict": "ok",
+    "note": "guard✅[0] loop✅[0]"
+  },
+  {
+    "case": "t2b_structfield",
+    "kind": "구조체 필드 경유 별칭",
+    "expect": {
+      "guard": [
+        0
+      ],
+      "loop": [
+        0
+      ]
+    },
+    "measure": {
+      "supported": true,
+      "guards": [
+        {
+          "expr": "(ctx.inner->Sets[SET_A].count > LIMIT)",
+          "fn": "T2BProcess",
+          "idx": [
+            0
+          ],
+          "symb": [],
+          "fields": [
+            "Sets[0].count"
+          ]
+        }
+      ],
+      "loops": [
+        {
+          "expr": "i < ctx.inner->Sets[SET_A].count",
+          "fn": "T2BProcess",
+          "idx": [
+            0
+          ],
+          "symb": [],
+          "fields": [
+            "Sets[0].count"
+          ]
+        }
+      ],
+      "guard_idx": [
+        0
+      ],
+      "loop_idx": [
+        0
+      ],
+      "guard_symb": [],
+      "loop_symb": [],
+      "linked": [
+        0
+      ],
+      "symbolic": [],
+      "aliases": [],
+      "return_flows": [
+        [
+          "status",
+          "unresolved",
+          "WdfRequestRetrieveInputBuffer: 콜리 정의 없음"
+        ]
+      ]
+    },
+    "verdict": "ok",
+    "note": "guard✅[0] loop✅[0]"
+  },
+  {
+    "case": "t2c_doubleptr",
+    "kind": "이중 간접",
+    "expect": {
+      "guard": [
+        0
+      ],
+      "loop": [
+        0
+      ]
+    },
+    "measure": {
+      "supported": true,
+      "guards": [
+        {
+          "expr": "((*pp)->Sets[SET_A].count > LIMIT)",
+          "fn": "T2CProcess",
+          "idx": [
+            0
+          ],
+          "symb": [],
+          "fields": [
+            "Sets[0].count"
+          ]
+        }
+      ],
+      "loops": [
+        {
+          "expr": "i < (*pp)->Sets[SET_A].count",
+          "fn": "T2CProcess",
+          "idx": [
+            0
+          ],
+          "symb": [],
+          "fields": [
+            "Sets[0].count"
+          ]
+        }
+      ],
+      "guard_idx": [
+        0
+      ],
+      "loop_idx": [
+        0
+      ],
+      "guard_symb": [],
+      "loop_symb": [],
+      "linked": [
+        0
+      ],
+      "symbolic": [],
+      "aliases": [],
+      "return_flows": [
+        [
+          "status",
+          "unresolved",
+          "WdfRequestRetrieveInputBuffer: 콜리 정의 없음"
+        ]
+      ]
+    },
+    "verdict": "ok",
+    "note": "guard✅[0] loop✅[0]"
+  },
+  {
+    "case": "t2fp_otherobj",
+    "kind": "다른 객체(입력 귀속되면 FP)",
+    "expect": {
+      "guard": [],
+      "loop": []
+    },
+    "measure": {
+      "supported": true,
+      "guards": [],
+      "loops": [],
+      "guard_idx": [],
+      "loop_idx": [],
+      "guard_symb": [],
+      "loop_symb": [],
+      "linked": [],
+      "symbolic": [],
+      "aliases": [],
+      "return_flows": [
+        [
+          "status",
+          "unresolved",
+          "WdfRequestRetrieveInputBuffer: 콜리 정의 없음"
+        ]
+      ]
+    },
+    "verdict": "ok",
+    "note": "guard⬜무귀속 loop⬜무귀속"
+  },
+  {
+    "case": "t3_interproc",
+    "kind": "함수 간 필드 전파",
+    "expect": {
+      "guard": [],
+      "loop": [
+        1
+      ]
+    },
+    "measure": {
+      "supported": true,
+      "guards": [],
+      "loops": [
+        {
+          "expr": "i < p->Sets[k].count",
+          "fn": "T3Use",
+          "idx": [
+            1
+          ],
+          "symb": [],
+          "fields": [
+            "Sets[1].count"
+          ]
+        }
+      ],
+      "guard_idx": [],
+      "loop_idx": [
+        1
+      ],
+      "guard_symb": [],
+      "loop_symb": [],
+      "linked": [
+        1
+      ],
+      "symbolic": [],
+      "aliases": [],
+      "return_flows": [
+        [
+          "status",
+          "unresolved",
+          "WdfRequestRetrieveInputBuffer: 콜리 정의 없음"
+        ]
+      ]
+    },
+    "verdict": "ok",
+    "note": "guard⬜무귀속 loop✅[1]"
+  },
+  {
+    "case": "t3fp_othercaller",
+    "kind": "호출부 구분(SET_B는 타객체)",
+    "expect": {
+      "guard": [],
+      "loop": [
+        0
+      ]
+    },
+    "measure": {
+      "supported": true,
+      "guards": [],
+      "loops": [
+        {
+          "expr": "i < p->Sets[k].count",
+          "fn": "T3FPUse",
+          "idx": [
+            0
+          ],
+          "symb": [],
+          "fields": [
+            "Sets[0].count"
+          ]
+        }
+      ],
+      "guard_idx": [],
+      "loop_idx": [
+        0
+      ],
+      "guard_symb": [],
+      "loop_symb": [],
+      "linked": [
+        0
+      ],
+      "symbolic": [],
+      "aliases": [],
+      "return_flows": [
+        [
+          "status",
+          "unresolved",
+          "WdfRequestRetrieveInputBuffer: 콜리 정의 없음"
+        ]
+      ]
+    },
+    "verdict": "ok",
+    "note": "guard⬜무귀속 loop✅[0]"
+  }
+]

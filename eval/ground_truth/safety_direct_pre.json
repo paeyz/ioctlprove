@@ -1,0 +1,294 @@
+{
+  "framework": "WDF",
+  "z3_version": "4.13.0",
+  "disclaimer": "UNSAT 은 '모델링한 지배 가드 K 와 자동 도출한 S 의무' 범위 안에서 반례가 없다는 뜻이며, 모든 실행 경로의 안전성 증명이 아니다. 변환 불가 식/흐름은 unknown 으로 남긴다.",
+  "cases": [
+    {
+      "ioctl": "IOCTL_GET_CONFIG",
+      "supported": false,
+      "error": "버퍼 구조체 타입 해석 실패"
+    },
+    {
+      "ioctl": "IOCTL_SELECT",
+      "processing_function": "VIOSockSelect",
+      "struct": "_VIRTIO_VSOCK_SELECT",
+      "array_size_derived": 64,
+      "K_guards": [
+        {
+          "line": 990,
+          "reject_if": "(FD_SETSIZE < pSelect->Fdss[FDSET_READ].fd_count + pSelect->Fdss[FDSET_WRITE].fd_count + pSelect->Fdss[FDSET_EXCPT].fd_count)",
+          "role": "K (pass=¬reject)"
+        }
+      ],
+      "U_derived": [],
+      "write_target_S_connected": true,
+      "S_obligations": [
+        {
+          "kind": "read-array",
+          "target": "Fdss[0].fd_array[i]",
+          "obligation": "Fdss[0].fd_count <= 64",
+          "basis": "루프 `i < pSelect->Fdss[iFdSet].fd_count` 의 상한 Fdss[0].fd_count + 같은 루프변수로 인덱싱되는 배열 Fdss[0].fd_array[i] 의 선언 크기 64",
+          "derivation": "structural",
+          "array_size": 64,
+          "field": "Fdss[0].fd_count",
+          "direct": {
+            "status": "sat",
+            "counterexample": {
+              "Fdss[0].fd_count": {
+                "dec": 1406661965,
+                "hex": "0x53D7F54D",
+                "bits": 32
+              },
+              "Fdss[1].fd_count": {
+                "dec": 740821688,
+                "hex": "0x2C280AB8",
+                "bits": 32
+              },
+              "Fdss[2].fd_count": {
+                "dec": 2147483678,
+                "hex": "0x8000001E",
+                "bits": 32
+              }
+            }
+          },
+          "library": {
+            "status": "unknown",
+            "reason": "사용자 검증(U) 미발견 → 직접 경로와 동일"
+          }
+        },
+        {
+          "kind": "read-array",
+          "target": "Fdss[1].fd_array[i]",
+          "obligation": "Fdss[1].fd_count <= 64",
+          "basis": "루프 `i < pSelect->Fdss[iFdSet].fd_count` 의 상한 Fdss[1].fd_count + 같은 루프변수로 인덱싱되는 배열 Fdss[1].fd_array[i] 의 선언 크기 64",
+          "derivation": "structural",
+          "array_size": 64,
+          "field": "Fdss[1].fd_count",
+          "direct": {
+            "status": "sat",
+            "counterexample": {
+              "Fdss[0].fd_count": {
+                "dec": 3259872122,
+                "hex": "0xC24DB37A",
+                "bits": 32
+              },
+              "Fdss[1].fd_count": {
+                "dec": 3182578845,
+                "hex": "0xBDB24C9D",
+                "bits": 32
+              },
+              "Fdss[2].fd_count": {
+                "dec": 2147483661,
+                "hex": "0x8000000D",
+                "bits": 32
+              }
+            }
+          },
+          "library": {
+            "status": "unknown",
+            "reason": "사용자 검증(U) 미발견 → 직접 경로와 동일"
+          }
+        },
+        {
+          "kind": "read-array",
+          "target": "Fdss[2].fd_array[i]",
+          "obligation": "Fdss[2].fd_count <= 64",
+          "basis": "루프 `i < pSelect->Fdss[iFdSet].fd_count` 의 상한 Fdss[2].fd_count + 같은 루프변수로 인덱싱되는 배열 Fdss[2].fd_array[i] 의 선언 크기 64",
+          "derivation": "structural",
+          "array_size": 64,
+          "field": "Fdss[2].fd_count",
+          "direct": {
+            "status": "sat",
+            "counterexample": {
+              "Fdss[0].fd_count": {
+                "dec": 26,
+                "hex": "0x0000001A",
+                "bits": 32
+              },
+              "Fdss[1].fd_count": {
+                "dec": 2147483686,
+                "hex": "0x80000026",
+                "bits": 32
+              },
+              "Fdss[2].fd_count": {
+                "dec": 2147483648,
+                "hex": "0x80000000",
+                "bits": 32
+              }
+            }
+          },
+          "library": {
+            "status": "unknown",
+            "reason": "사용자 검증(U) 미발견 → 직접 경로와 동일"
+          }
+        },
+        {
+          "kind": "write-array",
+          "target": "pPkt->Fds[uStartIndex + i]",
+          "obligation": "(0) + Fdss[0].fd_count <= 64",
+          "basis": "쓰기 대상 pPkt->Fds 크기 64(struct에서) + 복사 루프 i<Fdss[0].fd_count + 누적 오프셋(호출부에서); 관계: 없음",
+          "array_size": 64,
+          "index_expr": "uStartIndex + i",
+          "offset_sets": [],
+          "fdcount_relations": [],
+          "evidence": {
+            "loop_line": 924,
+            "write_line": 934,
+            "pointer": "pHandleSet"
+          },
+          "direct": {
+            "status": "sat",
+            "counterexample": {
+              "Fdss[0].fd_count": {
+                "dec": 518156301,
+                "hex": "0x1EE2700D",
+                "bits": 32
+              },
+              "Fdss[1].fd_count": {
+                "dec": 1629327372,
+                "hex": "0x611D900C",
+                "bits": 32
+              },
+              "Fdss[2].fd_count": {
+                "dec": 2147483672,
+                "hex": "0x80000018",
+                "bits": 32
+              }
+            }
+          },
+          "library": {
+            "status": "unknown",
+            "reason": "사용자 검증(U) 미발견 → 직접 경로와 동일"
+          }
+        },
+        {
+          "kind": "write-array",
+          "target": "pPkt->Fds[uStartIndex + i]",
+          "obligation": "(FdCount[0]) + Fdss[1].fd_count <= 64",
+          "basis": "쓰기 대상 pPkt->Fds 크기 64(struct에서) + 복사 루프 i<Fdss[1].fd_count + 누적 오프셋(호출부에서); 관계: FdCount[0] <= Fdss[0].fd_count",
+          "array_size": 64,
+          "index_expr": "uStartIndex + i",
+          "offset_sets": [
+            0
+          ],
+          "fdcount_relations": [
+            "FdCount[0] <= Fdss[0].fd_count"
+          ],
+          "evidence": {
+            "loop_line": 924,
+            "write_line": 934,
+            "pointer": "pHandleSet"
+          },
+          "direct": {
+            "status": "sat",
+            "counterexample": {
+              "Fdss[0].fd_count": {
+                "dec": 2147483659,
+                "hex": "0x8000000B",
+                "bits": 32
+              },
+              "Fdss[1].fd_count": {
+                "dec": 29,
+                "hex": "0x0000001D",
+                "bits": 32
+              },
+              "Fdss[2].fd_count": {
+                "dec": 2147483672,
+                "hex": "0x80000018",
+                "bits": 32
+              },
+              "FdCount[0]": {
+                "dec": 16356,
+                "hex": "0x00003FE4",
+                "bits": 32
+              }
+            }
+          },
+          "library": {
+            "status": "unknown",
+            "reason": "사용자 검증(U) 미발견 → 직접 경로와 동일"
+          }
+        },
+        {
+          "kind": "write-array",
+          "target": "pPkt->Fds[uStartIndex + i]",
+          "obligation": "(FdCount[0] + FdCount[1]) + Fdss[2].fd_count <= 64",
+          "basis": "쓰기 대상 pPkt->Fds 크기 64(struct에서) + 복사 루프 i<Fdss[2].fd_count + 누적 오프셋(호출부에서); 관계: FdCount[0] <= Fdss[0].fd_count, FdCount[1] <= Fdss[1].fd_count",
+          "array_size": 64,
+          "index_expr": "uStartIndex + i",
+          "offset_sets": [
+            0,
+            1
+          ],
+          "fdcount_relations": [
+            "FdCount[0] <= Fdss[0].fd_count",
+            "FdCount[1] <= Fdss[1].fd_count"
+          ],
+          "evidence": {
+            "loop_line": 924,
+            "write_line": 934,
+            "pointer": "pHandleSet"
+          },
+          "direct": {
+            "status": "sat",
+            "counterexample": {
+              "Fdss[0].fd_count": {
+                "dec": 2154938150,
+                "hex": "0x8071BF26",
+                "bits": 32
+              },
+              "Fdss[1].fd_count": {
+                "dec": 2178389495,
+                "hex": "0x81D795F7",
+                "bits": 32
+              },
+              "Fdss[2].fd_count": {
+                "dec": 4256606980,
+                "hex": "0xFDB6AB04",
+                "bits": 32
+              },
+              "FdCount[0]": {
+                "dec": 1484264693,
+                "hex": "0x587814F5",
+                "bits": 32
+              },
+              "FdCount[1]": {
+                "dec": 8279075,
+                "hex": "0x007E5423",
+                "bits": 32
+              }
+            }
+          },
+          "library": {
+            "status": "unknown",
+            "reason": "사용자 검증(U) 미발견 → 직접 경로와 동일"
+          }
+        }
+      ],
+      "verdict": {
+        "direct_path": "VULNERABLE (K∧¬S SAT)",
+        "library_path": "unknown (U 미발견)"
+      },
+      "unknown": [],
+      "supported": true
+    },
+    {
+      "ioctl": "IOCTL_GET_AF",
+      "supported": false,
+      "error": "버퍼 구조체 타입 해석 실패"
+    }
+  ],
+  "files": {
+    "user": [
+      "viosock_select_analysis/snapshots/pre/vio_sockets.h"
+    ],
+    "driver": [
+      "viosock_select_analysis/snapshots/pre/Device.c"
+    ],
+    "header": [
+      "viosock_select_analysis/snapshots/pre/public.h",
+      "viosock_select_analysis/snapshots/pre/viosock.h",
+      "viosock_select_analysis/snapshots/pre/vio_sockets.h"
+    ]
+  }
+}

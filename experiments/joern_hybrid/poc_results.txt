@@ -1,0 +1,63 @@
+
+==========================================================================
+[pre] expected=VULN
+==========================================================================
+처리함수 후보 1개(중복 축약) → PF=VIOSockSelect | 입력버퍼=pSelect
+별칭 폐포: []
+K 가드(선택): [(990, 'FD_SETSIZE < pSelect->Fdss[FDSET_READ].fd_count + pS')]
+가드-선행성: 복사호출 최소라인=1011, 그 이전 가드 1/1개
+
+[읽기 S] fd_array 크기=64
+   set0: Fdss[0].fd_count <= 64  -> sat
+   set1: Fdss[1].fd_count <= 64  -> sat
+   set2: Fdss[2].fd_count <= 64  -> sat
+
+[쓰기 S]
+   대상=pPkt->Fds 크기=64 복사함수=VIOSockSelectCopyFds 관계(FdCount<=count)=True
+   set2 offsets=[0, 1]: (FdCount[0]+FdCount[1]) + Fdss[2].fd_count <= 64  -> sat
+   set0 offsets=[]: (0) + Fdss[0].fd_count <= 64  -> sat
+   set1 offsets=[0]: (FdCount[0]) + Fdss[1].fd_count <= 64  -> sat
+
+[writes.py(기존) 참조 의무 3건]
+   target=pPkt->Fds size=64 bound_set=0 offset_sets=[]
+   target=pPkt->Fds size=64 bound_set=1 offset_sets=[0]
+   target=pPkt->Fds size=64 bound_set=2 offset_sets=[0, 1]
+
+[반례(pre 누적 쓰기)] (FdCount[0]+FdCount[1]) + Fdss[2].fd_count <= 64
+     Fdss[0].fd_count = 2157838236
+     Fdss[1].fd_count = 2227608709
+     Fdss[2].fd_count = 4204487711
+     FdCount[0] = 10216517
+     FdCount[1] = 80263094
+
+==========================================================================
+[post] expected=SAFE
+==========================================================================
+처리함수 후보 1개(중복 축약) → PF=VIOSockSelect | 입력버퍼=pSelect
+별칭 폐포: ['fdRead', 'fdWrite', 'fdExcpt', 'uTotalFdCount']
+K 가드(선택): [(997, 'fdRead > FD_SETSIZE || fdWrite > FD_SETSIZE || fdExc'), (1003, 'uTotalFdCount == 0 || uTotalFdCount > FD_SETSIZE')]
+가드-선행성: 복사호출 최소라인=1023, 그 이전 가드 2/2개
+
+[읽기 S] fd_array 크기=64
+   set0: Fdss[0].fd_count <= 64  -> unsat
+   set1: Fdss[1].fd_count <= 64  -> unsat
+   set2: Fdss[2].fd_count <= 64  -> unsat
+
+[쓰기 S]
+   대상=pPkt->Fds 크기=64 복사함수=VIOSockSelectCopyFds 관계(FdCount<=count)=True
+   set2 offsets=[0, 1]: (FdCount[0]+FdCount[1]) + Fdss[2].fd_count <= 64  -> unsat
+   set0 offsets=[]: (0) + Fdss[0].fd_count <= 64  -> unsat
+   set1 offsets=[0]: (FdCount[0]) + Fdss[1].fd_count <= 64  -> unsat
+
+[writes.py(기존) 참조 의무 3건]
+   target=pPkt->Fds size=64 bound_set=0 offset_sets=[]
+   target=pPkt->Fds size=64 bound_set=1 offset_sets=[0]
+   target=pPkt->Fds size=64 bound_set=2 offset_sets=[0, 1]
+
+##########################################################################
+결과 구분 보고 (GT 는 tree-sitter 전체 파이프라인; Joern PoC 와 분리)
+##########################################################################
+[pre] 기존 GT(tree-sitter)=6/6  ||  Joern PoC: 읽기S=SAT(취약)  쓰기S=SAT(취약)  (K가드 라인=[990], 별칭=[])
+[post] 기존 GT(tree-sitter)=6/6  ||  Joern PoC: 읽기S=UNSAT(안전)  쓰기S=UNSAT(안전)  (K가드 라인=[997, 1003], 별칭=['fdRead', 'fdWrite', 'fdExcpt', 'uTotalFdCount'])
+
+주의: Joern PoC 는 '추출→기존 Z3' 재현일 뿐 전면 이식 아님. GT 6/6 은 기존 파이프라인 결과.
